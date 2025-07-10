@@ -3,21 +3,21 @@
   <interaction from="Forrest" to="Forrest" scene="1"/>
   <interaction from="Forrest" to="Forrest" scene="1"/>
   <interaction from="Forrest" to="Forrest" scene="1"/>
+  <interaction from="Forrest" to="Black Woman" scene="1"/>
+  <interaction from="Black Woman" to="Forrest" scene="1"/>
   <interaction from="Forrest" to="Forrest" scene="1"/>
   <interaction from="Forrest" to="Forrest" scene="1"/>
-  <interaction from="Forrest" to="Forrest" scene="1"/>
+  <interaction from="Forrest" to="Doctor" scene="2"/>
   <interaction from="Doctor" to="Doctor" scene="2"/>
   <interaction from="Doctor" to="Doctor" scene="2"/>
   <interaction from="Doctor" to="Mrs. Gump" scene="2"/>
+  <interaction from="Forrest" to="Mrs. Gump" scene="5"/>
   <interaction from="Mrs. Gump" to="Mrs. Gump" scene="5"/>
   <interaction from="Mrs. Gump" to="Mrs. Gump" scene="5"/>
   <interaction from="Mrs. Gump" to="Mrs. Gump" scene="5"/>
+  <interaction from="Mrs. Gump" to="Mrs. Gump" scene="5"/>
+  <interaction from="Mrs. Gump" to="Forrest" scene="5"/>
+  <interaction from="Forrest" to="Forrest" scene="6"/>
+  <interaction from="Forrest" to="Mrs. Gump" scene="6"/>
   <interaction from="Mrs. Gump" to="Mrs. Gump" scene="6"/>
-  <interaction from="Principal" to="Mrs. Gump" scene="7"/>
-  <interaction from="Principal" to="Principal" scene="8"/>
-  <interaction from="Principal" to="Mrs. Gump" scene="8"/>
-  <interaction from="Principal" to="Mrs. Gump" scene="10"/>
-  <interaction from="Principal" to="Principal" scene="11"/>
-  <interaction from="Mrs. Gump" to="Forrest" scene="12"/>
-  <interaction from="Forrest" to="Mrs. Gump" scene="12"/>
 </interactions>

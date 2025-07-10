@@ -20,14 +20,15 @@ def fetch_script(url):
             print("Local file not found. Exiting.")
             sys.exit(1)
 
-def is_stage_direction(line):
-    """Check if a line is a stage direction or narrative."""
+def is_stage_direction(line: str) -> bool:
+    """Return True only for obvious directions / headings."""
     line = line.strip()
     return (
-        line.startswith("(") or line.endswith(")") or
-        "EXT." in line or "INT." in line or
-        re.match(r"^[A-Za-z\s]+\.$", line) or  # e.g., "Forrest walks."
-        len(line.split()) > 10 and '"' not in line  # Long narrative
+        line.startswith("(")              # parenthetical
+        or line.endswith(")")             # …)
+        or "EXT." in line or "INT." in line
+        or re.match(r"^[A-Z0-9 .]+:$", line)  # e.g., SPEAKER:
+        or re.match(r"^[A-Z ]+\.$", line)  
     )
 
 # ... imports and url stay the same ...
@@ -52,7 +53,9 @@ def parse_dialogue(html):
             continue
 
         # ---------- SCENE HEADING ----------
-        if line.startswith(("EXT.", "INT.")) and scene_id <= 15:
+        if line.startswith(("EXT.", "INT.")) :
+            if scene_id > 14:
+                break 
             if in_scene:
                 # flush any leftover dialogue from the previous scene
                 if current_speaker and dialogue:
@@ -71,7 +74,20 @@ def parse_dialogue(html):
             continue
 
         # ---------- SPEAKER ----------
-        speaker_match = re.match(r"^\s*([A-Z\s\.]+):?\s*$", line)
+                # Speaker line ─ recognise names like
+        # “FORREST (V.O.)”, “BOY #1”, “LT. DAN (CONT'D)”, “BLACK WOMAN”, “INT. BUS”, …
+        speaker_match = re.match(
+            r"""^\s*              # optional indent
+                ([A-Z0-9#&' .]+?) # the bare name (lazy) ─ letters, digits, #, &, ', dot, space
+                \s*               # optional spaces
+                (?:\([^)]+\))?    # optional parenthetical e.g. (V.O.), (O.S.), (CONT'D)
+                :?                # optional trailing colon
+                \s*$              # nothing else on the line
+            """,
+            line,
+            re.VERBOSE,
+        )
+
         if speaker_match and in_scene:
             speaker = speaker_match.group(1).strip().title()
             if current_speaker and dialogue:
