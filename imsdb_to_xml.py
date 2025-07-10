@@ -33,85 +33,83 @@ def is_stage_direction(line: str) -> bool:
 
 # ... imports and url stay the same ...
 
-def parse_dialogue(html):
+def parse_dialogue(html, max_scenes=15):
+    """
+    Parse the IMSDb screenplay and return an XML string with at most `max_scenes`
+    scenes.  For every <b> SPEAKER </b> tag we keep **only the very first
+    non-blank, non-direction line that follows it** – so action lines like
+    “He opens a box of chocolates …” are automatically skipped.
+    """
     soup = BeautifulSoup(html, "html.parser")
-    pre_tag = soup.find("pre")
-    if not pre_tag:
-        print("Error: No <pre> tag found.")
-        sys.exit(1)
+    pre = soup.find("pre")
+    if pre is None:
+        sys.exit("Error: no <pre> tag found in page.")
 
-    xml_output = ["<script>\n"]
+    xml = ["<script>\n"]
     scene_id = 1
-    current_speaker = None
-    dialogue = []
     in_scene = False
+    current_speaker = None
+    expecting_dialogue = False          # True right after we’ve read a speaker
 
-    lines = pre_tag.text.split("\n")
-    for line in lines:
-        line = line.strip()
+    # Work line-by-line inside the <pre> tag
+    for raw in pre.get_text().splitlines():
+        line = raw.strip()
         if not line:
             continue
 
-        # ---------- SCENE HEADING ----------
-        if line.startswith(("EXT.", "INT.")) :
-            if scene_id > 14:
-                break 
+        # ── 1.  Scene heading ────────────────────────────────────────────────
+        if line.startswith(("EXT.", "INT.")):
+            if scene_id > max_scenes:          # we’re finished
+                break
+
             if in_scene:
-                # flush any leftover dialogue from the previous scene
-                if current_speaker and dialogue:
-                    xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
-                    xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
-                    dialogue = []
+                xml.append("    </scene>\n")   # close previous scene
 
-                # ALWAYS close the previous scene, even if it was empty
-                xml_output.append("    </scene>\n")
-
-            # open a new scene
-            xml_output.append(f'    <scene id="{scene_id}">\n')
+            xml.append(f'    <scene id="{scene_id}">\n')
             scene_id += 1
             in_scene = True
             current_speaker = None
+            expecting_dialogue = False
             continue
 
-        # ---------- SPEAKER ----------
-                # Speaker line ─ recognise names like
-        # “FORREST (V.O.)”, “BOY #1”, “LT. DAN (CONT'D)”, “BLACK WOMAN”, “INT. BUS”, …
+        # ── 2.  Speaker line (<b> tags appear in the text as all-caps names) ─
         speaker_match = re.match(
-            r"""^\s*              # optional indent
-                ([A-Z0-9#&' .]+?) # the bare name (lazy) ─ letters, digits, #, &, ', dot, space
-                \s*               # optional spaces
-                (?:\([^)]+\))?    # optional parenthetical e.g. (V.O.), (O.S.), (CONT'D)
-                :?                # optional trailing colon
-                \s*$              # nothing else on the line
+            r"""^\s*                # indent
+                ([A-Z0-9#&' .]+?)   # name
+                \s*                 # spaces
+                (?:\([^)]+\))?      # optional (V.O.) etc.
+                :?                  # optional colon
+                \s*$                # end
             """,
             line,
             re.VERBOSE,
         )
 
-        if speaker_match and in_scene:
-            speaker = speaker_match.group(1).strip().title()
-            if current_speaker and dialogue:
-                xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
-                xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
-                dialogue = []
-            current_speaker = speaker
+        if in_scene and speaker_match:
+            current_speaker = speaker_match.group(1).strip().title()
+            expecting_dialogue = True           # next suitable line is dialogue
             continue
 
-        # ---------- DIALOGUE ----------
-        if current_speaker and in_scene and not is_stage_direction(line):
-            clean_line = re.sub(r"\s*\([^)]+\)\s*", " ", line).strip()
-            if clean_line:
-                dialogue.append(clean_line)
+        # ── 3.  Dialogue line (first non-direction line after a speaker) ─────
+        if expecting_dialogue and current_speaker and in_scene:
+            if is_stage_direction(line):        # skip action / directions
+                continue
 
-    # ---------- FINAL FLUSH ----------
+            clean = re.sub(r"\s*\([^)]+\)\s*", " ", line).strip()
+            if clean:
+                xml.append(f'        <speaker>{current_speaker}</speaker>\n')
+                xml.append(f'        <dialogue>{clean}</dialogue>\n')
+            expecting_dialogue = False          # we got the line
+            current_speaker = None
+            continue
+        # Any other lines are ignored (stage directions, scene numbers, etc.)
+
+    # ── 4.  Close the final scene & wrap-up ──────────────────────────────────
     if in_scene:
-        if current_speaker and dialogue:
-            xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
-            xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
-        xml_output.append("    </scene>\n")
+        xml.append("    </scene>\n")
+    xml.append("</script>")
+    return "".join(xml)
 
-    xml_output.append("</script>")
-    return "".join(xml_output)
 
 
 def save_xml(xml_content, filename="forrest_gump_dialogue.xml"):

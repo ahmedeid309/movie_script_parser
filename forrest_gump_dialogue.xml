@@ -1,87 +1,87 @@
 <script>
     <scene id="1">
         <speaker>Forrest</speaker>
-        <dialogue>Hello. My name's Forrest Gump. He opens a box of chocolates and holds it out for the nurse.</dialogue>
+        <dialogue>Hello. My name's Forrest Gump.</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>You want a chocolate? The nurse shakes her head, a bit apprehensive about this strange man next to her.</dialogue>
+        <dialogue>You want a chocolate?</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>I could eat about a million and a half of these. My momma always said, "Life was like a box of chocolates. You never know what you're gonna get." Forrest eats a chocolate as he looks down at the nurse's shoes.</dialogue>
+        <dialogue>I could eat about a million and a</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>Those must be comfortable shoes. I'll bet you could walk all day in shoes like that and not feel a thing. I wish I had shoes like that.</dialogue>
+        <dialogue>Those must be comfortable shoes.</dialogue>
         <speaker>Black Woman</speaker>
         <dialogue>My feet hurt.</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>Momma always says there's an awful lot you could tell about a person by their shoes. Where they're going. Where they've been. The black woman stares at Forrest as he looks down at his own shoes.</dialogue>
+        <dialogue>Momma always says there's an awful</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>I've worn lots of shoes. I bet if I think about it real hard I could remember my first pair of shoes. Forrest closes his eyes tightly.</dialogue>
+        <dialogue>I've worn lots of shoes. I bet if I</dialogue>
         <speaker>Forrest</speaker>
         <dialogue>Momma said they'd take my anywhere.</dialogue>
     </scene>
     <scene id="2">
         <speaker>Forrest</speaker>
-        <dialogue>She said they was my magic shoes. Forrest has been fitted with orthopedic shoes and metal leg braces.</dialogue>
+        <dialogue>She said they was my magic shoes.</dialogue>
         <speaker>Doctor</speaker>
-        <dialogue>All right, Forrest, you can open your eyes now. Let's take a little walk around. The doctor sets Forrest down on its feet. Forrest walks around stiffly. Forrest's mother, MRS. GUMP, watches him as he clanks around the room awkwardly.</dialogue>
+        <dialogue>All right, Forrest, you can open</dialogue>
         <speaker>Doctor</speaker>
-        <dialogue>How do those feel? His legs are strong, Mrs. Gump. As strong as I've ever seen. But his back is as crooked as a politician. Forrest walks foreground past the doctor and Mrs. Gump.</dialogue>
+        <dialogue>How do those feel? His legs are</dialogue>
         <speaker>Doctor</speaker>
-        <dialogue>But we're gonna straighten him right up now, won't we, Forrest? A loud thud is heard as, outside, Forrest falls.</dialogue>
+        <dialogue>But we're gonna straighten him right</dialogue>
         <speaker>Mrs. Gump</speaker>
         <dialogue>Forrest!</dialogue>
     </scene>
     <scene id="3">
         <speaker>Forrest</speaker>
-        <dialogue>Now, when I was a baby, Momma named me after the great Civil War hero, General Nathan Bedford Forrest...</dialogue>
+        <dialogue>Now, when I was a baby, Momma named</dialogue>
     </scene>
     <scene id="4">
         <speaker>Forrest</speaker>
-        <dialogue>She said we was related to him in some way. And, what he did was, he started up this club called the Ku Klux Klan. They'd all dress up in their robes and their bedsheets and act like a bunch of ghosts or spooks or something. They'd even put bedsheets on their horses and ride around. And anyway, that's how I got my name. Forrest Gump.</dialogue>
+        <dialogue>She said we was related to him in</dialogue>
     </scene>
     <scene id="5">
         <speaker>Forrest</speaker>
-        <dialogue>Momma said that the Forrest part was to remind me that sometimes we all do things that, well, just don't make no sense. Forrest stops suddenly as his brace gets stuck. Forrest's brace is caught in a gutter grate. Mrs. Gump bends down and tries to free Forrest. Two old cronies sit in front of a barber shop and watch.</dialogue>
+        <dialogue>Momma said that the Forrest part was</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Just wait, let me get it. Mrs. Gump struggles to pull the stuck brace from the grate.</dialogue>
+        <dialogue>Just wait, let me get it.</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Let me get it. Wait, get it this way. Hold on. Forrest pulls his foot out of the grate.</dialogue>
+        <dialogue>Let me get it. Wait, get it this</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>All right. Mrs. Gump helps Forrest up onto the sidewalk. She looks up and notices the two old man.</dialogue>
+        <dialogue>All right.</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Oooh. All right. What are you all staring at? Haven't you ever seen a little boy with braces on his legs before? Mrs. Gump and Forrest walk along the sidewalk past the two old men. Mrs. Gump holds tightly onto Forrest's hand.</dialogue>
+        <dialogue>Oooh. All right. What are you all</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Don't ever let anybody tell you they're better than you, Forrest. If God intended everybody to be the same, he'd have given us all braces on our legs.</dialogue>
+        <dialogue>Don't ever let anybody tell you</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>Momma always had a way of explaining things so I could understand them.</dialogue>
+        <dialogue>Momma always had a way of explaining</dialogue>
     </scene>
     <scene id="6">
         <speaker>Forrest</speaker>
-        <dialogue>We lived about a quarter mile of Route 17, about a half mile from the town of Greenbow, Alabama. That's in the county of Greenbow. Our house had been in Momma's family since her grandpa's grandpa's grandpa had come across the ocean about a thousand years ago. Something like that. Mrs. Gump and Forrest walk along the Gump Boarding House driveway.</dialogue>
+        <dialogue>We lived about a quarter mile of</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>Since it was just me and Momma and we had all these empty rooms, Momma decided to let those rooms out. Mostly to people passing through. Like from, oh, Mobile, Montgomery, place like that. That's how me and Mommy got money. Mommy was a real smart lady.</dialogue>
+        <dialogue>Since it was just me and Momma and</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Remember what I told you, Forrest. You're no different than anybody else is. Mrs. Gump heads Forrest to the porch. She bends down to look Forrest in the eye.</dialogue>
+        <dialogue>Remember what I told you, Forrest.</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Did you hear what I said, Forrest? You're the same as everybody else. You are no different.</dialogue>
+        <dialogue>Did you hear what I said, Forrest?</dialogue>
     </scene>
     <scene id="7">
         <speaker>Principal</speaker>
-        <dialogue>Your boy's... different, Mrs. Gump. Now, his I.Q. is seventy-five.</dialogue>
+        <dialogue>Your boy's... different, Mrs. Gump.</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Well, we're all different, Mr. Hancock. The principal sighs, then stands up.</dialogue>
+        <dialogue>Well, we're all different, Mr.</dialogue>
     </scene>
     <scene id="8">
         <speaker>Forrest</speaker>
-        <dialogue>She wanted me to have the finest education, so she took me to the Greenbow County Central School. I met the principal and all. The principal stands in front of Mrs. Gump. Forrest, sitting left, listens.</dialogue>
+        <dialogue>She wanted me to have the finest</dialogue>
         <speaker>Principal</speaker>
-        <dialogue>I want to show you something, Mrs. Gump. Now, this is normal. The principal holds up a chart with a designations according to I.Q. and points to the center of the graph, labeled "Normal." A red line below the normal area is labeled "State Acceptance." The principal points to the section below the acceptance line labeled "Below."</dialogue>
+        <dialogue>I want to show you something, Mrs.</dialogue>
         <speaker>Principal</speaker>
-        <dialogue>Forrest is right here. The state requires a minimum I.Q. of eighty to attend public school, Mrs. Gump. He's gonna have to go to a special school. Now, he'll be just fine.</dialogue>
+        <dialogue>Forrest is right here. The state</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>What does normal mean, anyway? He might be a bit on the slow side, but my boy Forrest is going to get the same opportunities as everyone else. He's not going to some special school to learn to how to re-tread tires. We're talking about five little points here. There must be something can be done.</dialogue>
+        <dialogue>What does normal mean, anyway? He</dialogue>
     </scene>
     <scene id="9">
         <speaker>Principal</speaker>
-        <dialogue>We're a progressive school system. We don't want to see anybody left behind.</dialogue>
+        <dialogue>We're a progressive school system.</dialogue>
     </scene>
     <scene id="10">
         <speaker>Principal</speaker>
@@ -91,13 +91,13 @@
     </scene>
     <scene id="11">
         <speaker>Principal</speaker>
-        <dialogue>Well, your momma sure does care about your schooling, son. Mm-mm-mm. The principal wipes the sweat from his neck, then looks back at Forrest.</dialogue>
+        <dialogue>Well, your momma sure does care about</dialogue>
         <speaker>Principal</speaker>
-        <dialogue>You don't say much, do you? Forrest grunts, imitating him. The principal, embarrassed, turns and walks away.</dialogue>
+        <dialogue>You don't say much, do you?</dialogue>
     </scene>
     <scene id="12">
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Finally, he had to try it. It looked easy, but, oh, what happened. First there...</dialogue>
+        <dialogue>Finally, he had to try it. It looked</dialogue>
         <speaker>Forrest</speaker>
         <dialogue>Momma, what's vacation mean?</dialogue>
         <speaker>Mrs. Gump</speaker>
@@ -105,54 +105,68 @@
         <speaker>Forrest</speaker>
         <dialogue>Where Daddy went?</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Vacation's when you go somewhere, and you don't ever come back. Forrest lies down on his bed and looks up.</dialogue>
+        <dialogue>Vacation's when you go somewhere,</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>Anyway, I guess you could say me and Momma was on our own.</dialogue>
+        <dialogue>Anyway, I guess you could say me and</dialogue>
     </scene>
     <scene id="13">
         <speaker>Forrest</speaker>
-        <dialogue>But we didn't mind. Our house was never empty. There was always folks comin' and goin'.</dialogue>
+        <dialogue>But we didn't mind. Our house was</dialogue>
         <speaker>Mrs. Gump</speaker>
         <dialogue>Suppa.</dialogue>
     </scene>
     <scene id="14">
         <speaker>Mrs. Gump</speaker>
-        <dialogue>It's suppa, everyone. Forrest... A MAN WITH A CANE steps left across the hall.</dialogue>
+        <dialogue>It's suppa, everyone. Forrest...</dialogue>
         <speaker>Man With Cane</speaker>
-        <dialogue>My, my. That sure looks special. Mrs. Gump looks into a sitting room and informs the boarders about dinner.</dialogue>
+        <dialogue>My, my. That sure looks special.</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Gentlemen, would you care to join us for supper? Hurry up and get it before the flies do. I prefer you don't smoke that cigar so close to mealtime.</dialogue>
+        <dialogue>Gentlemen, would you care to join us</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>Sometimes we had so many people stayin' with us that every room was filled with travelers. You know, folks livin' out of their suitcases, and hat cases, and sample cases.</dialogue>
+        <dialogue>Sometimes we had so many people</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Well, you go ahead and start. I can't find Forrest. Mrs. Gump walks up the stairs.</dialogue>
+        <dialogue>Well, you go ahead and start. I can't</dialogue>
         <speaker>Mrs. Gump</speaker>
         <dialogue>Forrest... Forrest...</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>One time a young man was staying with us, and he had him a guitar case. Mrs. Gump looks into Forrest's room. She hears singing coming from another room and walks over to a closed door. Mrs. Gump opens the door, revealing a young man with long sideburns as he plays the guitar and sings. Forrest holds onto a broom and dances oddly. The young man is ELVIS PRESLEY.</dialogue>
+        <dialogue>One time a young man was staying</dialogue>
         <speaker>Elvis Presley</speaker>
-        <dialogue>"Well, you ain't never caught a rabbit, and you ain't no friend of mine." Forrest's legs rock back and forth to the guitar.</dialogue>
+        <dialogue>"Well, you ain't never caught a</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>Forrest! I told you not to bother this nice young man.</dialogue>
+        <dialogue>Forrest! I told you not to bother</dialogue>
         <speaker>Elvis</speaker>
-        <dialogue>Oh, no, that's all right, ma'am. I was just showin' him a thing or two on the guitar here.</dialogue>
+        <dialogue>Oh, no, that's all right, ma'am. I</dialogue>
         <speaker>Mrs. Gump</speaker>
-        <dialogue>All right, but your supper's ready if y'all want to eat.</dialogue>
+        <dialogue>All right, but your supper's ready</dialogue>
         <speaker>Elvis</speaker>
-        <dialogue>Yeah, that sounds good. Thank you, ma'am. Mrs. Gump leaves and closes the door. Elvis sits back down. Forrest stands left, and looks himself in a mirror.</dialogue>
+        <dialogue>Yeah, that sounds good. Thank you,</dialogue>
         <speaker>Elvis</speaker>
-        <dialogue>Say, man, show me that crazy little walk you just did there. Slow it down some. Forrest begins to dance again as Elvis plays the guitar and sings.</dialogue>
+        <dialogue>Say, man, show me that crazy little</dialogue>
         <speaker>Elvis</speaker>
-        <dialogue>"You ain't nothin' but a hound, hound dog..."</dialogue>
+        <dialogue>"You ain't nothin' but a hound, hound</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>I liked that guitar. Forrest dances as he watches himself in the mirror.</dialogue>
+        <dialogue>I liked that guitar.</dialogue>
         <speaker>Forrest</speaker>
         <dialogue>It sounded good.</dialogue>
         <speaker>Elvis</speaker>
-        <dialogue>"...cryin' all the time" Forrest rocks up and down on his braced legs, then begins to step.</dialogue>
+        <dialogue>"...cryin' all the time"</dialogue>
         <speaker>Elvis</speaker>
         <dialogue>"You ain't nothin' but a hound dog..."</dialogue>
         <speaker>Forrest</speaker>
-        <dialogue>I started moving around to the music, swinging my hips. This one night me and Momma...</dialogue>
+        <dialogue>I started moving around to the music,</dialogue>
+    </scene>
+    <scene id="15">
+        <speaker>Forrest</speaker>
+        <dialogue>...was out shoppin', and we walked</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>You ain't nothin' but a hound dog...</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>You ain't nothin' but a hound dog...</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>This is not children's eyes.</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>"Well, you ain't never caught a rabbit</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>Some years later, that handsome young</dialogue>
     </scene>
 </script>
