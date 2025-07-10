@@ -1,0 +1,8 @@
+Project: MovieInteractionGraph (Movie Quote Networks with LAF/GrAF)
+Overview: This project analyzes character interaction networks in *Forrest Gump* (Scenes 1–6) by extracting dialogue, annotating interactions with LAF/GrAF, and visualizing the network using Neo4j.
+Collect: Dialogue data was sourced from *Forrest Gump* Scenes 1–6, transcribed into forrest_gump_dialogue.xml, used under fair use for educational purposes.
+Prepare: Interactions were extracted into interactions.xml, annotated with LAF/GrAF in interactions_lafgraf.xml, and transformed into interactions.json using xml_to_json.xsl with XSLT.
+Access: The interactions.json was imported into Neo4j (ForrestDB) using import.cypher, queried with Cypher (e.g., MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN other.id, r.scene), and visualized (visualization_screenshot.png shows 4 nodes and 6 edges).
+Extension: The analysis extends to temporal dynamics, exploring how relationships evolve across scenes (e.g., Scene 1 vs. Scene 6).
+XML Technologies: LAF/GrAF, XSLT, XML Schema (interactions.xsd).
+Database: Neo4j.

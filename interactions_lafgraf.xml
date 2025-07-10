@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<graph xmlns="http://www.xces.org/ns/GrAF/1.0/">
+  <nodes>
+    <node xml:id="n1"><label>Forrest</label></node>
+    <node xml:id="n2"><label>Nurse</label></node>
+    <node xml:id="n3"><label>Doctor</label></node>
+    <node xml:id="n4"><label>Mrs. Gump</label></node>
+  </nodes>
+  <edges>
+    <edge xml:id="e1" from="n1" to="n2" scene="1"/>
+    <edge xml:id="e2" from="n3" to="n1" scene="2"/>
+    <edge xml:id="e3" from="n3" to="n4" scene="2"/>
+    <edge xml:id="e4" from="n4" to="n1" scene="2"/>
+    <edge xml:id="e5" from="n4" to="n1" scene="5"/>
+    <edge xml:id="e6" from="n4" to="n1" scene="6"/>
+  </edges>
+</graph>

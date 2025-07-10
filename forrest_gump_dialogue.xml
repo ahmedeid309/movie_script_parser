@@ -1,0 +1,106 @@
+<script>
+    <scene id="1">
+        <speaker>Forrest</speaker>
+        <dialogue>Hello. My name's Forrest Gump.</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>You want a chocolate? The nurse shakes her head, a bit apprehensive about this</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>I could eat about a million and a half of these. My momma always said, "Life was
+            like a box of chocolates. You never know what you're gonna get."</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>I'll bet you could walk all day in</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>Momma always says there's an awful lot you could tell about a person by their
+            shoes. Where they're going. Where they've been.</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>I've worn lots of shoes. I bet if I think about it real hard I could</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>Momma said they'd take my anywhere.</dialogue>
+    </scene>
+    <scene id="2">
+        <speaker>Doctor</speaker>
+        <dialogue>All right, Forrest, you can open your eyes now. Let's take a little stiffly.
+            Forrest's mother, MRS. GUMP, watches him as he clanks</dialogue>
+        <speaker>Doctor</speaker>
+        <dialogue>How do those feel? His legs are strong, Mrs. Gump. As strong as I've ever seen.
+            But his back is as crooked Forrest walks foreground past the doctor and Mrs. Gump.</dialogue>
+        <speaker>Doctor</speaker>
+        <dialogue>But we're gonna straighten him right up now, won't we, Forrest? A loud thud is
+            heard as, outside, Forrest falls.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Forrest!</dialogue>
+    </scene>
+    <scene id="3"></scene>
+    <scene id="4"></scene>
+    <scene id="5">
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Just wait, let me get it.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Let me get it. Wait, get it this way. Hold on.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Oooh. All right. What are you all staring at? Haven't you ever seen a little boy
+            with braces on his legs before? old men. Mrs. Gump holds tightly onto Forrest's hand.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Don't ever let anybody tell you they're better than you, Forrest. If God intended
+            everybody to be the same, he'd have given us all braces Momma always had a way of
+            explaining</dialogue>
+    </scene>
+    <scene id="6">
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Remember what I told you, Forrest. You're no different than anybody</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Did you hear what I said, Forrest? You're the same as everybody else.</dialogue>
+    </scene>
+    <scene id="7">
+        <speaker>Principal</speaker>
+        <dialogue>Your boy's... different, Mrs. Gump. Now, his I.Q. is seventy-five.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Well, we're all different, Mr. The principal sighs, then stands up.</dialogue>
+    </scene>
+    <scene id="8">
+        <speaker>Principal</speaker>
+        <dialogue>I want to show you something, Mrs. Gump. Now, this is normal. The principal holds
+            up a chart with a designations according "Normal." A red line below the normal area is
+            labeled "State Acceptance." The principal points to the section below the acceptance
+            line labeled "Below."</dialogue>
+        <speaker>Principal</speaker>
+        <dialogue>Forrest is right here. The state requires a minimum I.Q. of eighty to attend
+            public school, Mrs. Gump. He's gonna have to go to a special school. Now, he'll be just
+            fine.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>What does normal mean, anyway? He might be a bit on the slow side, but my boy
+            Forrest is going to get the He's not going to some special school to learn to how to
+            re-tread tires. We're talking about five little points here. There must be something can
+            be</dialogue>
+    </scene>
+    <scene id="9">
+        <speaker>Principal</speaker>
+        <dialogue>We're a progressive school system. We don't want to see anybody left</dialogue>
+    </scene>
+    <scene id="10">
+        <speaker>Principal</speaker>
+        <dialogue>Is there a Mr. Gump, Mrs. Gump?</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>He's on vacation.</dialogue>
+    </scene>
+    <scene id="11">
+        <speaker>Principal</speaker>
+        <dialogue>Well, your momma sure does care about your schooling, son. Mm-mm-mm.</dialogue>
+        <speaker>Principal</speaker>
+        <dialogue>You don't say much, do you? Forrest grunts, imitating him. The principal,
+            embarrassed,</dialogue>
+    </scene>
+    <scene id="12">
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Finally, he had to try it. It looked easy, but, oh, what happened. First there...</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>Momma, what's vacation mean?</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Vacation?</dialogue>
+        <speaker>Forrest</speaker>
+        <dialogue>Where Daddy went?</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Vacation's when you go somewhere, and you don't ever come back. Anyway, I guess
+            you could say me and</dialogue>
+    </scene>
+</script>
