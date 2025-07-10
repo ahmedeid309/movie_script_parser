@@ -30,39 +30,47 @@ def is_stage_direction(line):
         len(line.split()) > 10 and '"' not in line  # Long narrative
     )
 
+# ... imports and url stay the same ...
+
 def parse_dialogue(html):
     soup = BeautifulSoup(html, "html.parser")
     pre_tag = soup.find("pre")
     if not pre_tag:
         print("Error: No <pre> tag found.")
         sys.exit(1)
-    
+
     xml_output = ["<script>\n"]
     scene_id = 1
     current_speaker = None
     dialogue = []
     in_scene = False
-    
+
     lines = pre_tag.text.split("\n")
     for line in lines:
         line = line.strip()
         if not line:
             continue
-            
-        # Scene heading
+
+        # ---------- SCENE HEADING ----------
         if line.startswith(("EXT.", "INT.")) and scene_id <= 15:
-            if in_scene and dialogue:
-                xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
-                xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
+            if in_scene:
+                # flush any leftover dialogue from the previous scene
+                if current_speaker and dialogue:
+                    xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
+                    xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
+                    dialogue = []
+
+                # ALWAYS close the previous scene, even if it was empty
                 xml_output.append("    </scene>\n")
-                dialogue = []
+
+            # open a new scene
             xml_output.append(f'    <scene id="{scene_id}">\n')
-            in_scene = True
             scene_id += 1
+            in_scene = True
             current_speaker = None
             continue
-        
-        # Speaker
+
+        # ---------- SPEAKER ----------
         speaker_match = re.match(r"^\s*([A-Z\s\.]+):?\s*$", line)
         if speaker_match and in_scene:
             speaker = speaker_match.group(1).strip().title()
@@ -72,24 +80,23 @@ def parse_dialogue(html):
                 dialogue = []
             current_speaker = speaker
             continue
-        
-        # Dialogue
-        if current_speaker and in_scene and line and not is_stage_direction(line):
-            # Clean dialogue (remove parenthetical notes like "(1951)")
+
+        # ---------- DIALOGUE ----------
+        if current_speaker and in_scene and not is_stage_direction(line):
             clean_line = re.sub(r"\s*\([^)]+\)\s*", " ", line).strip()
             if clean_line:
                 dialogue.append(clean_line)
-    
-    # Final dialogue
-    if in_scene and current_speaker and dialogue:
-        xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
-        xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
-    
+
+    # ---------- FINAL FLUSH ----------
     if in_scene:
+        if current_speaker and dialogue:
+            xml_output.append(f'        <speaker>{current_speaker}</speaker>\n')
+            xml_output.append(f'        <dialogue>{" ".join(dialogue).strip()}</dialogue>\n')
         xml_output.append("    </scene>\n")
+
     xml_output.append("</script>")
-    
     return "".join(xml_output)
+
 
 def save_xml(xml_content, filename="forrest_gump_dialogue.xml"):
     with open(filename, "w", encoding="utf-8") as f:

@@ -30,8 +30,10 @@
         <speaker>Mrs. Gump</speaker>
         <dialogue>Forrest!</dialogue>
     </scene>
-    <scene id="3"></scene>
-    <scene id="4"></scene>
+    <scene id="3">
+    </scene>
+    <scene id="4">
+    </scene>
     <scene id="5">
         <speaker>Mrs. Gump</speaker>
         <dialogue>Just wait, let me get it.</dialogue>
@@ -103,4 +105,45 @@
         <dialogue>Vacation's when you go somewhere, and you don't ever come back. Anyway, I guess
             you could say me and</dialogue>
     </scene>
+    <scene id="13">
+    </scene>
+    <scene id="14">
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>It's suppa, everyone. Forrest...</dialogue>
+        <speaker>Man With Cane</speaker>
+        <dialogue>My, my. That sure looks special.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Gentlemen, would you care to join us for supper? Hurry up and get it before the
+            flies do. I prefer you don't Sometimes we had so many people stayin' with us that every
+            room was filled with travelers. You know, folks livin' out of their suitcases, and hat
+            cases, and sample cases.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Well, you go ahead and start. I can't Mrs. Gump walks up the stairs.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Forrest... Forrest... One time a young man was staying with us, and he had him a
+            guitar Mrs. Gump looks into Forrest's room. She hears singing coming and dances oddly.
+            The young man is ELVIS PRESLEY.</dialogue>
+        <speaker>Elvis Presley</speaker>
+        <dialogue>"Well, you ain't never caught a rabbit, and you ain't no friend of mine."
+            Forrest's legs rock back and forth to the guitar.</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>Forrest! I told you not to bother</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>Oh, no, that's all right, ma'am. I was just showin' him a thing or two</dialogue>
+        <speaker>Mrs. Gump</speaker>
+        <dialogue>All right, but your supper's ready if y'all want to eat.</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>Yeah, that sounds good. Thank you, ma'am. Forrest stands left, and looks himself
+            in a mirror.</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>Say, man, show me that crazy little walk you just did there. Slow it</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>"You ain't nothin' but a hound, hound dog..."</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>"...cryin' all the time"</dialogue>
+        <speaker>Elvis</speaker>
+        <dialogue>"You ain't nothin' but a hound dog..." I started moving around to the music,
+            swinging my hips. This one night me and Momma...</dialogue>
+    </scene>
+
 </script>
