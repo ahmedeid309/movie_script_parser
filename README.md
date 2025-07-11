@@ -24,9 +24,13 @@ Welcome to **ForrestDB**, a Neo4j database containing a small sample of characte
    - Add a local DBMS, name it "ForrestDB", and set a password (e.g., "forrest123").  
    - Import `forrestdb.dump` via File > Import > Database.  
    - Start the database and open Neo4j Browser ([http://localhost:7474/browser/](http://localhost:7474/browser/)).  
-   - Log in with username `neo4j` and your chosen password.  
+   - Log in with username `neo4j` and your chosen password.
+  
+3. **Very Important**
+   - Install a plugin called "APAC"
+   - Run the following command to use the database `:use forrestdb`
 
-3. **Explore the Data**:  
+4. **Explore the Data**:  
    - Use the queries from `queries.cypher` to run commands.  
    - Visualize the network with the provided graph queries.  
 
