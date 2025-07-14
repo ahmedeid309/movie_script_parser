@@ -4,7 +4,7 @@
 *Version: June 21, 2025*  
 
 ## Introduction  
-Welcome to **ForrestDB**, a Neo4j database containing a small sample of character interaction networks from *Forrest Gump* Scenes 1–6. This project, developed for the Text Technology course at Universität Stuttgart, includes 4 nodes (Doctor, Forrest, Mrs. Gump, Nurse) and 6 relationships (e.g., Forrest->Nurse, Scene 1). This guide helps you set up and explore the database.
+Welcome to **ForrestDB**, a Neo4j database containing a small sample of character interaction networks from *Forrest Gump*. This project, developed for the Text Technology course at Universität Stuttgart, includes nodes (Doctor, Forrest, Mrs. Gump, Nurse) and relationships (e.g., Forrest->Nurse, Scene 1). This guide helps you set up and explore the database.
 
 ## Contents  
 - `forrestdb.dump`: Database dump file to import into Neo4j.  
@@ -72,11 +72,13 @@ This section explains the role of each file in the folder:
 - **`Graph_Query_Sample.png`**: A screenshot of the network graph, visualizing the 4 nodes and 6 edges.  
 - **`Table_Query_Sample.png`**: A screenshot of the database visualized in table format.  
 - **`presentation_slides.pdf`**: The final slides for the seven-minute presentation, summarizing the project.  
+- **`imsdb_to_xml.py`**: A python script to scrape and parse the Movie Script from IMSDB to xml format.  
+- **`interaction_extraction.py`**: A python script to extract from forrest_gump_dialogue.xml the interactions.xml.  
 
 ## Notes  
 - **Security**: Change the default password after first login.  
 - **Usage**: For educational purposes only; *Forrest Gump* data is under fair use.  
-- **Support**: Contact st196462@stud.uni-stuttgart.de for assistance or report issues.  
+- **Support**: Contact st196462@stud.uni-stuttgart.de, st192266@stud.uni-stuttgart.de, st196689@stud.uni-stuttgart.de for assistance or report issues.  
 
 ## Acknowledgments  
-Developed by Shehabeldin Solyman, Ahmed Eid, Ziad Elsherif for the Text Technology course, Universität Stuttgart, 2025.  
+Developed by Shehabeldin Solyman, Ahmed Eid, Ziad Elshereif for the Text Technology course, Universität Stuttgart, 2025.  
