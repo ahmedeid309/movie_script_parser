@@ -151,39 +151,167 @@ def index():
                     message = "XML generated and graph created in Neo4j."
                     show_graph = True
     else:
-        # On GET, show graph if data exists
         show_graph = last_xml_bytes is not None
     return render_template_string('''
     <!doctype html>
-    <title>Script to XML Converter & Graph</title>
-    <h2>Movie Script to XML & Graph</h2>
-    <form method="post" action="/">
-      Script URL: <input type="text" name="url" size="60" required>
-      <input type="submit" value="Convert">
-    </form>
-    {% if message %}<p>{{ message }}</p>{% endif %}
-    {% if last_xml %}
-      <a href="/download_xml">Download XML</a><br><br>
-    {% endif %}
-    {% if show_graph %}
-    <div id="cy" style="width: 800px; height: 600px; border: 1px solid #ccc;"></div>
-    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
-    <script>
-    fetch('/graph_data')
-      .then(res => res.json())
-      .then(data => {
-        cytoscape({
-          container: document.getElementById('cy'),
-          elements: [...data.nodes, ...data.edges],
-          style: [
-            { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#0074D9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center' } },
-            { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#aaa', 'target-arrow-color': '#aaa', 'target-arrow-shape': 'triangle' } }
-          ],
-          layout: { name: 'cose' }
-        });
-      });
-    </script>
-    {% endif %}
+    <html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Script to XML Converter & Graph</title>
+      <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+      <style>
+        body {
+          background: #f4f6fb;
+          font-family: 'Roboto', Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+        }
+        .container {
+          max-width: 900px;
+          margin: 40px auto 0 auto;
+          background: #fff;
+          border-radius: 16px;
+          box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+          padding: 32px 36px 36px 36px;
+        }
+        h1 {
+          font-size: 2.2rem;
+          font-weight: 700;
+          color: #2c3e50;
+          margin-bottom: 8px;
+        }
+        .subtitle {
+          color: #6c7a89;
+          margin-bottom: 24px;
+        }
+        form {
+          display: flex;
+          gap: 12px;
+          margin-bottom: 18px;
+        }
+        input[type="text"] {
+          flex: 1;
+          padding: 10px 14px;
+          border: 1px solid #d1d8e0;
+          border-radius: 6px;
+          font-size: 1rem;
+          background: #f8fafc;
+          transition: border 0.2s;
+        }
+        input[type="text"]:focus {
+          border: 1.5px solid #2980b9;
+          outline: none;
+        }
+        input[type="submit"] {
+          background: linear-gradient(90deg, #2980b9 0%, #6dd5fa 100%);
+          color: #fff;
+          border: none;
+          border-radius: 6px;
+          padding: 10px 24px;
+          font-size: 1rem;
+          font-weight: 700;
+          cursor: pointer;
+          box-shadow: 0 2px 8px rgba(41,128,185,0.08);
+          transition: background 0.2s;
+        }
+        input[type="submit"]:hover {
+          background: linear-gradient(90deg, #2574a9 0%, #48b1f3 100%);
+        }
+        .message {
+          margin: 12px 0 18px 0;
+          padding: 10px 18px;
+          border-radius: 6px;
+          background: #eafaf1;
+          color: #218c5a;
+          font-weight: 500;
+          border-left: 4px solid #27ae60;
+        }
+        .error {
+          background: #fdecea;
+          color: #c0392b;
+          border-left: 4px solid #e74c3c;
+        }
+        .download-link {
+          display: inline-block;
+          margin-bottom: 18px;
+          padding: 8px 18px;
+          background: #f1f8ff;
+          color: #1565c0;
+          border-radius: 6px;
+          text-decoration: none;
+          font-weight: 500;
+          border: 1px solid #b3d1f7;
+          transition: background 0.2s, color 0.2s;
+        }
+        .download-link:hover {
+          background: #d0e6fa;
+          color: #0d47a1;
+        }
+        .graph-section {
+          margin-top: 32px;
+          background: #f8fafc;
+          border-radius: 12px;
+          box-shadow: 0 2px 8px rgba(41,128,185,0.06);
+          padding: 18px 12px 12px 12px;
+        }
+        #cy {
+          width: 100%;
+          height: 520px;
+          border-radius: 8px;
+          background: #fff;
+          border: 1.5px solid #e3eaf2;
+        }
+        footer {
+          text-align: center;
+          color: #b2bec3;
+          font-size: 0.95rem;
+          margin: 40px 0 18px 0;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h1>Movie Script to XML & Graph</h1>
+        <div class="subtitle">Paste an IMSDb script URL to generate dialogue XML and visualize character interactions as a network graph.</div>
+        <form method="post" action="/">
+          <input type="text" name="url" placeholder="e.g. https://imsdb.com/scripts/Forrest-Gump.html" size="60" required>
+          <input type="submit" value="Convert & Visualize">
+        </form>
+        {% if message %}
+          <div class="message{% if 'fail' in message.lower() or 'error' in message.lower() or 'no url' in message.lower() %} error{% endif %}">{{ message }}</div>
+        {% endif %}
+        {% if last_xml %}
+          <a class="download-link" href="/download_xml">&#128190; Download XML</a>
+        {% endif %}
+        {% if show_graph %}
+        <div class="graph-section">
+          <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Character Interaction Graph</h2>
+          <div id="cy"></div>
+        </div>
+        <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+        <script>
+        fetch('/graph_data')
+          .then(res => res.json())
+          .then(data => {
+            cytoscape({
+              container: document.getElementById('cy'),
+              elements: [...data.nodes, ...data.edges],
+              style: [
+                { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#2980b9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center', 'font-size': '18px', 'text-outline-width': 2, 'text-outline-color': '#2980b9' } },
+                { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#6dd5fa', 'target-arrow-color': '#6dd5fa', 'target-arrow-shape': 'triangle', 'font-size': '14px', 'curve-style': 'bezier' } }
+              ],
+              layout: { name: 'cose' }
+            });
+          });
+        </script>
+        {% endif %}
+      </div>
+      <footer>
+        &copy; 2025 Movie Script Parser &middot; Visualization powered by Neo4j & Cytoscape.js
+      </footer>
+    </body>
+    </html>
     ''', message=message, last_xml=last_xml_bytes is not None, show_graph=show_graph)
 
 @app.route("/download_xml")
