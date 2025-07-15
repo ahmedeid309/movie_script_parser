@@ -9,11 +9,9 @@ import xml.etree.ElementTree as ET
 app = Flask(__name__)
 
 # --- Neo4j connection ---
-# Set your Neo4j credentials here. These must match your Neo4j Desktop setup.
-# Default username is 'neo4j'. The password is what you set when creating the database (e.g., 'forrest123').
 NEO4J_URI = "bolt://localhost:7687"
-NEO4J_USER = "neo4j"  # Change if your username is different
-NEO4J_PASSWORD = "forrest123"  # Change to your actual password
+NEO4J_USER = "neo4j"
+NEO4J_PASSWORD = "forrest123"
 
 driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
 
@@ -301,7 +299,11 @@ def index():
                 { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#2980b9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center', 'font-size': '18px', 'text-outline-width': 2, 'text-outline-color': '#2980b9' } },
                 { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#6dd5fa', 'target-arrow-color': '#6dd5fa', 'target-arrow-shape': 'triangle', 'font-size': '14px', 'curve-style': 'bezier' } }
               ],
-              layout: { name: 'cose' }
+              layout: {
+                name: 'grid', // Changed layout to 'grid' for better spacing
+                rows: 3, // Adjust grid rows as needed
+                padding: 20
+              }
             });
           });
         </script>
@@ -333,4 +335,4 @@ def graph_data():
     return jsonify(data)
 
 if __name__ == "__main__":
-    app.run(debug=True) 
+    app.run(debug=True)
