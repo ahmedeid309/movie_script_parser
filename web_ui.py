@@ -297,7 +297,8 @@ def index():
               elements: [...data.nodes, ...data.edges],
               style: [
                 { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#2980b9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center', 'font-size': '18px', 'text-outline-width': 2, 'text-outline-color': '#2980b9' } },
-                { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#6dd5fa', 'target-arrow-color': '#6dd5fa', 'target-arrow-shape': 'triangle', 'font-size': '14px', 'curve-style': 'bezier' } }
+                { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#6dd5fa', 'target-arrow-color': '#6dd5fa', 'target-arrow-shape': 'triangle', 'font-size': '14px', 'curve-style': 'bezier' } },
+                { selector: 'edge:selected', style: { 'line-color': '#e74c3c', 'width': 6, 'z-index': 9999, 'target-arrow-color': '#e74c3c' } }
               ],
               layout: {
                 name: 'grid', // Changed layout to 'grid' for better spacing
