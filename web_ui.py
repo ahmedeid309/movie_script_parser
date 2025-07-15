@@ -1,12 +1,24 @@
-from flask import Flask, request, render_template_string, send_file, redirect, url_for
+from flask import Flask, request, render_template_string, send_file, jsonify
 import requests
 from bs4 import BeautifulSoup
 import re
 import io
 from neo4j import GraphDatabase
-from flask import jsonify
+import xml.etree.ElementTree as ET
 
 app = Flask(__name__)
+
+# --- Neo4j connection ---
+# Set your Neo4j credentials here. These must match your Neo4j Desktop setup.
+# Default username is 'neo4j'. The password is what you set when creating the database (e.g., 'forrest123').
+NEO4J_URI = "bolt://localhost:7687"
+NEO4J_USER = "neo4j"  # Change if your username is different
+NEO4J_PASSWORD = "forrest123"  # Change to your actual password
+
+driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
+
+# Store the last XML in memory for download
+last_xml_bytes = None
 
 # --- Parsing logic from imsdb_to_xml.py ---
 def fetch_script(url):
@@ -76,17 +88,7 @@ def parse_dialogue(html, max_scenes=15):
     xml.append("</script>")
     return "".join(xml)
 
-# --- Neo4j connection ---
-# Set your Neo4j credentials here. These must match your Neo4j Desktop setup.
-# Default username is 'neo4j'. The password is what you set when creating the database (e.g., 'forrest123').
-NEO4J_URI = "bolt://localhost:7687"
-NEO4J_USER = "neo4j"  # Change if your username is different
-NEO4J_PASSWORD = "forrest123"  # Change to your actual password
-
-driver = GraphDatabase.driver(NEO4J_URI, auth=(NEO4J_USER, NEO4J_PASSWORD))
-
 def extract_interactions_from_xml(xml_str):
-    import xml.etree.ElementTree as ET
     root = ET.fromstring(xml_str)
     interactions = []
     for scene in root.findall(".//scene"):
@@ -104,7 +106,6 @@ def extract_interactions_from_xml(xml_str):
 
 def insert_interactions_neo4j(interactions):
     with driver.session() as session:
-        # Optional: clear previous data
         session.run("MATCH (n) DETACH DELETE n")
         for inter in interactions:
             session.run(
@@ -125,49 +126,65 @@ def get_graph_data():
             "edges": [{"data": {"source": record["source"], "target": record["target"], "scene": record["scene"]}} for record in edges]
         }
 
-# --- Flask routes ---
-HTML_FORM = '''
-<!doctype html>
-<title>Script to XML Converter</title>
-<h2>Movie Script to XML</h2>
-<form method="post" action="/convert">
-  Script URL: <input type="text" name="url" size="60" required>
-  <input type="submit" value="Convert">
-</form>
-'''
-
-@app.route("/", methods=["GET"])
+@app.route("/", methods=["GET", "POST"])
 def index():
-    return render_template_string(HTML_FORM)
-
-@app.route("/convert", methods=["POST"])
-def convert():
-    url = request.form.get("url")
-    if not url:
-        return "No URL provided.", 400
-    html = fetch_script(url)
-    if not html:
-        return "Failed to fetch script from the provided URL.", 400
-    xml = parse_dialogue(html)
-    if not xml:
-        return "Failed to parse script. Is it a valid IMSDb script page?", 400
-    # Extract interactions and insert into Neo4j
-    interactions = extract_interactions_from_xml(xml)
-    insert_interactions_neo4j(interactions)
-    # Prepare XML as a downloadable file
-    xml_bytes = io.BytesIO(xml.encode("utf-8"))
-    xml_bytes.seek(0)
-    # After conversion, offer link to graph page
-    html_response = f'''
-    <p>XML generated and graph created in Neo4j.</p>
-    <a href="/graph">View Interaction Graph</a><br><br>
-    <a href="/">Back to Home</a><br><br>
-    <a href="/download_xml">Download XML</a>
-    '''
-    # Store XML in session for download (or use a temp file if needed)
     global last_xml_bytes
-    last_xml_bytes = xml_bytes
-    return html_response
+    message = None
+    show_graph = False
+    if request.method == "POST":
+        url = request.form.get("url")
+        if not url:
+            message = "No URL provided."
+        else:
+            html = fetch_script(url)
+            if not html:
+                message = "Failed to fetch script from the provided URL."
+            else:
+                xml = parse_dialogue(html)
+                if not xml:
+                    message = "Failed to parse script. Is it a valid IMSDb script page?"
+                else:
+                    interactions = extract_interactions_from_xml(xml)
+                    insert_interactions_neo4j(interactions)
+                    last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
+                    last_xml_bytes.seek(0)
+                    message = "XML generated and graph created in Neo4j."
+                    show_graph = True
+    else:
+        # On GET, show graph if data exists
+        show_graph = last_xml_bytes is not None
+    return render_template_string('''
+    <!doctype html>
+    <title>Script to XML Converter & Graph</title>
+    <h2>Movie Script to XML & Graph</h2>
+    <form method="post" action="/">
+      Script URL: <input type="text" name="url" size="60" required>
+      <input type="submit" value="Convert">
+    </form>
+    {% if message %}<p>{{ message }}</p>{% endif %}
+    {% if last_xml %}
+      <a href="/download_xml">Download XML</a><br><br>
+    {% endif %}
+    {% if show_graph %}
+    <div id="cy" style="width: 800px; height: 600px; border: 1px solid #ccc;"></div>
+    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
+    <script>
+    fetch('/graph_data')
+      .then(res => res.json())
+      .then(data => {
+        cytoscape({
+          container: document.getElementById('cy'),
+          elements: [...data.nodes, ...data.edges],
+          style: [
+            { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#0074D9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center' } },
+            { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#aaa', 'target-arrow-color': '#aaa', 'target-arrow-shape': 'triangle' } }
+          ],
+          layout: { name: 'cose' }
+        });
+      });
+    </script>
+    {% endif %}
+    ''', message=message, last_xml=last_xml_bytes is not None, show_graph=show_graph)
 
 @app.route("/download_xml")
 def download_xml():
@@ -186,35 +203,6 @@ def download_xml():
 def graph_data():
     data = get_graph_data()
     return jsonify(data)
-
-@app.route("/graph")
-def graph():
-    return render_template_string('''
-    <!doctype html>
-    <title>Interaction Graph</title>
-    <h2>Character Interaction Graph</h2>
-    <div id="cy" style="width: 800px; height: 600px; border: 1px solid #ccc;"></div>
-    <a href="/">Back to Home</a>
-    <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
-    <script>
-    fetch('/graph_data')
-      .then(res => res.json())
-      .then(data => {
-        cytoscape({
-          container: document.getElementById('cy'),
-          elements: [...data.nodes, ...data.edges],
-          style: [
-            { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#0074D9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center' } },
-            { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#aaa', 'target-arrow-color': '#aaa', 'target-arrow-shape': 'triangle' } }
-          ],
-          layout: { name: 'cose' }
-        });
-      });
-    </script>
-    ''')
-
-# For XML download
-last_xml_bytes = None
 
 if __name__ == "__main__":
     app.run(debug=True) 
