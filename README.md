@@ -39,19 +39,65 @@ Welcome to **ForrestDB**, a Neo4j database containing a small sample of characte
 - **Query Interactions**: Explore 6 relationships (e.g., Forrest->Nurse, Scene 1).  
 - **Visualize the Graph**: Display the network in Neo4j Browser’s Graph tab.  
 - **Analyze Connections**: Identify the most connected character (e.g., Mrs. Gump).  
+## Sample Queries
 
-## Sample Queries  
-### Graph View  
+### Forrest Gump Queries
+
+#### Graph View
 1. All characters: `MATCH (c:Character) RETURN c;`  
+   - Returns all 4 characters (e.g., Doctor, Forrest, Mrs. Gump, Nurse).
 2. All interactions: `MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1, r, c2;`  
+   - Displays all 6 relationships.
 3. Forrest’s interactions: `MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN c, r, other;`  
+   - Shows Forrest's specific interactions.
 4. All relationships: `MATCH ()-[r:INTERACTS]->() RETURN r;`  
+   - Lists detailed relationship data.
 
-### Table View  
+#### Table View
 1. Character list: `MATCH (c:Character) RETURN c.id AS Character;`  
+   - Lists all character IDs.
 2. Interaction details: `MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene;`  
+   - Details interactions by scene.
 3. Forrest’s connections: `MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN other.id AS InteractedWith, r.scene AS Scene;`  
+   - Shows Forrest's interaction partners.
 4. Most connected: `MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC LIMIT 1;`  
+   - Identifies the most interactive character.
+
+### The Shawshank Redemption Queries
+
+#### Graph View
+1. All characters: `MATCH (c:Character) WHERE c.movie = "The Shawshank Redemption" RETURN c;`  
+   - Returns all characters for the movie.
+2. All interactions: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Shawshank Redemption"}]->(c2:Character) RETURN c1, r, c2;`  
+   - Shows movie-specific interactions.
+3. Andy’s interactions: `MATCH (c:Character {id: "Andy"})-[r:INTERACTS]->(other) WHERE c.movie = "The Shawshank Redemption" RETURN c, r, other;`  
+   - Displays Andy's interactions.
+
+#### Table View
+1. Character list: `MATCH (c:Character) WHERE c.movie = "The Shawshank Redemption" RETURN c.id AS Character;`  
+   - Lists characters by movie.
+2. Interaction details: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Shawshank Redemption"}]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene;`  
+   - Details interactions by scene.
+3. Andy’s connections: `MATCH (c:Character {id: "Andy"})-[r:INTERACTS]->(other) WHERE c.movie = "The Shawshank Redemption" RETURN other.id AS InteractedWith, r.scene AS Scene;`  
+   - Shows Andy's interaction partners.
+
+### The Godfather Queries
+
+#### Graph View
+1. All characters: `MATCH (c:Character) WHERE c.movie = "The Godfather" RETURN c;`  
+   - Returns all characters for the movie.
+2. All interactions: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Godfather"}]->(c2:Character) RETURN c1, r, c2;`  
+   - Shows movie-specific interactions.
+3. Michael’s interactions: `MATCH (c:Character {id: "Michael"})-[r:INTERACTS]->(other) WHERE c.movie = "The Godfather" RETURN c, r, other;`  
+   - Displays Michael's interactions.
+
+#### Table View
+1. Character list: `MATCH (c:Character) WHERE c.movie = "The Godfather" RETURN c.id AS Character;`  
+   - Lists characters by movie.
+2. Interaction details: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Godfather"}]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene;`  
+   - Details interactions by scene.
+3. Michael’s connections: `MATCH (c:Character {id: "Michael"})-[r:INTERACTS]->(other) WHERE c.movie = "The Godfather" RETURN other.id AS InteractedWith, r.scene AS Scene;`  
+   - Shows Michael's interaction partners.
 
 ## Purpose of Each File  
 This section explains the role of each file in the folder:  
@@ -78,7 +124,7 @@ This section explains the role of each file in the folder:
 ## Notes  
 - **Security**: Change the default password after first login.  
 - **Usage**: For educational purposes only; *Forrest Gump* data is under fair use.  
-- **Support**: Contact st196462@stud.uni-stuttgart.de, st192266@stud.uni-stuttgart.de, st196689@stud.uni-stuttgart.de for assistance or report issues.  
+- **Support**: Contact st196462@stud.uni-stuttgart.de for assistance or report issues.  
 
 ## Acknowledgments  
-Developed by Shehabeldin Solyman, Ahmed Eid, Ziad Elshereif for the Text Technology course, Universität Stuttgart, 2025.  
+Developed by Shehabeldin Solyman, Ahmed Eid, Ziad Elsherif for the Text Technology course, Universität Stuttgart, 2025.  
