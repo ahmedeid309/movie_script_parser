@@ -13,9 +13,9 @@ from templates import MAIN_PAGE_TEMPLATE, INTERACTIONS_PAGE_TEMPLATE, LAFGRAF_PA
 from config import XML_DOWNLOAD_FILENAME, XML_MIMETYPE
 from lafgraf_generator import lafgraf_generator
 
-# Global variables to store the last XML files for download
-last_dialogue_xml_bytes = None
-last_interactions_xml_bytes = None
+# Global variables to store the last XML content for download
+last_dialogue_xml = None
+last_interactions_xml = None
 
 
 def register_routes(app):
@@ -24,7 +24,7 @@ def register_routes(app):
     @app.route("/", methods=["GET", "POST"])
     def index():
         """Main page route - handles script URL submission and displays results."""
-        global last_dialogue_xml_bytes, last_interactions_xml_bytes
+        global last_dialogue_xml, last_interactions_xml
         message = None
         show_graph = False
         neo4j_available = db.test_connection()
@@ -52,23 +52,21 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
                             message = "Failed to insert interactions into database."
                         else:
                             # Store both XML formats for download
-                            last_dialogue_xml_bytes = io.BytesIO(dialogue_xml.encode("utf-8"))
-                            last_dialogue_xml_bytes.seek(0)
-                            last_interactions_xml_bytes = io.BytesIO(interactions_xml.encode("utf-8"))
-                            last_interactions_xml_bytes.seek(0)
+                            last_dialogue_xml = dialogue_xml
+                            last_interactions_xml = interactions_xml
                             message = "Database cleared and new movie script loaded. Both XML formats generated and graph created in Neo4j."
                             show_graph = True
         else:
             # GET request - show existing graph if available
-            show_graph = last_dialogue_xml_bytes is not None and neo4j_available
+            show_graph = last_dialogue_xml is not None and neo4j_available
             if not neo4j_available:
-                last_dialogue_xml_bytes = None  # Clear any existing XML when Neo4j is not available
-                last_interactions_xml_bytes = None
+                last_dialogue_xml = None  # Clear any existing XML when Neo4j is not available
+                last_interactions_xml = None
         
         return render_template_string(
             MAIN_PAGE_TEMPLATE,
             message=message,
-            last_xml=last_dialogue_xml_bytes is not None,
+            last_xml=last_dialogue_xml is not None,
             show_graph=show_graph,
             neo4j_available=neo4j_available
         )
@@ -76,13 +74,16 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
     @app.route("/download_xml")
     def download_xml():
         """Download the generated dialogue XML file."""
-        global last_dialogue_xml_bytes
-        if not last_dialogue_xml_bytes:
+        global last_dialogue_xml
+        if not last_dialogue_xml:
             return "No dialogue XML available.", 400
         
-        last_dialogue_xml_bytes.seek(0)
+        # Create a new BytesIO object for this download
+        dialogue_xml_bytes = io.BytesIO(last_dialogue_xml.encode("utf-8"))
+        dialogue_xml_bytes.seek(0)
+        
         return send_file(
-            last_dialogue_xml_bytes,
+            dialogue_xml_bytes,
             mimetype=XML_MIMETYPE,
             as_attachment=True,
             download_name="dialogue.xml"
@@ -91,13 +92,16 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
     @app.route("/download_interactions_xml")
     def download_interactions_xml():
         """Download the generated simple interactions XML file."""
-        global last_interactions_xml_bytes
-        if not last_interactions_xml_bytes:
+        global last_interactions_xml
+        if not last_interactions_xml:
             return "No interactions XML available.", 400
         
-        last_interactions_xml_bytes.seek(0)
+        # Create a new BytesIO object for this download
+        interactions_xml_bytes = io.BytesIO(last_interactions_xml.encode("utf-8"))
+        interactions_xml_bytes.seek(0)
+        
         return send_file(
-            last_interactions_xml_bytes,
+            interactions_xml_bytes,
             mimetype=XML_MIMETYPE,
             as_attachment=True,
             download_name="interactions.xml"
