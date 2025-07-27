@@ -65,6 +65,16 @@ The application will be available at `http://localhost:5000`
 4. Explore the character interaction graph
 5. Use the analysis tools to gain insights
 
+### 5. Walkthrough Video
+
+For a detailed demonstration of the application's features and capabilities, watch the **Walkthrough.mp4** video included in this project. The video provides:
+
+- Step-by-step guide through all functionalities
+- Examples of graph and table visualizations and analysis
+- Overview of export options and query capabilities
+
+This walkthrough is perfect for new users or anyone wanting to understand the full potential of the Movie Interaction Graph application.
+
 ## Project Structure
 
 ```
@@ -72,6 +82,8 @@ movie_script_parser/
 ├── main.py                # Main entry point
 ├── requirements.txt       # Python dependencies
 ├── README.md             # This documentation
+├── Walkthrough.mp4        # Video demonstration of the application
+├── queries.cypher         # Sample Cypher queries for graph and table analysis
 ├── src/                  # Source code
 │   ├── app.py            # Flask application
 │   ├── config.py         # Configuration settings
@@ -83,18 +95,12 @@ movie_script_parser/
 ├── data/                 # Data files
 │   ├── *.xml            # Generated XML files
 │   ├── *.json           # JSON data files
-│   ├── *.cypher         # Cypher query files
 │   ├── *.html           # Sample HTML scripts
 │   ├── *.png            # Graph screenshots
 │   └── *.dump           # Database dumps
-├── queries.cypher        # Sample Cypher queries for graph and table analysis
-├── docs/                 # Documentation
-│   ├── *.pdf            # Project documents
-│   └── *.txt            # Log files and notes
-└── examples/             # Example scripts
-    ├── imsdb_to_xml.py  # Legacy script parser
-    ├── interaction_extraction.py # Interaction extraction
-    └── xml_to_json.xsl  # XSL transformation
+└── docs/                 # Documentation
+    ├── *.pdf            # Project documents
+    └── *.txt            # Log files and notes
 ```
 
 ## Detailed Module Documentation
