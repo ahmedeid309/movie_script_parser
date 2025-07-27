@@ -500,14 +500,10 @@ class LAFGrafGenerator:
             # Generate simplified LAF/GrAF XML (easier to understand)
             xml_content = self.create_simplified_lafgraf_xml(interactions)
             
-            # Create summary message
-            characters = self.get_unique_characters(interactions)
-            character_stats = self.analyze_characters_universally(interactions)
-            main_characters = sum(1 for stats in character_stats.values() if stats.get('importance') == 'main')
+            # Generate comprehensive summary
+            summary = self.generate_character_analysis_summary(interactions)
             
-            message = f"Generated simplified LAF/GrAF XML with {len(characters)} characters ({main_characters} main) and {len(interactions)} interactions."
-            
-            return xml_content, message
+            return xml_content, summary
             
         except Exception as e:
             return "", f"Error generating LAF/GrAF XML: {str(e)}"
@@ -523,6 +519,137 @@ class LAFGrafGenerator:
             LAF/GrAF XML string
         """
         return self.create_simplified_lafgraf_xml(interactions)
+    
+    def generate_character_analysis_summary(self, interactions: List[Dict]) -> str:
+        """
+        Generate a comprehensive summary of character interactions and patterns.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            
+        Returns:
+            Formatted summary string
+        """
+        if not interactions:
+            return "No interactions found to analyze."
+        
+        # Get character statistics
+        character_stats = self.analyze_characters_universally(interactions)
+        scene_stats = self.analyze_scenes_universally(interactions)
+        interaction_patterns = self.analyze_interactions_universally(interactions)
+        
+        # Basic counts
+        total_characters = len(character_stats)
+        total_interactions = len(interactions)
+        total_scenes = len(scene_stats)
+        
+        # Character importance breakdown
+        main_chars = [char for char, stats in character_stats.items() if stats.get('importance') == 'main']
+        supporting_chars = [char for char, stats in character_stats.items() if stats.get('importance') == 'supporting']
+        minor_chars = [char for char, stats in character_stats.items() if stats.get('importance') == 'minor']
+        
+        # Most active characters (top 5)
+        sorted_chars = sorted(character_stats.items(), key=lambda x: x[1]['total_interactions'], reverse=True)
+        top_characters = sorted_chars[:5]
+        
+        # Most active scenes
+        sorted_scenes = sorted(scene_stats.items(), key=lambda x: x[1]['interaction_count'], reverse=True)
+        top_scenes = sorted_scenes[:3]
+        
+        # Interaction type breakdown
+        dialogue_count = sum(1 for interaction in interactions if interaction['from'] != interaction['to'])
+        monologue_count = sum(1 for interaction in interactions if interaction['from'] == interaction['to'])
+        
+        # Most frequent character pairs
+        pair_frequencies = {}
+        for interaction in interactions:
+            pair = tuple(sorted([interaction['from'], interaction['to']]))
+            pair_frequencies[pair] = pair_frequencies.get(pair, 0) + 1
+        
+        top_pairs = sorted(pair_frequencies.items(), key=lambda x: x[1], reverse=True)[:5]
+        
+        # Build summary
+        summary_parts = [
+            "<h3>CHARACTER INTERACTION ANALYSIS SUMMARY</h3>",
+            "",
+            "<h4>Overall Statistics</h4>",
+            "<ul>",
+            f"<li>Total Characters: {total_characters}</li>",
+            f"<li>Total Interactions: {total_interactions}</li>",
+            f"<li>Total Scenes: {total_scenes}</li>",
+            "</ul>",
+            "",
+            "<h4>Character Importance Distribution</h4>",
+            "<ul>",
+            f"<li>Main Characters: {len(main_chars)} ({', '.join(main_chars) if main_chars else 'None'})</li>",
+            f"<li>Supporting Characters: {len(supporting_chars)} ({', '.join(supporting_chars) if supporting_chars else 'None'})</li>",
+            f"<li>Minor Characters: {len(minor_chars)} ({', '.join(minor_chars) if minor_chars else 'None'})</li>",
+            "</ul>",
+            "",
+            "<h4>Most Active Characters (Top 5)</h4>",
+            "<ol>"
+        ]
+        
+        for i, (char, stats) in enumerate(top_characters, 1):
+            summary_parts.append(f"<li>{char}: {stats['total_interactions']} interactions ({stats['importance']} character)</li>")
+        
+        summary_parts.extend([
+            "</ol>",
+            "",
+            "<h4>Interaction Types</h4>",
+            "<ul>",
+            f"<li>Dialogues: {dialogue_count} ({dialogue_count/total_interactions*100:.1f}%)</li>",
+            f"<li>Monologues: {monologue_count} ({monologue_count/total_interactions*100:.1f}%)</li>",
+            "</ul>",
+            "",
+            "<h4>Most Active Scenes (Top 3)</h4>",
+            "<ol>"
+        ])
+        
+        for i, (scene_id, stats) in enumerate(top_scenes, 1):
+            summary_parts.append(f"<li>Scene {scene_id}: {stats['interaction_count']} interactions, {stats['character_count']} characters ({stats['complexity']} complexity)</li>")
+        
+        summary_parts.extend([
+            "</ol>",
+            "",
+            "<h4>Most Frequent Character Pairs (Top 5)</h4>",
+            "<ol>"
+        ])
+        
+        for i, (pair, count) in enumerate(top_pairs, 1):
+            char1, char2 = pair
+            if char1 == char2:
+                summary_parts.append(f"<li>{char1} (self-talk): {count} times</li>")
+            else:
+                summary_parts.append(f"<li>{char1} ↔ {char2}: {count} interactions</li>")
+        
+        # Add character role analysis
+        summary_parts.extend([
+            "</ol>",
+            "",
+            "<h4>Character Role Analysis</h4>",
+            "<ul>"
+        ])
+        
+        for char, stats in character_stats.items():
+            if stats.get('importance') in ['main', 'supporting']:
+                role = stats.get('role', 'balanced')
+                scenes = stats.get('scenes_appeared', 0)
+                partners = stats.get('unique_partners', 0)
+                summary_parts.append(f"<li>{char}: {role} role, appears in {scenes} scenes, interacts with {partners} unique characters</li>")
+        
+        summary_parts.extend([
+            "</ul>",
+            "",
+            "<h4>Key Insights</h4>",
+            "<ul>",
+            f"<li>Most interactions occur between: {top_pairs[0][0][0]} and {top_pairs[0][0][1]} ({top_pairs[0][1]} times)</li>" if top_pairs else "<li>No significant interaction patterns found</li>",
+            f"<li>Most complex scene: Scene {top_scenes[0][0]} with {top_scenes[0][1]['character_count']} characters</li>" if top_scenes else "<li>No scene complexity data available</li>",
+            f"<li>Main character with most interactions: {top_characters[0][0]} ({top_characters[0][1]['total_interactions']} interactions)</li>" if top_characters else "<li>No character data available</li>",
+            "</ul>"
+        ])
+        
+        return '\n'.join(summary_parts)
 
 
 # Global instance

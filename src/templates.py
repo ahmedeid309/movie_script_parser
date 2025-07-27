@@ -773,6 +773,63 @@ LAFGRAF_PAGE_TEMPLATE = '''
       margin-bottom: 16px;
       border-left: 4px solid #27ae60;
     }
+    .summary-section {
+      margin: 30px 0;
+    }
+    .summary-section h2 {
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    .summary-content {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-radius: 8px;
+      padding: 30px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.8;
+      font-size: 14px;
+      color: #333;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .summary-content strong {
+      color: #2c3e50;
+      font-weight: 600;
+    }
+    .summary-content h3 {
+      color: #2c3e50;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 20px 0 15px 0;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 8px;
+    }
+    .summary-content h4 {
+      color: #34495e;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 15px 0 10px 0;
+      border-left: 3px solid #3498db;
+      padding-left: 10px;
+    }
+    .summary-content ul, .summary-content ol {
+      margin: 10px 0 15px 20px;
+      padding-left: 20px;
+    }
+    .summary-content li {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+    .summary-content ul li {
+      list-style-type: disc;
+      color: #2c3e50;
+    }
+    .summary-content ol li {
+      list-style-type: decimal;
+      color: #2c3e50;
+    }
     footer {
       text-align: center;
       color: #b2bec3;
@@ -784,22 +841,25 @@ LAFGRAF_PAGE_TEMPLATE = '''
 <body>
   <div class="container">
     <a href="/" class="back-link">← Back to Script Loading</a>
-    <h1>LAF/GrAF Character Interactions</h1>
-    <div class="subtitle">View and download character interactions in LAF/GrAF (Linguistic Annotation Framework/Graph Annotation Framework) format.</div>
+                <h1>Character Analysis Summary</h1>
+            <div class="subtitle">Comprehensive analysis of character interactions, relationships, and story patterns.</div>
     
-    <div class="info-section">
-      <h2>About Simplified LAF/GrAF</h2>
-      <p><strong>LAF/GrAF</strong> (Linguistic Annotation Framework/Graph Annotation Framework) is a standardized XML format for representing linguistic and graph annotations.</p>
-      <p>This <strong>simplified version</strong> focuses on the most important metrics that are easy to understand:</p>
-      <ul>
-        <li><strong>Character Importance:</strong> main, supporting, or minor based on relative interaction frequency</li>
-        <li><strong>Interaction Count:</strong> Total number of interactions for each character</li>
-        <li><strong>Character Names:</strong> Uses actual character names as node IDs for clarity</li>
-        <li><strong>Interaction Types:</strong> dialogue (between characters) or monologue (self-talk)</li>
-        <li><strong>Scene Information:</strong> Which scene each interaction occurs in</li>
-      </ul>
-      <p>The simplified LAF/GrAF format provides clear, understandable insights into character interactions.</p>
-    </div>
+                <div class="info-section">
+              <h2>About Character Analysis Summary</h2>
+              <p>This analysis provides a comprehensive <strong>summary report</strong> of character interactions and patterns from the movie script.</p>
+              <p>The summary includes:</p>
+              <ul>
+                <li><strong>Overall Statistics:</strong> Total characters, interactions, and scenes</li>
+                <li><strong>Character Importance:</strong> Main, supporting, and minor characters</li>
+                <li><strong>Most Active Characters:</strong> Top 5 characters by interaction count</li>
+                <li><strong>Interaction Types:</strong> Breakdown of dialogues vs monologues</li>
+                <li><strong>Most Active Scenes:</strong> Scenes with highest interaction density</li>
+                <li><strong>Character Relationships:</strong> Most frequent character pairs</li>
+                <li><strong>Role Analysis:</strong> Speaking patterns and character centrality</li>
+                <li><strong>Key Insights:</strong> Most important patterns and relationships</li>
+              </ul>
+              <p>This summary provides clear, actionable insights into the character dynamics and story structure.</p>
+            </div>
     
     {% if not neo4j_available %}
     <div class="error-message">
@@ -809,8 +869,9 @@ LAFGRAF_PAGE_TEMPLATE = '''
     {% else %}
     
     {% if lafgraf_message %}
-    <div class="success-message">
-      <strong>✅ {{ lafgraf_message }}</strong>
+    <div class="summary-section">
+      <h2>Analysis Results</h2>
+      <div class="summary-content">{{ lafgraf_message | safe }}</div>
     </div>
     {% endif %}
     
@@ -832,7 +893,7 @@ LAFGRAF_PAGE_TEMPLATE = '''
     {% endif %}
   </div>
   <footer>
-    &copy; 2025 Movie Script Parser &middot; Simplified LAF/GrAF Analysis
+         &copy; 2025 Movie Script Parser &middot; Character Analysis Summary
   </footer>
 </body>
 </html>
