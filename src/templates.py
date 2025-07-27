@@ -142,6 +142,7 @@ MAIN_PAGE_TEMPLATE = '''
     {% if last_xml and neo4j_available %}
       <a class="download-link" href="/download_xml">&#128190; Download XML</a>
       <a class="download-link" href="/interactions" style="margin-left: 10px;">🔍 Go to Interactions Analysis</a>
+      <a class="download-link" href="/lafgraf" style="margin-left: 10px;">📊 View LAF/GrAF Format</a>
     {% endif %}
     {% if show_graph %}
     <div class="graph-section">
@@ -641,6 +642,195 @@ INTERACTIONS_PAGE_TEMPLATE = '''
   </div>
   <footer>
     &copy; 2025 Movie Script Parser &middot; Visualization powered by Neo4j & Cytoscape.js
+  </footer>
+</body>
+</html>
+'''
+
+
+# LAF/GrAF page template
+LAFGRAF_PAGE_TEMPLATE = '''
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAF/GrAF Character Interactions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f6fb;
+      font-family: 'Roboto', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 32px 36px 36px 36px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #6c7a89;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      padding: 8px 18px;
+      background: #f1f8ff;
+      color: #1565c0;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid #b3d1f7;
+      transition: background 0.2s, color 0.2s;
+    }
+    .back-link:hover {
+      background: #d0e6fa;
+      color: #0d47a1;
+    }
+    .info-section {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .info-section h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: #1565c0;
+      font-weight: 600;
+    }
+    .info-section p {
+      color: #6c7a89;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .xml-section {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .xml-section h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: #1565c0;
+      font-weight: 600;
+    }
+    .xml-content {
+      background: #fff;
+      border: 1px solid #d1d8e0;
+      border-radius: 6px;
+      padding: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    .download-btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 12px;
+      transition: background 0.2s;
+    }
+    .download-btn:hover {
+      background: linear-gradient(90deg, #229954 0%, #27ae60 100%);
+    }
+    .error-message {
+      background: #fdecea;
+      color: #c0392b;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      border-left: 4px solid #e74c3c;
+    }
+    .success-message {
+      background: #eafaf1;
+      color: #218c5a;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      border-left: 4px solid #27ae60;
+    }
+    footer {
+      text-align: center;
+      color: #b2bec3;
+      font-size: 0.95rem;
+      margin: 40px 0 18px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">← Back to Script Loading</a>
+    <h1>LAF/GrAF Character Interactions</h1>
+    <div class="subtitle">View and download character interactions in LAF/GrAF (Linguistic Annotation Framework/Graph Annotation Framework) format.</div>
+    
+    <div class="info-section">
+      <h2>About LAF/GrAF</h2>
+      <p><strong>LAF/GrAF</strong> (Linguistic Annotation Framework/Graph Annotation Framework) is a standardized XML format for representing linguistic and graph annotations.</p>
+      <p>This format provides a structured way to represent character interactions with:</p>
+      <ul>
+        <li><strong>Nodes:</strong> Characters with unique identifiers and labels</li>
+        <li><strong>Edges:</strong> Interactions between characters with scene information</li>
+        <li><strong>Metadata:</strong> Structured annotations for analysis</li>
+      </ul>
+      <p>The LAF/GrAF format is widely used in computational linguistics and text analysis research.</p>
+    </div>
+    
+    {% if not neo4j_available %}
+    <div class="error-message">
+      <strong>⚠️ Neo4j Database Not Available</strong><br>
+      Please go back to the main page and load a movie script first to generate LAF/GrAF data.
+    </div>
+    {% else %}
+    
+    {% if lafgraf_message %}
+    <div class="success-message">
+      <strong>✅ {{ lafgraf_message }}</strong>
+    </div>
+    {% endif %}
+    
+    {% if lafgraf_xml %}
+    <div class="xml-section">
+      <h2>Generated LAF/GrAF XML</h2>
+      <div class="xml-content">{{ lafgraf_xml }}</div>
+      <div style="margin-top: 16px;">
+        <a href="/download_lafgraf" class="download-btn">📥 Download LAF/GrAF XML</a>
+      </div>
+    </div>
+    {% else %}
+    <div class="error-message">
+      <strong>No LAF/GrAF Data Available</strong><br>
+      Please load a movie script first to generate character interaction data.
+    </div>
+    {% endif %}
+    
+    {% endif %}
+  </div>
+  <footer>
+    &copy; 2025 Movie Script Parser &middot; LAF/GrAF Integration
   </footer>
 </body>
 </html>

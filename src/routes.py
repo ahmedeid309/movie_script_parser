@@ -9,8 +9,9 @@ import io
 from flask import request, render_template_string, send_file, jsonify
 from database import db
 from script_parser import process_script_url
-from templates import MAIN_PAGE_TEMPLATE, INTERACTIONS_PAGE_TEMPLATE
+from templates import MAIN_PAGE_TEMPLATE, INTERACTIONS_PAGE_TEMPLATE, LAFGRAF_PAGE_TEMPLATE
 from config import XML_DOWNLOAD_FILENAME, XML_MIMETYPE
+from lafgraf_generator import lafgraf_generator
 
 # Global variable to store the last XML for download
 last_xml_bytes = None
@@ -114,4 +115,44 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
                 return jsonify({"error": result["error"]}), 500
                 
         except Exception as e:
-            return jsonify({"error": f"Query execution failed: {str(e)}"}), 500 
+            return jsonify({"error": f"Query execution failed: {str(e)}"}), 500
+
+    @app.route("/lafgraf")
+    def lafgraf_page():
+        """LAF/GrAF page route."""
+        neo4j_available = db.test_connection()
+        
+        # Generate LAF/GrAF XML if database is available
+        lafgraf_xml = ""
+        lafgraf_message = ""
+        if neo4j_available:
+            lafgraf_xml, lafgraf_message = lafgraf_generator.generate_lafgraf_from_database()
+        
+        return render_template_string(
+            LAFGRAF_PAGE_TEMPLATE,
+            neo4j_available=neo4j_available,
+            lafgraf_xml=lafgraf_xml,
+            lafgraf_message=lafgraf_message
+        )
+
+    @app.route("/download_lafgraf")
+    def download_lafgraf():
+        """Download the generated LAF/GrAF XML file."""
+        if not db.test_connection():
+            return "Neo4j database not available.", 400
+        
+        lafgraf_xml, message = lafgraf_generator.generate_lafgraf_from_database()
+        
+        if not lafgraf_xml:
+            return message, 400
+        
+        # Create bytes object for download
+        lafgraf_bytes = io.BytesIO(lafgraf_xml.encode("utf-8"))
+        lafgraf_bytes.seek(0)
+        
+        return send_file(
+            lafgraf_bytes,
+            mimetype="application/xml",
+            as_attachment=True,
+            download_name="character_interactions_lafgraf.xml"
+        ) 

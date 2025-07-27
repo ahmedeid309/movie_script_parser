@@ -12,25 +12,43 @@ The Movie Script Parser is a web application that processes movie scripts from I
 - **Graph Visualization**: Interactive network graphs using Cytoscape.js
 - **Database Integration**: Neo4j graph database for relationship analysis
 - **Query Interface**: Custom Cypher queries for advanced analysis
+- **LAF/GrAF Integration**: Generate standardized linguistic annotation format
 - **Modern UI**: Responsive web interface with modern design
 
 ## Project Structure
 
 ```
 movie_script_parser/
-├── app.py                 # Main Flask application entry point
-├── config.py              # Configuration settings and constants
-├── database.py            # Neo4j database operations
-├── script_parser.py       # Script parsing and XML generation
-├── templates.py           # HTML templates and styling
-├── routes.py              # Flask route handlers
+├── main.py                # Main entry point
 ├── requirements.txt       # Python dependencies
-└── README.md             # This documentation
+├── README.md             # This documentation
+├── src/                  # Source code
+│   ├── app.py            # Flask application
+│   ├── config.py         # Configuration settings
+│   ├── database.py       # Database operations
+│   ├── script_parser.py  # Script parsing logic
+│   ├── templates.py      # HTML templates
+│   ├── routes.py         # Flask routes
+│   └── lafgraf_generator.py # LAF/GrAF XML generator
+├── data/                 # Data files
+│   ├── *.xml            # Generated XML files
+│   ├── *.json           # JSON data files
+│   ├── *.cypher         # Cypher query files
+│   ├── *.html           # Sample HTML scripts
+│   ├── *.png            # Graph screenshots
+│   └── *.dump           # Database dumps
+├── docs/                 # Documentation
+│   ├── *.pdf            # Project documents
+│   └── *.txt            # Log files and notes
+└── examples/             # Example scripts
+    ├── imsdb_to_xml.py  # Legacy script parser
+    ├── interaction_extraction.py # Interaction extraction
+    └── xml_to_json.xsl  # XSL transformation
 ```
 
 ## Module Documentation
 
-### 1. `config.py` - Configuration Management
+### 1. `src/config.py` - Configuration Management
 
 **Purpose**: Centralizes all configuration settings and constants.
 
@@ -50,7 +68,7 @@ movie_script_parser/
 - `FLASK_HOST`: Server host address
 - `FLASK_PORT`: Server port number
 
-### 2. `database.py` - Database Operations
+### 2. `src/database.py` - Database Operations
 
 **Purpose**: Handles all Neo4j database interactions.
 
@@ -71,7 +89,7 @@ movie_script_parser/
 - `execute_query(query)`: Execute custom Cypher queries
 - `clear_database()`: Clear all data from database
 
-### 3. `script_parser.py` - Script Processing
+### 3. `src/script_parser.py` - Script Processing
 
 **Purpose**: Handles script fetching, parsing, and interaction extraction.
 
@@ -89,7 +107,7 @@ movie_script_parser/
 - `process_script_url(url, max_scenes)`: Complete processing pipeline
 - `is_stage_direction(line)`: Detect stage directions
 
-### 4. `templates.py` - HTML Templates
+### 4. `src/templates.py` - HTML Templates
 
 **Purpose**: Contains all HTML templates and styling.
 
@@ -110,7 +128,7 @@ movie_script_parser/
 - Query interface for Neo4j Cypher queries
 - Error handling and user feedback
 
-### 5. `routes.py` - Flask Route Handlers
+### 5. `src/routes.py` - Flask Route Handlers
 
 **Purpose**: Defines all web routes and request handling.
 
@@ -128,7 +146,7 @@ movie_script_parser/
 - `GET /interactions`: Interactions analysis page
 - `POST /execute_query`: Execute Cypher queries
 
-### 6. `app.py` - Main Application
+### 6. `src/app.py` - Main Application
 
 **Purpose**: Entry point and application factory.
 
@@ -137,6 +155,24 @@ movie_script_parser/
 - Route registration
 - Server startup and shutdown
 - Database connection cleanup
+
+### 7. `src/lafgraf_generator.py` - LAF/GrAF Generator
+
+**Purpose**: Generates LAF/GrAF XML format from character interactions.
+
+**Key Features**:
+- Convert character interactions to LAF/GrAF format
+- Generate standardized XML with proper namespaces
+- Support for both database and direct interaction input
+- Structured representation of character relationships
+
+**Main Classes**:
+- `LAFGrafGenerator`: Main generator class
+
+**Key Methods**:
+- `generate_lafgraf_from_database()`: Generate from Neo4j database
+- `generate_lafgraf_from_interactions()`: Generate from interaction list
+- `create_lafgraf_xml()`: Create XML content
 
 ## Installation and Setup
 
@@ -157,7 +193,7 @@ pip install -r requirements.txt
 ### 3. Run the Application
 
 ```bash
-python app.py
+python main.py
 ```
 
 The application will be available at `http://localhost:5000`
@@ -179,7 +215,14 @@ The application will be available at `http://localhost:5000`
 3. Analyze character interactions in table format
 4. Modify graph visualization with custom queries
 
-### 3. Custom Queries
+### 3. LAF/GrAF Format
+
+1. Click "View LAF/GrAF Format"
+2. View generated LAF/GrAF XML with character interactions
+3. Download the standardized XML format
+4. Use for computational linguistics research
+
+### 4. Custom Queries
 
 The application supports custom Neo4j Cypher queries:
 
@@ -232,7 +275,7 @@ ORDER BY r.scene
 
 1. **Neo4j Connection Failed**
    - Ensure Neo4j is running
-   - Check credentials in `config.py`
+   - Check credentials in `src/config.py`
    - Verify port 7687 is accessible
 
 2. **Script Parsing Errors**
@@ -246,7 +289,7 @@ ORDER BY r.scene
    - Ensure graph data is being returned
 
 ### Debug Mode:
-Set `FLASK_DEBUG = True` in `config.py` for detailed error messages.
+Set `FLASK_DEBUG = True` in `src/config.py` for detailed error messages.
 
 ## Future Enhancements
 
