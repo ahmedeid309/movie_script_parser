@@ -158,14 +158,14 @@ movie_script_parser/
 
 ### 7. `src/lafgraf_generator.py` - LAF/GrAF Generator
 
-**Purpose**: Generates enhanced LAF/GrAF XML format from character interactions with comprehensive annotations and metadata.
+**Purpose**: Generates LAF/GrAF XML format from character interactions with comprehensive annotations and metadata.
 
 **Key Features**:
 - Convert character interactions to LAF/GrAF format
 - Generate standardized XML with proper namespaces
 - Support for both database and direct interaction input
 - Comprehensive character and interaction analysis
-- Enhanced metadata and statistical analysis
+- Statistical analysis and network metrics
 - Multiple annotation types for deep insights
 
 **Main Classes**:
@@ -174,14 +174,13 @@ movie_script_parser/
 **Key Methods**:
 - `generate_lafgraf_from_database()`: Generate from Neo4j database
 - `generate_lafgraf_from_interactions()`: Generate from interaction list
-- `create_enhanced_lafgraf_xml()`: Create comprehensive XML with all annotations
-- `create_simplified_lafgraf_xml()`: Create simplified XML with basic annotations
-- `analyze_characters_universally()`: Universal character analysis
-- `analyze_interactions_universally()`: Universal interaction analysis
-- `analyze_scenes_universally()`: Universal scene analysis
+- `create_lafgraf_xml()`: Create comprehensive XML with all annotations
+- `analyze_characters()`: Character analysis using statistical patterns
+- `analyze_interactions()`: Interaction analysis using relationship metrics
+- `analyze_scenes()`: Scene analysis using complexity metrics
 - `generate_character_analysis_summary()`: Generate human-readable summary
 
-**Enhanced Annotations and Metadata**:
+**Annotations and Metadata**:
 
 #### Character Node Annotations:
 - **`importance`**: Character role classification
@@ -301,7 +300,7 @@ The application will be available at `http://localhost:5000`
 
 ## Usage Guide
 
-### 1. Basic Script Processing
+### 1. Script Processing
 
 1. Open the web application
 2. Paste an IMSDb script URL (e.g., `https://imsdb.com/scripts/Forrest-Gump.html`)
@@ -347,7 +346,7 @@ ORDER BY r.scene
 
 ### 1. Maintainability
 - Each module has a single responsibility
-- Easy to locate and fix bugs
+- Straightforward to locate and fix bugs
 - Clear separation of concerns
 
 ### 2. Testability
@@ -356,7 +355,7 @@ ORDER BY r.scene
 - Easier to write comprehensive tests
 
 ### 3. Scalability
-- Easy to add new features
+- Straightforward to add new features
 - Modular design supports team development
 - Clear interfaces between components
 
@@ -367,7 +366,7 @@ ORDER BY r.scene
 
 ### 5. Configuration Management
 - Centralized configuration
-- Easy to modify settings
+- Straightforward to modify settings
 - Environment-specific configurations
 
 ## Troubleshooting
@@ -394,7 +393,7 @@ Set `FLASK_DEBUG = True` in `src/config.py` for detailed error messages.
 
 ## Future Enhancements
 
-The modular architecture makes it easy to add new features:
+The modular architecture makes it straightforward to add new features:
 
 1. **Additional Data Sources**: Add support for other script websites
 2. **Advanced Analytics**: Implement more sophisticated character analysis

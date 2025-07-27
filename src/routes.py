@@ -41,7 +41,7 @@ def register_routes(app):
                     if not db.clear_database():
                         message = "Failed to clear existing database data."
                     elif not db.insert_interactions(interactions):
-                        message = """⚠️ Neo4j Database Not Available
+                        message = """Neo4j Database Not Available
 
 The graph visualization feature requires Neo4j to be running. 
 Download Neo4j Desktop and create a database with username: neo4j, password: forrest123, port: 7687."""

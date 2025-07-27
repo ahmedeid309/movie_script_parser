@@ -140,9 +140,9 @@ MAIN_PAGE_TEMPLATE = '''
       <div class="message{% if 'fail' in message.lower() or 'error' in message.lower() or 'no url' in message.lower() or 'neo4j database not available' in message.lower() %} error{% endif %}">{{ message }}</div>
     {% endif %}
     {% if last_xml and neo4j_available %}
-      <a class="download-link" href="/download_xml">&#128190; Download XML</a>
-      <a class="download-link" href="/interactions" style="margin-left: 10px;">🔍 Go to Interactions Analysis</a>
-      <a class="download-link" href="/lafgraf" style="margin-left: 10px;">📊 View LAF/GrAF Format</a>
+              <a class="download-link" href="/download_xml">Download XML</a>
+                  <a class="download-link" href="/interactions" style="margin-left: 10px;">Go to Interactions Analysis</a>
+            <a class="download-link" href="/lafgraf" style="margin-left: 10px;">View LAF/GrAF Format</a>
     {% endif %}
     {% if show_graph %}
     <div class="graph-section">
@@ -337,7 +337,7 @@ INTERACTIONS_PAGE_TEMPLATE = '''
     
     {% if not neo4j_available %}
     <div class="error-message">
-      <strong>⚠️ Neo4j Database Not Available</strong><br>
+      <strong>Neo4j Database Not Available</strong><br>
       Please go back to the main page and load a movie script first.
     </div>
     {% else %}
@@ -863,7 +863,7 @@ LAFGRAF_PAGE_TEMPLATE = '''
     
     {% if not neo4j_available %}
     <div class="error-message">
-      <strong>⚠️ Neo4j Database Not Available</strong><br>
+      <strong>Neo4j Database Not Available</strong><br>
       Please go back to the main page and load a movie script first to generate LAF/GrAF data.
     </div>
     {% else %}
@@ -880,7 +880,7 @@ LAFGRAF_PAGE_TEMPLATE = '''
       <h2>Generated LAF/GrAF XML</h2>
       <div class="xml-content">{{ lafgraf_xml }}</div>
       <div style="margin-top: 16px;">
-        <a href="/download_lafgraf" class="download-btn">📥 Download LAF/GrAF XML</a>
+        <a href="/download_lafgraf" class="download-btn">Download LAF/GrAF XML</a>
       </div>
     </div>
     {% else %}

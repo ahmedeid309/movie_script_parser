@@ -3,7 +3,7 @@ LAF/GrAF (Linguistic Annotation Framework/Graph Annotation Framework) generator.
 
 This module handles the conversion of character interactions to LAF/GrAF XML format,
 which is a standardized way to represent linguistic and graph annotations.
-Enhanced with analysis features that work for any movie script.
+Includes comprehensive analysis features for character interaction patterns.
 """
 
 import xml.etree.ElementTree as ET
@@ -80,9 +80,9 @@ class LAFGrafGenerator:
             characters.add(interaction["to"])
         return sorted(list(characters))
     
-    def analyze_characters_universally(self, interactions: List[Dict], script_content: str = None) -> Dict[str, Dict]:
+    def analyze_characters(self, interactions: List[Dict], script_content: str = None) -> Dict[str, Dict]:
         """
-        Analyze characters using universal patterns, not specific names.
+        Analyze characters using statistical patterns and network analysis.
         
         Args:
             interactions: List of interaction dictionaries
@@ -187,9 +187,9 @@ class LAFGrafGenerator:
         
         return character_stats
     
-    def analyze_scenes_universally(self, interactions: List[Dict], script_content: str = None) -> Dict[int, Dict]:
+    def analyze_scenes(self, interactions: List[Dict], script_content: str = None) -> Dict[int, Dict]:
         """
-        Analyze scenes using universal patterns.
+        Analyze scenes using statistical patterns and complexity metrics.
         
         Args:
             interactions: List of interaction dictionaries
@@ -240,9 +240,9 @@ class LAFGrafGenerator:
         
         return scene_stats
     
-    def analyze_interactions_universally(self, interactions: List[Dict]) -> Dict[str, Dict]:
+    def analyze_interactions(self, interactions: List[Dict]) -> Dict[str, Dict]:
         """
-        Analyze interactions using universal statistical patterns.
+        Analyze interactions using statistical patterns and relationship metrics.
         
         Args:
             interactions: List of interaction dictionaries
@@ -339,9 +339,9 @@ class LAFGrafGenerator:
         
         return interaction_patterns
     
-    def calculate_enhanced_metadata(self, interactions: List[Dict], character_stats: Dict, scene_stats: Dict) -> Dict:
+    def calculate_metadata(self, interactions: List[Dict], character_stats: Dict, scene_stats: Dict) -> Dict:
         """
-        Calculate enhanced metadata for LAF/GrAF analysis.
+        Calculate comprehensive metadata for LAF/GrAF analysis.
         
         Args:
             interactions: List of interaction dictionaries
@@ -349,7 +349,7 @@ class LAFGrafGenerator:
             scene_stats: Scene analysis results
             
         Returns:
-            Dictionary of enhanced metadata
+            Dictionary of analysis metadata
         """
         total_characters = len(character_stats)
         total_interactions = len(interactions)
@@ -395,63 +395,18 @@ class LAFGrafGenerator:
             'analysis_version': '2.1'
         }
     
-    def create_lafgraf_xml(self, interactions: List[Dict]) -> str:
-        """
-        Create basic LAF/GrAF XML content from interactions.
-        
-        Args:
-            interactions: List of interaction dictionaries
-            
-        Returns:
-            LAF/GrAF XML string
-        """
-        # Get unique characters
-        characters = self.get_unique_characters(interactions)
-        
-        # Create character ID mapping (using safe XML IDs)
-        char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
-        
-        # Build XML
-        xml_parts = [
-            '<?xml version="1.0" encoding="UTF-8"?>',
-            f'<graph xmlns="{self.namespace}">',
-            '  <nodes>'
-        ]
-        
-        # Add nodes (characters)
-        for char in characters:
-            node_id = char_to_id[char]
-            xml_parts.append(f'    <node xml:id="{node_id}"><label>{char}</label></node>')
-        
-        xml_parts.append('  </nodes>')
-        xml_parts.append('  <edges>')
-        
-        # Add edges (interactions)
-        for i, interaction in enumerate(interactions):
-            from_char = interaction["from"]
-            to_char = interaction["to"]
-            scene = interaction["scene"]
-            
-            from_id = char_to_id[from_char]
-            to_id = char_to_id[to_char]
-            edge_id = f"e{i+1}"
-            
-            xml_parts.append(f'    <edge xml:id="{edge_id}" from="{from_id}" to="{to_id}" scene="{scene}"/>')
-        
-        xml_parts.extend(['  </edges>', '</graph>'])
-        
-        return '\n'.join(xml_parts)
+
     
-    def create_enhanced_lafgraf_xml(self, interactions: List[Dict], script_content: str = None) -> str:
+    def create_lafgraf_xml(self, interactions: List[Dict], script_content: str = None) -> str:
         """
-        Create enhanced LAF/GrAF XML with comprehensive annotations and metadata.
+        Create LAF/GrAF XML with comprehensive annotations and metadata.
         
         Args:
             interactions: List of interaction dictionaries
             script_content: Optional script content for additional analysis
             
         Returns:
-            Enhanced LAF/GrAF XML string
+            LAF/GrAF XML string
         """
         if not interactions:
             return ""
@@ -460,31 +415,31 @@ class LAFGrafGenerator:
         char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
         
         # Comprehensive analysis
-        character_stats = self.analyze_characters_universally(interactions, script_content)
-        scene_stats = self.analyze_scenes_universally(interactions, script_content)
-        interaction_patterns = self.analyze_interactions_universally(interactions)
-        enhanced_metadata = self.calculate_enhanced_metadata(interactions, character_stats, scene_stats)
+        character_stats = self.analyze_characters(interactions, script_content)
+        scene_stats = self.analyze_scenes(interactions, script_content)
+        interaction_patterns = self.analyze_interactions(interactions)
+        metadata = self.calculate_metadata(interactions, character_stats, scene_stats)
         
         xml_parts = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             f'<graph xmlns="{self.namespace}">',
             '  <metadata>',
-            f'    <created>{enhanced_metadata["processing_timestamp"]}</created>',
-            '    <source>Movie Script Parser Enhanced LAF/GrAF Generator</source>',
-            f'    <version>{enhanced_metadata["analysis_version"]}</version>',
+            f'    <created>{metadata["processing_timestamp"]}</created>',
+            '    <source>Movie Script Parser LAF/GrAF Generator</source>',
+            f'    <version>{metadata["analysis_version"]}</version>',
             '    <analysis_type>comprehensive_annotation_analysis</analysis_type>',
-            f'    <total_characters>{enhanced_metadata["total_characters"]}</total_characters>',
-            f'    <total_interactions>{enhanced_metadata["total_interactions"]}</total_interactions>',
-            f'    <total_scenes>{enhanced_metadata["total_scenes"]}</total_scenes>',
-            f'    <network_density>{enhanced_metadata["network_density"]["level"]}</network_density>',
+            f'    <total_characters>{metadata["total_characters"]}</total_characters>',
+            f'    <total_interactions>{metadata["total_interactions"]}</total_interactions>',
+            f'    <total_scenes>{metadata["total_scenes"]}</total_scenes>',
+            f'    <network_density>{metadata["network_density"]["level"]}</network_density>',
 
-            f'    <character_coverage>{enhanced_metadata["character_coverage"]:.2f}</character_coverage>',
-            f'    <average_centrality>{enhanced_metadata["average_centrality"]:.3f}</average_centrality>',
+            f'    <character_coverage>{metadata["character_coverage"]:.2f}</character_coverage>',
+            f'    <average_centrality>{metadata["average_centrality"]:.3f}</average_centrality>',
             '  </metadata>',
             '  <nodes>'
         ]
         
-        # Enhanced node annotations with comprehensive character analysis
+        # Node annotations with comprehensive character analysis
         for char in characters:
             node_id = char_to_id[char]
             stats = character_stats.get(char, {})
@@ -501,7 +456,7 @@ class LAFGrafGenerator:
                 f'        <annotation type="partner_diversity">{stats.get("partner_diversity", "low")}</annotation>',
                 '      </annotations>',
                 '      <metadata>',
-                '        <meta key="source">enhanced_analysis</meta>',
+                '        <meta key="source">comprehensive_analysis</meta>',
                 f'        <meta key="total_interactions">{stats.get("total_interactions", 0)}</meta>',
                 f'        <meta key="scenes_appeared">{stats.get("scenes_appeared", 0)}</meta>',
                 f'        <meta key="unique_partners">{stats.get("unique_partners", 0)}</meta>',
@@ -515,7 +470,7 @@ class LAFGrafGenerator:
         xml_parts.append('  </nodes>')
         xml_parts.append('  <edges>')
         
-        # Enhanced edge annotations with comprehensive interaction analysis
+        # Edge annotations with comprehensive interaction analysis
         for i, interaction in enumerate(interactions):
             from_char = interaction["from"]
             to_char = interaction["to"]
@@ -543,7 +498,7 @@ class LAFGrafGenerator:
                 '      </annotations>',
                 '      <metadata>',
                 f'        <meta key="interaction_id">int_{scene}_{i}</meta>',
-                '        <meta key="source">enhanced_analysis</meta>',
+                '        <meta key="source">comprehensive_analysis</meta>',
                 f'        <meta key="scene_complexity">{scene_info.get("complexity", "unknown")}</meta>',
                 f'        <meta key="scene_activity">{scene_info.get("scene_type", "unknown")}</meta>',
                 f'        <meta key="interaction_count">{pattern_info.get("interaction_count", 0)}</meta>',
@@ -555,77 +510,7 @@ class LAFGrafGenerator:
         xml_parts.extend(['  </edges>', '</graph>'])
         return '\n'.join(xml_parts)
     
-    def create_simplified_lafgraf_xml(self, interactions: List[Dict], script_content: str = None) -> str:
-        """
-        Create simplified LAF/GrAF XML with only the most important metrics.
-        
-        Args:
-            interactions: List of interaction dictionaries
-            script_content: Optional script content for additional analysis
-            
-        Returns:
-            Simplified LAF/GrAF XML string
-        """
-        if not interactions:
-            return ""
-        
-        characters = self.get_unique_characters(interactions)
-        char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
-        
-        # Simple character analysis
-        character_stats = self.analyze_characters_universally(interactions, script_content)
-        
-        xml_parts = [
-            '<?xml version="1.0" encoding="UTF-8"?>',
-            f'<graph xmlns="{self.namespace}">',
-            '  <metadata>',
-            f'    <total_characters>{len(characters)}</total_characters>',
-            f'    <total_interactions>{len(interactions)}</total_interactions>',
-            '  </metadata>',
-            '  <nodes>'
-        ]
-        
-        # Simplified node annotations - only the most important metrics
-        for char in characters:
-            node_id = char_to_id[char]
-            stats = character_stats.get(char, {})
-            
-            xml_parts.extend([
-                f'    <node xml:id="{node_id}">',
-                f'      <label>{char}</label>',
-                '      <annotations>',
-                f'        <annotation type="importance">{stats.get("importance", "minor")}</annotation>',
-                f'        <annotation type="interactions">{stats.get("total_interactions", 0)}</annotation>',
-                '      </annotations>',
-                '    </node>'
-            ])
-        
-        xml_parts.append('  </nodes>')
-        xml_parts.append('  <edges>')
-        
-        # Simplified edge annotations - only interaction type and scene
-        for i, interaction in enumerate(interactions):
-            from_char = interaction["from"]
-            to_char = interaction["to"]
-            scene = interaction["scene"]
-            
-            from_id = char_to_id[from_char]
-            to_id = char_to_id[to_char]
-            edge_id = f"e{i+1}"
-            
-            # Only the most important information
-            interaction_type = "monologue" if from_char == to_char else "dialogue"
-            
-            xml_parts.extend([
-                f'    <edge xml:id="{edge_id}" from="{from_id}" to="{to_id}" scene="{scene}">',
-                '      <annotations>',
-                f'        <annotation type="type">{interaction_type}</annotation>',
-                '      </annotations>',
-                '    </edge>'
-            ])
-        
-        xml_parts.extend(['  </edges>', '</graph>'])
-        return '\n'.join(xml_parts)
+
     
     def generate_lafgraf_from_database(self) -> Tuple[str, str]:
         """
@@ -645,8 +530,8 @@ class LAFGrafGenerator:
             if not interactions:
                 return "", "No character interactions found in database. Please load a script first."
             
-            # Generate enhanced LAF/GrAF XML with comprehensive annotations
-            xml_content = self.create_enhanced_lafgraf_xml(interactions)
+            # Generate LAF/GrAF XML with comprehensive annotations
+            xml_content = self.create_lafgraf_xml(interactions)
             
             # Generate comprehensive summary
             summary = self.generate_character_analysis_summary(interactions)
@@ -666,7 +551,7 @@ class LAFGrafGenerator:
         Returns:
             LAF/GrAF XML string
         """
-        return self.create_simplified_lafgraf_xml(interactions)
+        return self.create_lafgraf_xml(interactions)
     
     def generate_character_analysis_summary(self, interactions: List[Dict]) -> str:
         """
@@ -682,11 +567,11 @@ class LAFGrafGenerator:
             return "No interactions found to analyze."
         
         # Get character statistics
-        character_stats = self.analyze_characters_universally(interactions)
-        scene_stats = self.analyze_scenes_universally(interactions)
-        interaction_patterns = self.analyze_interactions_universally(interactions)
+        character_stats = self.analyze_characters(interactions)
+        scene_stats = self.analyze_scenes(interactions)
+        interaction_patterns = self.analyze_interactions(interactions)
         
-        # Basic counts
+        # Statistical counts
         total_characters = len(character_stats)
         total_interactions = len(interactions)
         total_scenes = len(scene_stats)
