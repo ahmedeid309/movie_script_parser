@@ -324,8 +324,9 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
               style: [
                 { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#2980b9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center', 'font-size': '18px', 'text-outline-width': 2, 'text-outline-color': '#2980b9' } },
                 { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#6dd5fa', 'target-arrow-color': '#6dd5fa', 'target-arrow-shape': 'triangle', 'font-size': '14px', 'curve-style': 'bezier' } },
-                { selector: 'edge:selected', style: { 'line-color': '#e74c3c', 'width': 16, 'z-index': 9999, 'target-arrow-color': '#e74c3c', 'opacity': 0.7 } },
-                { selector: 'node.faded', style: { 'opacity': 0.3 } }
+                { selector: 'edge:selected', style: { 'line-color': '#e74c3c', 'width': 16, 'z-index': 9999, 'target-arrow-color': '#e74c3c', 'opacity': 0.7, 'font-size': '24px', 'text-outline-width': 3, 'text-outline-color': '#fff', 'text-background-color': '#fff', 'text-background-opacity': 0.9, 'text-background-padding': '6px', 'text-rotation': 'autorotate', 'text-margin-y': '-10px' } },
+                { selector: 'node.faded', style: { 'opacity': 0.3 } },
+                { selector: 'edge:selected text', style: { 'z-index': 10000, 'text-background-color': '#fff', 'text-background-opacity': 1, 'text-background-padding': '8px', 'font-size': '26px', 'font-weight': 'bold' } }
               ],
               layout: {
                 name: 'grid', // Changed layout to 'grid' for better spacing
