@@ -1,5 +1,5 @@
 """
-Main entry point for the Movie Script Parser application.
+Main entry point for the Movie Interaction Graph application.
 
 This file serves as the entry point to run the application.
 """

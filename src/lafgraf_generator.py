@@ -425,7 +425,7 @@ class LAFGrafGenerator:
             f'<graph xmlns="{self.namespace}">',
             '  <metadata>',
             f'    <created>{metadata["processing_timestamp"]}</created>',
-            '    <source>Movie Script Parser LAF/GrAF Generator</source>',
+            '    <source>Movie Interaction Graph LAF/GrAF Generator</source>',
             f'    <version>{metadata["analysis_version"]}</version>',
             '    <analysis_type>comprehensive_annotation_analysis</analysis_type>',
             f'    <total_characters>{metadata["total_characters"]}</total_characters>',
@@ -731,7 +731,7 @@ class LAFGrafGenerator:
             "metadata": {
                 "total_characters": len(characters),
                 "total_interactions": len(interactions),
-                "source": "Movie Script Parser"
+                "source": "Movie Interaction Graph"
             },
             "characters": {},
             "interactions": []

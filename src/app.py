@@ -1,5 +1,5 @@
 """
-Main Flask application for the Movie Script Parser.
+Main Flask application for the Movie Interaction Graph.
 
 This is the entry point for the web application that provides:
 - Script parsing from IMSDb URLs
@@ -29,7 +29,7 @@ def main():
     app = create_app()
     
     try:
-        print("Starting Movie Script Parser application...")
+        print("Starting Movie Interaction Graph application...")
         print(f"Server will be available at: http://{FLASK_HOST}:{FLASK_PORT}")
         print("Press Ctrl+C to stop the server")
         

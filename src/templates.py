@@ -1,5 +1,5 @@
 """
-HTML templates for the Movie Script Parser application.
+HTML templates for the Movie Interaction Graph application.
 
 This module contains all HTML templates used by the Flask application,
 including the main page, interactions analysis page, and styling.
@@ -181,7 +181,7 @@ MAIN_PAGE_TEMPLATE = '''
     </script>
   </div>
   <footer>
-    &copy; 2025 Movie Script Parser &middot; Visualization powered by Neo4j & Cytoscape.js
+    &copy; 2025 Movie Interaction Graph &middot; Visualization powered by Neo4j & Cytoscape.js
   </footer>
 </body>
 </html>
@@ -642,7 +642,7 @@ INTERACTIONS_PAGE_TEMPLATE = '''
     {% endif %}
   </div>
   <footer>
-    &copy; 2025 Movie Script Parser &middot; Visualization powered by Neo4j & Cytoscape.js
+    &copy; 2025 Movie Interaction Graph &middot; Visualization powered by Neo4j & Cytoscape.js
   </footer>
 </body>
 </html>
@@ -894,7 +894,7 @@ LAFGRAF_PAGE_TEMPLATE = '''
     {% endif %}
   </div>
   <footer>
-         &copy; 2025 Movie Script Parser &middot; Character Analysis Summary
+         &copy; 2025 Movie Interaction Graph &middot; Character Analysis Summary
   </footer>
 </body>
 </html>

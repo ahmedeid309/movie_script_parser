@@ -1,5 +1,5 @@
 """
-Database operations for the Movie Script Parser application.
+Database operations for the Movie Interaction Graph application.
 
 This module handles all Neo4j database interactions including:
 - Connection management

@@ -1,19 +1,69 @@
-# Movie Script Parser
+# Movie Interaction Graph
 
-## Overview
+## Available Functionalities
 
-The Movie Script Parser is a web application that processes movie scripts from IMSDb and provides advanced character interaction analysis. It features a modular architecture designed for maintainability, scalability, and ease of use.
+The Movie Interaction Graph provides a comprehensive suite of tools for analyzing movie scripts and character interactions:
 
-## Features
+### Core Features
+- **Script Processing**: Parse movie scripts from any IMSDb HTML URL into structured data
+- **Character Interaction Analysis**: Extract and analyze character relationships and dialogue patterns
+- **Interactive Graph Visualization**: Visualize character networks using Cytoscape.js
+- **Multiple Export Formats**: Download data as XML, JSON, or LAF/GrAF format
+- **Database Integration**: Store and query character interactions using Neo4j graph database
+- **Advanced Querying**: Execute custom Cypher queries for detailed analysis
+- **Character Analysis Summary**: Generate human-readable reports of character dynamics
 
-- **Script Processing**: Parse movie scripts from IMSDb URLs
-- **XML Generation**: Convert scripts to structured XML format
-- **Character Analysis**: Extract and visualize character interactions
-- **Graph Visualization**: Interactive network graphs using Cytoscape.js
-- **Database Integration**: Neo4j graph database for relationship analysis
-- **Query Interface**: Custom Cypher queries for advanced analysis
-- **LAF/GrAF Integration**: Generate standardized linguistic annotation format
-- **Modern UI**: Responsive web interface with modern design
+### Analysis Capabilities
+- **Character Importance Classification**: Identify main, supporting, and minor characters
+- **Interaction Pattern Analysis**: Analyze dialogue vs monologue patterns
+- **Network Centrality**: Calculate character importance in the interaction network
+- **Scene Complexity Analysis**: Assess scene activity and character density
+- **Relationship Strength**: Measure intensity of character relationships
+- **Temporal Pattern Analysis**: Track when interactions occur throughout the story
+
+### Export Options
+- **XML Format**: Structured XML with character and interaction data
+- **JSON Format**: Machine-readable JSON for data processing
+- **LAF/GrAF Format**: Standardized linguistic annotation format for research
+- **Character Analysis Summary**: Human-readable report with key insights
+
+## Brief Overview
+
+The Movie Interaction Graph is a web application that processes movie scripts from IMSDb and provides advanced character interaction analysis. It features a modular architecture designed for maintainability, scalability, and ease of use.
+
+The application transforms raw movie scripts into structured data, extracts character interactions, and provides multiple ways to analyze and visualize the character relationships. Whether you're a researcher studying narrative structure, a writer analyzing character dynamics, or a developer building text analysis tools, this application provides the tools you need.
+
+## How to Run
+
+### 1. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Neo4j Database Setup
+
+1. Download and install Neo4j Desktop
+2. Create a new database
+3. Set username: `neo4j`
+4. Set password: `forrest123`
+5. Ensure database is running on port 7687
+
+### 3. Run the Application
+
+```bash
+python main.py
+```
+
+The application will be available at `http://localhost:5000`
+
+### 4. Quick Start
+
+1. Open the web application in your browser
+2. Paste any IMSDb HTML URL (e.g., `https://imsdb.com/scripts/Forrest-Gump.html`)
+3. Click "Convert & Visualize"
+4. Explore the character interaction graph
+5. Use the analysis tools to gain insights
 
 ## Project Structure
 
@@ -33,7 +83,7 @@ movie_script_parser/
 ├── data/                 # Data files
 │   ├── *.xml            # Generated XML files
 │   ├── *.json           # JSON data files
-│   ├── *.cypher         # Cypher query files
+│   ├── *.cypher         # Cypher query files (including queries.cypher with sample queries)
 │   ├── *.html           # Sample HTML scripts
 │   ├── *.png            # Graph screenshots
 │   └── *.dump           # Database dumps
@@ -46,7 +96,7 @@ movie_script_parser/
     └── xml_to_json.xsl  # XSL transformation
 ```
 
-## Module Documentation
+## Detailed Module Documentation
 
 ### 1. `src/config.py` - Configuration Management
 
@@ -142,8 +192,11 @@ movie_script_parser/
 **Routes**:
 - `GET/POST /`: Main page with script processing
 - `GET /download_xml`: Download generated XML file
+- `GET /download_json`: Download generated JSON file
 - `GET /graph_data`: API endpoint for graph data
 - `GET /interactions`: Interactions analysis page
+- `GET /lafgraf`: LAF/GrAF format page
+- `GET /download_lafgraf`: Download LAF/GrAF XML file
 - `POST /execute_query`: Execute Cypher queries
 
 ### 6. `src/app.py` - Main Application
@@ -179,6 +232,8 @@ movie_script_parser/
 - `analyze_interactions()`: Interaction analysis using relationship metrics
 - `analyze_scenes()`: Scene analysis using complexity metrics
 - `generate_character_analysis_summary()`: Generate human-readable summary
+- `generate_json_from_database()`: Generate JSON format
+- `create_json_from_interactions()`: Create JSON from interaction data
 
 **Annotations and Metadata**:
 
@@ -267,46 +322,20 @@ movie_script_parser/
   - `moderate`: 20-50% of possible connections exist
   - `sparse`: <20% of possible connections exist
 
-
-
 - **`character_coverage`**: Percentage of characters that participate in interactions
 - **`average_centrality`**: Average centrality score across all characters
 - **`processing_timestamp`**: When the analysis was performed
 - **`analysis_version`**: Version of the analysis algorithm used
-
-## Installation and Setup
-
-### 1. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Neo4j Database Setup
-
-1. Download and install Neo4j Desktop
-2. Create a new database
-3. Set username: `neo4j`
-4. Set password: `forrest123`
-5. Ensure database is running on port 7687
-
-### 3. Run the Application
-
-```bash
-python main.py
-```
-
-The application will be available at `http://localhost:5000`
 
 ## Usage Guide
 
 ### 1. Script Processing
 
 1. Open the web application
-2. Paste an IMSDb script URL (e.g., `https://imsdb.com/scripts/Forrest-Gump.html`)
+2. Paste any IMSDb HTML URL (e.g., `https://imsdb.com/scripts/Forrest-Gump.html`)
 3. Click "Convert & Visualize"
 4. View the generated character interaction graph
-5. Download the XML file if needed
+5. Download the XML or JSON file if needed
 
 ### 2. Advanced Analysis
 
@@ -324,7 +353,7 @@ The application will be available at `http://localhost:5000`
 
 ### 4. Custom Queries
 
-The application supports custom Neo4j Cypher queries:
+The application supports custom Neo4j Cypher queries. You can find sample queries in the `data/import.cypher` file to try different analysis patterns:
 
 **Example Queries**:
 ```cypher
@@ -341,6 +370,8 @@ MATCH ()-[r:INTERACTS]->()
 RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene 
 ORDER BY r.scene
 ```
+
+**Try the queries from `data/import.cypher`** for more advanced analysis patterns and examples.
 
 ## Architecture Benefits
 
@@ -397,7 +428,7 @@ The modular architecture makes it straightforward to add new features:
 
 1. **Additional Data Sources**: Add support for other script websites
 2. **Advanced Analytics**: Implement more sophisticated character analysis
-3. **Export Formats**: Add support for JSON, CSV, or other formats
+3. **Export Formats**: Add support for CSV or other formats
 4. **User Authentication**: Add user accounts and saved scripts
 5. **API Endpoints**: Create RESTful API for external integrations
 

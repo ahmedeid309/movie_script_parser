@@ -1,5 +1,5 @@
 """
-Configuration settings for the Movie Script Parser application.
+Configuration settings for the Movie Interaction Graph application.
 
 This module contains all configuration constants, database settings,
 and application-wide parameters.

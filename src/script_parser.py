@@ -1,5 +1,5 @@
 """
-Script parsing and XML generation for the Movie Script Parser application.
+Script parsing and XML generation for the Movie Interaction Graph application.
 
 This module handles:
 - Fetching scripts from IMSDb

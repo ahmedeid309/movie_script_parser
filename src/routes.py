@@ -1,5 +1,5 @@
 """
-Flask routes for the Movie Script Parser application.
+Flask routes for the Movie Interaction Graph application.
 
 This module contains all route handlers for the web application,
 including the main page, API endpoints, and file downloads.
