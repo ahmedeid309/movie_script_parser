@@ -313,6 +313,36 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
           <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Character Interaction Graph</h2>
           <div id="cy"></div>
         </div>
+        
+        <div class="query-section" style="margin-top: 32px; background: #f8fafc; border-radius: 12px; box-shadow: 0 2px 8px rgba(41,128,185,0.06); padding: 18px;">
+          <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Custom Cypher Queries</h2>
+          <p style="color:#6c7a89;margin-bottom:16px;">Execute custom Cypher queries to analyze character interactions and relationships.</p>
+          
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <select id="querySelect" style="padding: 8px 12px; border: 1px solid #d1d8e0; border-radius: 6px; background: #fff; min-width: 200px;">
+              <option value="">Select a predefined query...</option>
+              <option value="MATCH (c:Character) RETURN c.id AS Character ORDER BY c.id">List all characters</option>
+              <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene ORDER BY r.scene">All interactions by scene</option>
+              <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC">Characters by interaction count</option>
+              <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC LIMIT 5">Top 5 most interactive characters</option>
+              <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene ORDER BY InteractionsInScene DESC LIMIT 10">Top 10 most active scenes</option>
+              <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, COUNT(r) AS InteractionCount ORDER BY InteractionCount DESC">Most frequent interactions</option>
+            </select>
+            <button onclick="loadQuery()" style="padding: 8px 16px; background: #2980b9; color: #fff; border: none; border-radius: 6px; cursor: pointer;">Load Query</button>
+          </div>
+          
+          <textarea id="queryInput" placeholder="Enter your Cypher query here..." style="width: 100%; height: 100px; padding: 12px; border: 1px solid #d1d8e0; border-radius: 6px; font-family: monospace; font-size: 14px; resize: vertical; margin-bottom: 12px;"></textarea>
+          
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <button onclick="executeQuery()" style="padding: 10px 20px; background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Execute Query</button>
+            <button onclick="clearResults()" style="padding: 10px 20px; background: #95a5a6; color: #fff; border: none; border-radius: 6px; cursor: pointer;">Clear Results</button>
+          </div>
+          
+          <div id="queryResults" style="background: #fff; border: 1px solid #d1d8e0; border-radius: 6px; padding: 16px; min-height: 100px; max-height: 400px; overflow-y: auto; display: none;">
+            <div id="resultsContent"></div>
+          </div>
+        </div>
+        
         <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
         <script>
         fetch('/graph_data')
@@ -342,6 +372,75 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
               cy.nodes().removeClass('faded');
             });
           });
+          
+        function loadQuery() {
+          const select = document.getElementById('querySelect');
+          const textarea = document.getElementById('queryInput');
+          if (select.value) {
+            textarea.value = select.value;
+          }
+        }
+        
+        function executeQuery() {
+          const query = document.getElementById('queryInput').value.trim();
+          if (!query) {
+            alert('Please enter a query');
+            return;
+          }
+          
+          fetch('/execute_query', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ query: query })
+          })
+          .then(res => res.json())
+          .then(data => {
+            const resultsDiv = document.getElementById('queryResults');
+            const contentDiv = document.getElementById('resultsContent');
+            
+            if (data.error) {
+              contentDiv.innerHTML = `<div style="color: #e74c3c; font-weight: 600;">Error: ${data.error}</div>`;
+            } else {
+              if (data.results && data.results.length > 0) {
+                const keys = Object.keys(data.results[0]);
+                let tableHTML = `<div style="margin-bottom: 12px; font-weight: 600; color: #1565c0;">Results (${data.count} records):</div>`;
+                tableHTML += '<table style="width: 100%; border-collapse: collapse; font-size: 14px;">';
+                tableHTML += '<thead><tr style="background: #f8fafc;">';
+                keys.forEach(key => {
+                  tableHTML += `<th style="padding: 8px; text-align: left; border: 1px solid #d1d8e0; font-weight: 600;">${key}</th>`;
+                });
+                tableHTML += '</tr></thead><tbody>';
+                
+                data.results.forEach(row => {
+                  tableHTML += '<tr>';
+                  keys.forEach(key => {
+                    tableHTML += `<td style="padding: 8px; border: 1px solid #d1d8e0;">${row[key] || ''}</td>`;
+                  });
+                  tableHTML += '</tr>';
+                });
+                tableHTML += '</tbody></table>';
+                contentDiv.innerHTML = tableHTML;
+              } else {
+                contentDiv.innerHTML = '<div style="color: #6c7a89;">No results found</div>';
+              }
+            }
+            resultsDiv.style.display = 'block';
+          })
+          .catch(error => {
+            const resultsDiv = document.getElementById('queryResults');
+            const contentDiv = document.getElementById('resultsContent');
+            contentDiv.innerHTML = `<div style="color: #e74c3c; font-weight: 600;">Error: ${error.message}</div>`;
+            resultsDiv.style.display = 'block';
+          });
+        }
+        
+        function clearResults() {
+          document.getElementById('queryInput').value = '';
+          document.getElementById('queryResults').style.display = 'none';
+          document.getElementById('resultsContent').innerHTML = '';
+        }
         </script>
         {% endif %}
       </div>
@@ -372,6 +471,42 @@ def graph_data():
         return jsonify(data)
     except Exception as e:
         return jsonify({"error": "Neo4j connection failed", "nodes": [], "edges": []}), 500
+
+@app.route("/execute_query", methods=["POST"])
+def execute_query():
+    # Check if Neo4j is available
+    try:
+        with driver.session() as session:
+            session.run("RETURN 1")
+    except Exception:
+        return jsonify({"error": "Neo4j database not available"}), 400
+    
+    try:
+        query = request.json.get("query", "").strip()
+        if not query:
+            return jsonify({"error": "No query provided"}), 400
+        
+        with driver.session() as session:
+            result = session.run(query)
+            records = []
+            for record in result:
+                record_dict = {}
+                for key in record.keys():
+                    value = record[key]
+                    # Convert Neo4j types to JSON serializable
+                    if hasattr(value, '__dict__'):
+                        record_dict[key] = str(value)
+                    else:
+                        record_dict[key] = value
+                records.append(record_dict)
+            
+            return jsonify({
+                "success": True,
+                "results": records,
+                "count": len(records)
+            })
+    except Exception as e:
+        return jsonify({"error": f"Query execution failed: {str(e)}"}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
