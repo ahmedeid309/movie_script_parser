@@ -161,20 +161,11 @@ def index():
                 else:
                     interactions = extract_interactions_from_xml(xml)
                     if not insert_interactions_neo4j(interactions):
-                        message = """Neo4j Database Connection Failed! 
+                        message = """⚠️ Neo4j Database Not Available
 
-To fix this issue:
-1. Download and install Neo4j Desktop from https://neo4j.com/download/
-2. Create a new database with these settings:
-   - Username: neo4j
-   - Password: forrest123
-   - Port: 7687
-3. Start the database
-4. Refresh this page and try again
-
-Alternatively, you can still download the XML file below."""
-                        last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
-                        last_xml_bytes.seek(0)
+The graph visualization feature requires Neo4j to be running. 
+Download Neo4j Desktop and create a database with username: neo4j, password: forrest123, port: 7687."""
+                        # Don't create XML bytes when Neo4j is not available
                     else:
                         last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
                         last_xml_bytes.seek(0)
@@ -182,6 +173,8 @@ Alternatively, you can still download the XML file below."""
                         show_graph = True
     else:
         show_graph = last_xml_bytes is not None and neo4j_available
+        if not neo4j_available:
+            last_xml_bytes = None  # Clear any existing XML when Neo4j is not available
     return render_template_string('''
     <!doctype html>
     <html lang="en">
@@ -304,22 +297,15 @@ Alternatively, you can still download the XML file below."""
       <div class="container">
         <h1>Movie Script to XML & Graph</h1>
         <div class="subtitle">Paste an IMSDb script URL to generate dialogue XML and visualize character interactions as a network graph.</div>
-        {% if not neo4j_available %}
-        <div class="message error" style="margin-bottom: 20px;">
-          <strong>⚠️ Neo4j Database Not Available</strong><br>
-          The graph visualization feature requires Neo4j to be running. 
-          <a href="https://neo4j.com/download/" target="_blank" style="color: #e74c3c; text-decoration: underline;">Download Neo4j Desktop</a> 
-          and create a database with username: <code>neo4j</code>, password: <code>forrest123</code>, port: <code>7687</code>.
-        </div>
-        {% endif %}
+
         <form method="post" action="/">
           <input type="text" name="url" placeholder="e.g. https://imsdb.com/scripts/Forrest-Gump.html" size="60" required>
           <input type="submit" value="Convert & Visualize">
         </form>
         {% if message %}
-          <div class="message{% if 'fail' in message.lower() or 'error' in message.lower() or 'no url' in message.lower() %} error{% endif %}">{{ message }}</div>
+          <div class="message{% if 'fail' in message.lower() or 'error' in message.lower() or 'no url' in message.lower() or 'neo4j database not available' in message.lower() %} error{% endif %}">{{ message }}</div>
         {% endif %}
-        {% if last_xml %}
+        {% if last_xml and neo4j_available %}
           <a class="download-link" href="/download_xml">&#128190; Download XML</a>
         {% endif %}
         {% if show_graph %}
