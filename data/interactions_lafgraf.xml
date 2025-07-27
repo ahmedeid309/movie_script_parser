@@ -1,17 +1,842 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <graph xmlns="http://www.xces.org/ns/GrAF/1.0/">
+  <metadata>
+    <created>2025-07-27T21:30:56.470728</created>
+    <source>Movie Interaction Graph LAF/GrAF Generator</source>
+    <version>2.1</version>
+    <analysis_type>comprehensive_annotation_analysis</analysis_type>
+    <total_characters>8</total_characters>
+    <total_interactions>39</total_interactions>
+    <total_scenes>12</total_scenes>
+    <network_density>moderate</network_density>
+    <character_coverage>1.00</character_coverage>
+    <average_centrality>0.482</average_centrality>
+  </metadata>
   <nodes>
-    <node xml:id="n1"><label>Forrest</label></node>
-    <node xml:id="n2"><label>Nurse</label></node>
-    <node xml:id="n3"><label>Doctor</label></node>
-    <node xml:id="n4"><label>Mrs. Gump</label></node>
+    <node xml:id="Black_Woman">
+      <label>Black Woman</label>
+      <annotations>
+        <annotation type="importance">minor</annotation>
+        <annotation type="role">balanced</annotation>
+        <annotation type="interaction_frequency">low</annotation>
+        <annotation type="network_position">isolated</annotation>
+        <annotation type="scene_distribution">sporadic</annotation>
+        <annotation type="partner_diversity">low</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">2</meta>
+        <meta key="scenes_appeared">1</meta>
+        <meta key="unique_partners">1</meta>
+        <meta key="centrality_score">0.143</meta>
+        <meta key="speaking_parts">1</meta>
+        <meta key="listening_parts">1</meta>
+      </metadata>
+    </node>
+    <node xml:id="Doctor">
+      <label>Doctor</label>
+      <annotations>
+        <annotation type="importance">minor</annotation>
+        <annotation type="role">active_speaker</annotation>
+        <annotation type="interaction_frequency">low</annotation>
+        <annotation type="network_position">connector</annotation>
+        <annotation type="scene_distribution">sporadic</annotation>
+        <annotation type="partner_diversity">medium</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">4</meta>
+        <meta key="scenes_appeared">1</meta>
+        <meta key="unique_partners">3</meta>
+        <meta key="centrality_score">0.429</meta>
+        <meta key="speaking_parts">3</meta>
+        <meta key="listening_parts">1</meta>
+      </metadata>
+    </node>
+    <node xml:id="Elvis">
+      <label>Elvis</label>
+      <annotations>
+        <annotation type="importance">supporting</annotation>
+        <annotation type="role">balanced</annotation>
+        <annotation type="interaction_frequency">medium</annotation>
+        <annotation type="network_position">connector</annotation>
+        <annotation type="scene_distribution">sporadic</annotation>
+        <annotation type="partner_diversity">medium</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">12</meta>
+        <meta key="scenes_appeared">2</meta>
+        <meta key="unique_partners">3</meta>
+        <meta key="centrality_score">0.429</meta>
+        <meta key="speaking_parts">8</meta>
+        <meta key="listening_parts">4</meta>
+      </metadata>
+    </node>
+    <node xml:id="Elvis_Presley">
+      <label>Elvis Presley</label>
+      <annotations>
+        <annotation type="importance">minor</annotation>
+        <annotation type="role">balanced</annotation>
+        <annotation type="interaction_frequency">low</annotation>
+        <annotation type="network_position">isolated</annotation>
+        <annotation type="scene_distribution">sporadic</annotation>
+        <annotation type="partner_diversity">low</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">2</meta>
+        <meta key="scenes_appeared">1</meta>
+        <meta key="unique_partners">2</meta>
+        <meta key="centrality_score">0.286</meta>
+        <meta key="speaking_parts">1</meta>
+        <meta key="listening_parts">1</meta>
+      </metadata>
+    </node>
+    <node xml:id="Forrest">
+      <label>Forrest</label>
+      <annotations>
+        <annotation type="importance">main</annotation>
+        <annotation type="role">active_speaker</annotation>
+        <annotation type="interaction_frequency">high</annotation>
+        <annotation type="network_position">hub</annotation>
+        <annotation type="scene_distribution">consistent</annotation>
+        <annotation type="partner_diversity">high</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">23</meta>
+        <meta key="scenes_appeared">9</meta>
+        <meta key="unique_partners">7</meta>
+        <meta key="centrality_score">1.000</meta>
+        <meta key="speaking_parts">17</meta>
+        <meta key="listening_parts">6</meta>
+      </metadata>
+    </node>
+    <node xml:id="Man_With_Cane">
+      <label>Man With Cane</label>
+      <annotations>
+        <annotation type="importance">minor</annotation>
+        <annotation type="role">balanced</annotation>
+        <annotation type="interaction_frequency">low</annotation>
+        <annotation type="network_position">isolated</annotation>
+        <annotation type="scene_distribution">sporadic</annotation>
+        <annotation type="partner_diversity">low</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">2</meta>
+        <meta key="scenes_appeared">1</meta>
+        <meta key="unique_partners">1</meta>
+        <meta key="centrality_score">0.143</meta>
+        <meta key="speaking_parts">1</meta>
+        <meta key="listening_parts">1</meta>
+      </metadata>
+    </node>
+    <node xml:id="Mrs__Gump">
+      <label>Mrs. Gump</label>
+      <annotations>
+        <annotation type="importance">main</annotation>
+        <annotation type="role">balanced</annotation>
+        <annotation type="interaction_frequency">high</annotation>
+        <annotation type="network_position">hub</annotation>
+        <annotation type="scene_distribution">consistent</annotation>
+        <annotation type="partner_diversity">high</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">25</meta>
+        <meta key="scenes_appeared">10</meta>
+        <meta key="unique_partners">7</meta>
+        <meta key="centrality_score">1.000</meta>
+        <meta key="speaking_parts">12</meta>
+        <meta key="listening_parts">13</meta>
+      </metadata>
+    </node>
+    <node xml:id="Principal">
+      <label>Principal</label>
+      <annotations>
+        <annotation type="importance">minor</annotation>
+        <annotation type="role">active_speaker</annotation>
+        <annotation type="interaction_frequency">medium</annotation>
+        <annotation type="network_position">connector</annotation>
+        <annotation type="scene_distribution">moderate</annotation>
+        <annotation type="partner_diversity">medium</annotation>
+      </annotations>
+      <metadata>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="total_interactions">8</meta>
+        <meta key="scenes_appeared">4</meta>
+        <meta key="unique_partners">3</meta>
+        <meta key="centrality_score">0.429</meta>
+        <meta key="speaking_parts">7</meta>
+        <meta key="listening_parts">1</meta>
+      </metadata>
+    </node>
   </nodes>
   <edges>
-    <edge xml:id="e1" from="n1" to="n2" scene="1"/>
-    <edge xml:id="e2" from="n3" to="n1" scene="2"/>
-    <edge xml:id="e3" from="n3" to="n4" scene="2"/>
-    <edge xml:id="e4" from="n4" to="n1" scene="2"/>
-    <edge xml:id="e5" from="n4" to="n1" scene="5"/>
-    <edge xml:id="e6" from="n4" to="n1" scene="6"/>
+    <edge xml:id="e1" from="Black_Woman" to="Forrest" scene="1">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_1_0</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e2" from="Forrest" to="Black_Woman" scene="1">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_1_1</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e3" from="Forrest" to="Forrest" scene="1">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">middle</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_1_2</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e4" from="Doctor" to="Doctor" scene="2">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_2_3</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">1</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e5" from="Doctor" to="Mrs__Gump" scene="2">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_2_4</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">1</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e6" from="Forrest" to="Doctor" scene="2">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_2_5</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">1</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e7" from="Forrest" to="Mrs__Gump" scene="5">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_5_6</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e8" from="Mrs__Gump" to="Forrest" scene="5">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_5_7</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e9" from="Mrs__Gump" to="Mrs__Gump" scene="5">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">middle</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_5_8</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e10" from="Forrest" to="Forrest" scene="6">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">middle</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_6_9</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e11" from="Forrest" to="Mrs__Gump" scene="6">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_6_10</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e12" from="Mrs__Gump" to="Mrs__Gump" scene="6">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">middle</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_6_11</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e13" from="Principal" to="Mrs__Gump" scene="7">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_7_12</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e14" from="Forrest" to="Principal" scene="8">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_8_13</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">1</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e15" from="Principal" to="Mrs__Gump" scene="8">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_8_14</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e16" from="Principal" to="Principal" scene="8">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_8_15</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e17" from="Principal" to="Mrs__Gump" scene="10">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_10_16</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e18" from="Principal" to="Principal" scene="11">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_11_17</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e19" from="Forrest" to="Mrs__Gump" scene="12">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_12_18</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e20" from="Mrs__Gump" to="Forrest" scene="12">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_12_19</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e21" from="Forrest" to="Mrs__Gump" scene="13">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_13_20</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">simple</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e22" from="Elvis" to="Elvis" scene="14">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_21</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e23" from="Elvis" to="Forrest" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_22</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e24" from="Elvis" to="Mrs__Gump" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_23</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e25" from="Elvis_Presley" to="Mrs__Gump" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_24</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">1</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e26" from="Forrest" to="Elvis" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_25</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e27" from="Forrest" to="Elvis_Presley" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">one_sided</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_26</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">1</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e28" from="Forrest" to="Forrest" scene="14">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">middle</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_27</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e29" from="Forrest" to="Mrs__Gump" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_28</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e30" from="Man_With_Cane" to="Mrs__Gump" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_29</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e31" from="Mrs__Gump" to="Elvis" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_30</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e32" from="Mrs__Gump" to="Forrest" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_31</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">8</meta>
+        <meta key="scenes_together">5</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e33" from="Mrs__Gump" to="Man_With_Cane" scene="14">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_32</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">1</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e34" from="Mrs__Gump" to="Mrs__Gump" scene="14">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">middle</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">occasional</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_14_33</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">medium_activity</meta>
+        <meta key="interaction_count">3</meta>
+        <meta key="scenes_together">3</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e35" from="Elvis" to="Elvis" scene="15">
+      <annotations>
+        <annotation type="type">monologue</annotation>
+        <annotation type="reciprocity">self_interaction</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_15_34</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">2</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e36" from="Elvis" to="Forrest" scene="15">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_15_35</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e37" from="Elvis" to="Mrs__Gump" scene="15">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_15_36</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e38" from="Forrest" to="Elvis" scene="15">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_15_37</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
+    <edge xml:id="e39" from="Mrs__Gump" to="Elvis" scene="15">
+      <annotations>
+        <annotation type="type">dialogue</annotation>
+        <annotation type="reciprocity">mutual</annotation>
+        <annotation type="temporal_pattern">late</annotation>
+        <annotation type="relationship_strength">weak</annotation>
+        <annotation type="relationship_type">brief</annotation>
+      </annotations>
+      <metadata>
+        <meta key="interaction_id">int_15_38</meta>
+        <meta key="source">comprehensive_analysis</meta>
+        <meta key="scene_complexity">moderate</meta>
+        <meta key="scene_activity">low_activity</meta>
+        <meta key="interaction_count">4</meta>
+        <meta key="scenes_together">2</meta>
+      </metadata>
+    </edge>
   </edges>
 </graph>

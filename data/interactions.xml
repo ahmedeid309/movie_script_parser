@@ -20,4 +20,39 @@
   <interaction from="Forrest" to="Forrest" scene="6"/>
   <interaction from="Forrest" to="Mrs. Gump" scene="6"/>
   <interaction from="Mrs. Gump" to="Mrs. Gump" scene="6"/>
+  <interaction from="Principal" to="Mrs. Gump" scene="7"/>
+  <interaction from="Forrest" to="Principal" scene="8"/>
+  <interaction from="Principal" to="Principal" scene="8"/>
+  <interaction from="Principal" to="Mrs. Gump" scene="8"/>
+  <interaction from="Principal" to="Mrs. Gump" scene="10"/>
+  <interaction from="Principal" to="Principal" scene="11"/>
+  <interaction from="Mrs. Gump" to="Forrest" scene="12"/>
+  <interaction from="Forrest" to="Mrs. Gump" scene="12"/>
+  <interaction from="Mrs. Gump" to="Forrest" scene="12"/>
+  <interaction from="Forrest" to="Mrs. Gump" scene="12"/>
+  <interaction from="Mrs. Gump" to="Forrest" scene="12"/>
+  <interaction from="Forrest" to="Mrs. Gump" scene="13"/>
+  <interaction from="Mrs. Gump" to="Man With Cane" scene="14"/>
+  <interaction from="Man With Cane" to="Mrs. Gump" scene="14"/>
+  <interaction from="Mrs. Gump" to="Forrest" scene="14"/>
+  <interaction from="Forrest" to="Mrs. Gump" scene="14"/>
+  <interaction from="Mrs. Gump" to="Mrs. Gump" scene="14"/>
+  <interaction from="Mrs. Gump" to="Forrest" scene="14"/>
+  <interaction from="Forrest" to="Elvis Presley" scene="14"/>
+  <interaction from="Elvis Presley" to="Mrs. Gump" scene="14"/>
+  <interaction from="Mrs. Gump" to="Elvis" scene="14"/>
+  <interaction from="Elvis" to="Mrs. Gump" scene="14"/>
+  <interaction from="Mrs. Gump" to="Elvis" scene="14"/>
+  <interaction from="Elvis" to="Elvis" scene="14"/>
+  <interaction from="Elvis" to="Elvis" scene="14"/>
+  <interaction from="Elvis" to="Forrest" scene="14"/>
+  <interaction from="Forrest" to="Forrest" scene="14"/>
+  <interaction from="Forrest" to="Elvis" scene="14"/>
+  <interaction from="Elvis" to="Elvis" scene="14"/>
+  <interaction from="Elvis" to="Forrest" scene="14"/>
+  <interaction from="Forrest" to="Elvis" scene="15"/>
+  <interaction from="Elvis" to="Elvis" scene="15"/>
+  <interaction from="Elvis" to="Mrs. Gump" scene="15"/>
+  <interaction from="Mrs. Gump" to="Elvis" scene="15"/>
+  <interaction from="Elvis" to="Forrest" scene="15"/>
 </interactions>
