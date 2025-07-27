@@ -8,6 +8,7 @@ Enhanced with analysis features that work for any movie script.
 
 import xml.etree.ElementTree as ET
 from typing import List, Dict, Tuple
+from datetime import datetime
 from database import db
 
 
@@ -143,6 +144,46 @@ class LAFGrafGenerator:
                 stats['role'] = 'passive_listener'
             else:
                 stats['role'] = 'balanced'
+            
+            # Additional character annotations
+            # Interaction frequency level
+            if stats['total_interactions'] >= max_interactions * 0.6:
+                stats['interaction_frequency'] = 'high'
+            elif stats['total_interactions'] >= max_interactions * 0.3:
+                stats['interaction_frequency'] = 'medium'
+            else:
+                stats['interaction_frequency'] = 'low'
+            
+            # Network position
+            if stats['centrality'] >= 0.7:
+                stats['network_position'] = 'hub'
+            elif stats['centrality'] >= 0.3:
+                stats['network_position'] = 'connector'
+            else:
+                stats['network_position'] = 'isolated'
+            
+            # Scene distribution
+            total_scenes = len(set(interaction['scene'] for interaction in interactions))
+            scene_ratio = stats['scenes_appeared'] / total_scenes
+            if scene_ratio >= 0.7:
+                stats['scene_distribution'] = 'consistent'
+            elif scene_ratio >= 0.3:
+                stats['scene_distribution'] = 'moderate'
+            else:
+                stats['scene_distribution'] = 'sporadic'
+            
+            # Partner diversity
+            max_possible_partners = len(character_stats) - 1
+            if max_possible_partners > 0:
+                diversity_ratio = stats['unique_partners'] / max_possible_partners
+                if diversity_ratio >= 0.7:
+                    stats['partner_diversity'] = 'high'
+                elif diversity_ratio >= 0.3:
+                    stats['partner_diversity'] = 'medium'
+                else:
+                    stats['partner_diversity'] = 'low'
+            else:
+                stats['partner_diversity'] = 'low'
         
         return character_stats
     
@@ -257,8 +298,102 @@ class LAFGrafGenerator:
                 pattern['relationship_type'] = 'occasional'
             else:
                 pattern['relationship_type'] = 'brief'
+            
+            # Additional interaction annotations
+            # Reciprocity level
+            char1, char2 = pattern['characters']
+            if char1 == char2:
+                pattern['reciprocity'] = 'self_interaction'
+            else:
+                # Check if both characters interact with each other
+                forward_count = sum(1 for interaction in interactions 
+                                  if interaction['from'] == char1 and interaction['to'] == char2)
+                backward_count = sum(1 for interaction in interactions 
+                                   if interaction['from'] == char2 and interaction['to'] == char1)
+                if forward_count > 0 and backward_count > 0:
+                    pattern['reciprocity'] = 'mutual'
+                elif forward_count > 0 or backward_count > 0:
+                    pattern['reciprocity'] = 'one_sided'
+                else:
+                    pattern['reciprocity'] = 'none'
+            
+            # Temporal pattern (based on scene numbers)
+            # We need to get the original scene numbers before they were converted to count
+            original_scenes = set()
+            for interaction in interactions:
+                if (interaction['from'] == char1 and interaction['to'] == char2) or \
+                   (interaction['from'] == char2 and interaction['to'] == char1):
+                    original_scenes.add(int(interaction['scene']))
+            
+            if original_scenes:
+                avg_scene = sum(original_scenes) / len(original_scenes)
+                total_scenes = max(original_scenes) if original_scenes else 1
+                if avg_scene <= total_scenes * 0.33:
+                    pattern['temporal_pattern'] = 'early'
+                elif avg_scene <= total_scenes * 0.66:
+                    pattern['temporal_pattern'] = 'middle'
+                else:
+                    pattern['temporal_pattern'] = 'late'
+            else:
+                pattern['temporal_pattern'] = 'unknown'
         
         return interaction_patterns
+    
+    def calculate_enhanced_metadata(self, interactions: List[Dict], character_stats: Dict, scene_stats: Dict) -> Dict:
+        """
+        Calculate enhanced metadata for LAF/GrAF analysis.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            character_stats: Character analysis results
+            scene_stats: Scene analysis results
+            
+        Returns:
+            Dictionary of enhanced metadata
+        """
+        total_characters = len(character_stats)
+        total_interactions = len(interactions)
+        total_scenes = len(scene_stats)
+        
+        # Calculate network density
+        max_possible_edges = total_characters * (total_characters - 1)
+        actual_edges = len(set((i['from'], i['to']) for i in interactions))
+        network_density = actual_edges / max_possible_edges if max_possible_edges > 0 else 0
+        
+        if network_density >= 0.5:
+            density_level = 'dense'
+        elif network_density >= 0.2:
+            density_level = 'moderate'
+        else:
+            density_level = 'sparse'
+        
+        # Calculate data quality metrics
+        unique_chars_in_interactions = set()
+        for interaction in interactions:
+            unique_chars_in_interactions.add(interaction['from'])
+            unique_chars_in_interactions.add(interaction['to'])
+        
+        character_coverage = len(unique_chars_in_interactions) / total_characters if total_characters > 0 else 0
+        
+
+        
+        # Calculate centrality distribution
+        centrality_scores = [stats.get('centrality', 0) for stats in character_stats.values()]
+        avg_centrality = sum(centrality_scores) / len(centrality_scores) if centrality_scores else 0
+        
+        return {
+            'network_density': {
+                'value': network_density,
+                'level': density_level
+            },
+            'character_coverage': character_coverage,
+            'average_centrality': avg_centrality,
+            'total_characters': total_characters,
+            'total_interactions': total_interactions,
+            'total_scenes': total_scenes,
+            'processing_timestamp': datetime.now().isoformat(),
+            'analysis_version': '2.1'
+        }
     
     def create_lafgraf_xml(self, interactions: List[Dict]) -> str:
         """
@@ -309,7 +444,7 @@ class LAFGrafGenerator:
     
     def create_enhanced_lafgraf_xml(self, interactions: List[Dict], script_content: str = None) -> str:
         """
-        Create enhanced LAF/GrAF XML using universal analysis for any movie.
+        Create enhanced LAF/GrAF XML with comprehensive annotations and metadata.
         
         Args:
             interactions: List of interaction dictionaries
@@ -324,27 +459,32 @@ class LAFGrafGenerator:
         characters = self.get_unique_characters(interactions)
         char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
         
-        # Universal analysis
+        # Comprehensive analysis
         character_stats = self.analyze_characters_universally(interactions, script_content)
         scene_stats = self.analyze_scenes_universally(interactions, script_content)
         interaction_patterns = self.analyze_interactions_universally(interactions)
+        enhanced_metadata = self.calculate_enhanced_metadata(interactions, character_stats, scene_stats)
         
         xml_parts = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             f'<graph xmlns="{self.namespace}">',
             '  <metadata>',
-            '    <created>2025-01-27T12:00:00Z</created>',
-            '    <source>Movie Script Parser Universal LAF/GrAF Generator</source>',
-            '    <version>2.0</version>',
-            '    <analysis_type>universal_pattern_based</analysis_type>',
-            f'    <total_characters>{len(characters)}</total_characters>',
-            f'    <total_interactions>{len(interactions)}</total_interactions>',
-            f'    <total_scenes>{len(scene_stats)}</total_scenes>',
+            f'    <created>{enhanced_metadata["processing_timestamp"]}</created>',
+            '    <source>Movie Script Parser Enhanced LAF/GrAF Generator</source>',
+            f'    <version>{enhanced_metadata["analysis_version"]}</version>',
+            '    <analysis_type>comprehensive_annotation_analysis</analysis_type>',
+            f'    <total_characters>{enhanced_metadata["total_characters"]}</total_characters>',
+            f'    <total_interactions>{enhanced_metadata["total_interactions"]}</total_interactions>',
+            f'    <total_scenes>{enhanced_metadata["total_scenes"]}</total_scenes>',
+            f'    <network_density>{enhanced_metadata["network_density"]["level"]}</network_density>',
+
+            f'    <character_coverage>{enhanced_metadata["character_coverage"]:.2f}</character_coverage>',
+            f'    <average_centrality>{enhanced_metadata["average_centrality"]:.3f}</average_centrality>',
             '  </metadata>',
             '  <nodes>'
         ]
         
-        # Universal node annotations
+        # Enhanced node annotations with comprehensive character analysis
         for char in characters:
             node_id = char_to_id[char]
             stats = character_stats.get(char, {})
@@ -354,15 +494,20 @@ class LAFGrafGenerator:
                 f'      <label>{char}</label>',
                 '      <annotations>',
                 f'        <annotation type="importance">{stats.get("importance", "minor")}</annotation>',
-                f'        <annotation type="role">{stats.get("role", "character")}</annotation>',
-                f'        <annotation type="centrality">{stats.get("centrality", 0):.2f}</annotation>',
+                f'        <annotation type="role">{stats.get("role", "balanced")}</annotation>',
+                f'        <annotation type="interaction_frequency">{stats.get("interaction_frequency", "low")}</annotation>',
+                f'        <annotation type="network_position">{stats.get("network_position", "isolated")}</annotation>',
+                f'        <annotation type="scene_distribution">{stats.get("scene_distribution", "sporadic")}</annotation>',
+                f'        <annotation type="partner_diversity">{stats.get("partner_diversity", "low")}</annotation>',
                 '      </annotations>',
                 '      <metadata>',
-                '        <meta key="source">universal_analysis</meta>',
-                '        <meta key="confidence">0.90</meta>',
+                '        <meta key="source">enhanced_analysis</meta>',
                 f'        <meta key="total_interactions">{stats.get("total_interactions", 0)}</meta>',
                 f'        <meta key="scenes_appeared">{stats.get("scenes_appeared", 0)}</meta>',
                 f'        <meta key="unique_partners">{stats.get("unique_partners", 0)}</meta>',
+                f'        <meta key="centrality_score">{stats.get("centrality", 0):.3f}</meta>',
+                f'        <meta key="speaking_parts">{stats.get("speaking_parts", 0)}</meta>',
+                f'        <meta key="listening_parts">{stats.get("listening_parts", 0)}</meta>',
                 '      </metadata>',
                 '    </node>'
             ])
@@ -370,7 +515,7 @@ class LAFGrafGenerator:
         xml_parts.append('  </nodes>')
         xml_parts.append('  <edges>')
         
-        # Universal edge annotations
+        # Enhanced edge annotations with comprehensive interaction analysis
         for i, interaction in enumerate(interactions):
             from_char = interaction["from"]
             to_char = interaction["to"]
@@ -391,15 +536,18 @@ class LAFGrafGenerator:
                 f'    <edge xml:id="{edge_id}" from="{from_id}" to="{to_id}" scene="{scene}">',
                 '      <annotations>',
                 f'        <annotation type="type">{"monologue" if from_char == to_char else "dialogue"}</annotation>',
-                f'        <annotation type="scene_complexity">{scene_info.get("complexity", "unknown")}</annotation>',
-                f'        <annotation type="scene_activity">{scene_info.get("scene_type", "unknown")}</annotation>',
+                f'        <annotation type="reciprocity">{pattern_info.get("reciprocity", "unknown")}</annotation>',
+                f'        <annotation type="temporal_pattern">{pattern_info.get("temporal_pattern", "unknown")}</annotation>',
+                f'        <annotation type="relationship_strength">{pattern_info.get("relationship_strength", "unknown")}</annotation>',
+                f'        <annotation type="relationship_type">{pattern_info.get("relationship_type", "unknown")}</annotation>',
                 '      </annotations>',
                 '      <metadata>',
                 f'        <meta key="interaction_id">int_{scene}_{i}</meta>',
-                '        <meta key="source">universal_analysis</meta>',
-                '        <meta key="confidence">0.95</meta>',
-                f'        <meta key="relationship_strength">{pattern_info.get("relationship_strength", "unknown")}</meta>',
-                f'        <meta key="relationship_type">{pattern_info.get("relationship_type", "unknown")}</meta>',
+                '        <meta key="source">enhanced_analysis</meta>',
+                f'        <meta key="scene_complexity">{scene_info.get("complexity", "unknown")}</meta>',
+                f'        <meta key="scene_activity">{scene_info.get("scene_type", "unknown")}</meta>',
+                f'        <meta key="interaction_count">{pattern_info.get("interaction_count", 0)}</meta>',
+                f'        <meta key="scenes_together">{pattern_info.get("scenes_together", 0)}</meta>',
                 '      </metadata>',
                 '    </edge>'
             ])
@@ -497,8 +645,8 @@ class LAFGrafGenerator:
             if not interactions:
                 return "", "No character interactions found in database. Please load a script first."
             
-            # Generate simplified LAF/GrAF XML (easier to understand)
-            xml_content = self.create_simplified_lafgraf_xml(interactions)
+            # Generate enhanced LAF/GrAF XML with comprehensive annotations
+            xml_content = self.create_enhanced_lafgraf_xml(interactions)
             
             # Generate comprehensive summary
             summary = self.generate_character_analysis_summary(interactions)

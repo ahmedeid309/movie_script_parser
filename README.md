@@ -158,13 +158,15 @@ movie_script_parser/
 
 ### 7. `src/lafgraf_generator.py` - LAF/GrAF Generator
 
-**Purpose**: Generates LAF/GrAF XML format from character interactions.
+**Purpose**: Generates enhanced LAF/GrAF XML format from character interactions with comprehensive annotations and metadata.
 
 **Key Features**:
 - Convert character interactions to LAF/GrAF format
 - Generate standardized XML with proper namespaces
 - Support for both database and direct interaction input
-- Structured representation of character relationships
+- Comprehensive character and interaction analysis
+- Enhanced metadata and statistical analysis
+- Multiple annotation types for deep insights
 
 **Main Classes**:
 - `LAFGrafGenerator`: Main generator class
@@ -172,7 +174,106 @@ movie_script_parser/
 **Key Methods**:
 - `generate_lafgraf_from_database()`: Generate from Neo4j database
 - `generate_lafgraf_from_interactions()`: Generate from interaction list
-- `create_lafgraf_xml()`: Create XML content
+- `create_enhanced_lafgraf_xml()`: Create comprehensive XML with all annotations
+- `create_simplified_lafgraf_xml()`: Create simplified XML with basic annotations
+- `analyze_characters_universally()`: Universal character analysis
+- `analyze_interactions_universally()`: Universal interaction analysis
+- `analyze_scenes_universally()`: Universal scene analysis
+- `generate_character_analysis_summary()`: Generate human-readable summary
+
+**Enhanced Annotations and Metadata**:
+
+#### Character Node Annotations:
+- **`importance`**: Character role classification
+  - `main`: Top 20% of interactions (primary characters)
+  - `supporting`: Top 40% of interactions (secondary characters)
+  - `minor`: Remaining characters (background characters)
+
+- **`role`**: Interaction pattern classification
+  - `active_speaker`: Speaks significantly more than listens
+  - `passive_listener`: Listens significantly more than speaks
+  - `balanced`: Balanced speaking and listening
+
+- **`interaction_frequency`**: Activity level classification
+  - `high`: Top 60% of interactions
+  - `medium`: Top 30% of interactions
+  - `low`: Remaining characters
+
+- **`network_position`**: Centrality in character network
+  - `hub`: High centrality (≥0.7) - central to the story
+  - `connector`: Medium centrality (≥0.3) - connects other characters
+  - `isolated`: Low centrality (<0.3) - peripheral characters
+
+- **`scene_distribution`**: Character's presence across scenes
+  - `consistent`: Appears in ≥70% of scenes
+  - `moderate`: Appears in ≥30% of scenes
+  - `sporadic`: Appears in <30% of scenes
+
+- **`partner_diversity`**: Variety of interaction partners
+  - `high`: Interacts with ≥70% of other characters
+  - `medium`: Interacts with ≥30% of other characters
+  - `low`: Interacts with <30% of other characters
+
+#### Character Node Metadata:
+- **`total_interactions`**: Total number of interactions involving this character
+- **`scenes_appeared`**: Number of scenes where character appears
+- **`unique_partners`**: Number of different characters interacted with
+- **`centrality_score`**: Network centrality value (0.0-1.0)
+- **`speaking_parts`**: Number of times character initiates dialogue
+- **`listening_parts`**: Number of times character receives dialogue
+
+#### Interaction Edge Annotations:
+- **`type`**: Interaction classification
+  - `dialogue`: Conversation between different characters
+  - `monologue`: Self-talk or internal dialogue
+
+- **`reciprocity`**: Interaction direction analysis
+  - `mutual`: Both characters interact with each other
+  - `one_sided`: Only one character initiates interactions
+  - `self_interaction`: Character talking to themselves
+
+- **`temporal_pattern`**: When interactions occur in the story
+  - `early`: Interactions in first third of scenes
+  - `middle`: Interactions in middle third of scenes
+  - `late`: Interactions in final third of scenes
+
+- **`relationship_strength`**: Intensity of character relationship
+  - `strong`: >15 interactions between characters
+  - `moderate`: 8-15 interactions between characters
+  - `weak`: <8 interactions between characters
+
+- **`relationship_type`**: Frequency of character interactions
+  - `frequent`: Characters interact in >5 scenes together
+  - `occasional`: Characters interact in 2-5 scenes together
+  - `brief`: Characters interact in only 1 scene together
+
+#### Interaction Edge Metadata:
+- **`interaction_id`**: Unique identifier for the interaction
+- **`scene_complexity`**: Complexity of the scene where interaction occurs
+  - `complex`: >5 characters in scene
+  - `moderate`: 3-5 characters in scene
+  - `simple`: 1-2 characters in scene
+
+- **`scene_activity`**: Activity level of the scene
+  - `high_activity`: >20 interactions in scene
+  - `medium_activity`: 10-20 interactions in scene
+  - `low_activity`: <10 interactions in scene
+
+- **`interaction_count`**: Total interactions between these characters
+- **`scenes_together`**: Number of scenes where both characters appear
+
+#### Document Metadata:
+- **`network_density`**: Overall character network connectivity
+  - `dense`: ≥50% of possible character connections exist
+  - `moderate`: 20-50% of possible connections exist
+  - `sparse`: <20% of possible connections exist
+
+
+
+- **`character_coverage`**: Percentage of characters that participate in interactions
+- **`average_centrality`**: Average centrality score across all characters
+- **`processing_timestamp`**: When the analysis was performed
+- **`analysis_version`**: Version of the analysis algorithm used
 
 ## Installation and Setup
 
