@@ -313,42 +313,82 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
           <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Character Interaction Graph</h2>
           <div id="cy"></div>
         </div>
+        {% endif %}
         
         <div class="query-section" style="margin-top: 32px; background: #f8fafc; border-radius: 12px; box-shadow: 0 2px 8px rgba(41,128,185,0.06); padding: 18px;">
-          <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Custom Cypher Queries</h2>
-          <p style="color:#6c7a89;margin-bottom:16px;">Execute custom Cypher queries to analyze character interactions and relationships.</p>
+          <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Graph Visualization Queries</h2>
+          <p style="color:#6c7a89;margin-bottom:16px;">Execute queries to modify the graph visualization. These queries should return nodes and relationships for the graph.</p>
+          {% if not neo4j_available %}
+          <div style="background: #fdecea; color: #c0392b; padding: 10px; border-radius: 6px; margin-bottom: 16px; border-left: 4px solid #e74c3c;">
+            <strong>⚠️ Neo4j Required:</strong> Graph queries require Neo4j to be running. Please start Neo4j to use this feature.
+          </div>
+          {% endif %}
           
           <div style="display: flex; gap: 12px; margin-bottom: 16px;">
-            <select id="querySelect" style="padding: 8px 12px; border: 1px solid #d1d8e0; border-radius: 6px; background: #fff; min-width: 200px;">
-              <option value="">Select a predefined query...</option>
+            <select id="graphQuerySelect" style="padding: 8px 12px; border: 1px solid #d1d8e0; border-radius: 6px; background: #fff; min-width: 200px;" {% if not neo4j_available %}disabled{% endif %}>
+              <option value="">Select a predefined graph query...</option>
+              <option value="MATCH (c:Character) RETURN c">Show all characters</option>
+              <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1, r, c2">Show all interactions</option>
+              <option value="MATCH (c:Character)-[r:INTERACTS]->(other:Character) RETURN c, r, other">Show all character interactions</option>
+              <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS source, c2.id AS target, r.scene AS scene">Show interactions with IDs</option>
+            </select>
+            <button onclick="loadGraphQuery()" style="padding: 8px 16px; background: #2980b9; color: #fff; border: none; border-radius: 6px; cursor: pointer;" {% if not neo4j_available %}disabled{% endif %}>Load Query</button>
+          </div>
+          
+          <textarea id="graphQueryInput" placeholder="Enter your graph Cypher query here..." style="width: 100%; height: 80px; padding: 12px; border: 1px solid #d1d8e0; border-radius: 6px; font-family: monospace; font-size: 14px; resize: vertical; margin-bottom: 12px;" {% if not neo4j_available %}disabled{% endif %}></textarea>
+          
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <button onclick="executeGraphQuery()" style="padding: 10px 20px; background: linear-gradient(90deg, #8e44ad 0%, #9b59b6 100%); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;" {% if not neo4j_available %}disabled{% endif %}>Update Graph</button>
+            <button onclick="resetGraph()" style="padding: 10px 20px; background: #95a5a6; color: #fff; border: none; border-radius: 6px; cursor: pointer;" {% if not neo4j_available %}disabled{% endif %}>Reset Graph</button>
+          </div>
+        </div>
+        
+        <div class="query-section" style="margin-top: 24px; background: #f8fafc; border-radius: 12px; box-shadow: 0 2px 8px rgba(41,128,185,0.06); padding: 18px;">
+          <h2 style="margin-top:0;font-size:1.3rem;color:#1565c0;font-weight:600;">Table Analysis Queries</h2>
+          <p style="color:#6c7a89;margin-bottom:16px;">Execute queries to analyze data in table format. These queries should return structured data for analysis.</p>
+          {% if not neo4j_available %}
+          <div style="background: #fdecea; color: #c0392b; padding: 10px; border-radius: 6px; margin-bottom: 16px; border-left: 4px solid #e74c3c;">
+            <strong>⚠️ Neo4j Required:</strong> Table queries require Neo4j to be running. Please start Neo4j to use this feature.
+          </div>
+          {% endif %}
+          
+          <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+            <select id="tableQuerySelect" style="padding: 8px 12px; border: 1px solid #d1d8e0; border-radius: 6px; background: #fff; min-width: 200px;" {% if not neo4j_available %}disabled{% endif %}>
+              <option value="">Select a predefined table query...</option>
               <option value="MATCH (c:Character) RETURN c.id AS Character ORDER BY c.id">List all characters</option>
               <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene ORDER BY r.scene">All interactions by scene</option>
               <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC">Characters by interaction count</option>
               <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC LIMIT 5">Top 5 most interactive characters</option>
               <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene ORDER BY InteractionsInScene DESC LIMIT 10">Top 10 most active scenes</option>
               <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, COUNT(r) AS InteractionCount ORDER BY InteractionCount DESC">Most frequent interactions</option>
+              <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS OutgoingInteractions ORDER BY OutgoingInteractions DESC">Characters with most outgoing interactions</option>
+              <option value="MATCH ()-[r:INTERACTS]->(c:Character) RETURN c.id AS Character, COUNT(r) AS IncomingInteractions ORDER BY IncomingInteractions DESC">Characters with most incoming interactions</option>
+              <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene ORDER BY r.scene">Interactions per scene</option>
             </select>
-            <button onclick="loadQuery()" style="padding: 8px 16px; background: #2980b9; color: #fff; border: none; border-radius: 6px; cursor: pointer;">Load Query</button>
+            <button onclick="loadTableQuery()" style="padding: 8px 16px; background: #2980b9; color: #fff; border: none; border-radius: 6px; cursor: pointer;" {% if not neo4j_available %}disabled{% endif %}>Load Query</button>
           </div>
           
-          <textarea id="queryInput" placeholder="Enter your Cypher query here..." style="width: 100%; height: 100px; padding: 12px; border: 1px solid #d1d8e0; border-radius: 6px; font-family: monospace; font-size: 14px; resize: vertical; margin-bottom: 12px;"></textarea>
+          <textarea id="tableQueryInput" placeholder="Enter your table Cypher query here..." style="width: 100%; height: 80px; padding: 12px; border: 1px solid #d1d8e0; border-radius: 6px; font-family: monospace; font-size: 14px; resize: vertical; margin-bottom: 12px;" {% if not neo4j_available %}disabled{% endif %}></textarea>
           
           <div style="display: flex; gap: 12px; margin-bottom: 16px;">
-            <button onclick="executeQuery()" style="padding: 10px 20px; background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Execute Query</button>
-            <button onclick="clearResults()" style="padding: 10px 20px; background: #95a5a6; color: #fff; border: none; border-radius: 6px; cursor: pointer;">Clear Results</button>
+            <button onclick="executeTableQuery()" style="padding: 10px 20px; background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%); color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;" {% if not neo4j_available %}disabled{% endif %}>Execute Query</button>
+            <button onclick="clearTableResults()" style="padding: 10px 20px; background: #95a5a6; color: #fff; border: none; border-radius: 6px; cursor: pointer;" {% if not neo4j_available %}disabled{% endif %}>Clear Results</button>
           </div>
           
-          <div id="queryResults" style="background: #fff; border: 1px solid #d1d8e0; border-radius: 6px; padding: 16px; min-height: 100px; max-height: 400px; overflow-y: auto; display: none;">
-            <div id="resultsContent"></div>
+          <div id="tableQueryResults" style="background: #fff; border: 1px solid #d1d8e0; border-radius: 6px; padding: 16px; min-height: 100px; max-height: 400px; overflow-y: auto; display: none;">
+            <div id="tableResultsContent"></div>
           </div>
         </div>
         
         <script src="https://unpkg.com/cytoscape/dist/cytoscape.min.js"></script>
         <script>
+        let cy; // Global variable for cytoscape instance
+        
+        {% if show_graph %}
         fetch('/graph_data')
           .then(res => res.json())
           .then(data => {
-            cytoscape({
+            cy = cytoscape({
               container: document.getElementById('cy'),
               elements: [...data.nodes, ...data.edges],
               style: [
@@ -372,19 +412,31 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
               cy.nodes().removeClass('faded');
             });
           });
+        {% endif %}
           
-        function loadQuery() {
-          const select = document.getElementById('querySelect');
-          const textarea = document.getElementById('queryInput');
+        // Graph Query Functions
+        function loadGraphQuery() {
+          const select = document.getElementById('graphQuerySelect');
+          const textarea = document.getElementById('graphQueryInput');
           if (select.value) {
             textarea.value = select.value;
           }
         }
         
-        function executeQuery() {
-          const query = document.getElementById('queryInput').value.trim();
+        function executeGraphQuery() {
+          {% if not neo4j_available %}
+          alert('Neo4j is not available. Please start Neo4j to use graph queries.');
+          return;
+          {% endif %}
+          
+          const query = document.getElementById('graphQueryInput').value.trim();
           if (!query) {
-            alert('Please enter a query');
+            alert('Please enter a graph query');
+            return;
+          }
+          
+          if (!cy) {
+            alert('Graph is not available. Please load a script first.');
             return;
           }
           
@@ -397,8 +449,242 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
           })
           .then(res => res.json())
           .then(data => {
-            const resultsDiv = document.getElementById('queryResults');
-            const contentDiv = document.getElementById('resultsContent');
+            if (data.error) {
+              alert(`Graph query error: ${data.error}`);
+            } else {
+              // Debug: Log the results structure
+              console.log('Graph query results:', data.results);
+              // Update the graph with new data
+              updateGraphWithQueryResults(data.results);
+            }
+          })
+          .catch(error => {
+            alert(`Graph query error: ${error.message}`);
+          });
+        }
+        
+        function updateGraphWithQueryResults(results) {
+          if (!cy) {
+            alert('Graph is not available');
+            return;
+          }
+          
+          // Convert query results to graph elements
+          const nodes = [];
+          const edges = [];
+          
+          results.forEach(record => {
+            // Handle different result formats
+            if (record.c) {
+              // Single character node - handle both object and string formats
+              let characterId = null;
+              if (typeof record.c === 'object' && record.c.id) {
+                characterId = record.c.id;
+              } else if (typeof record.c === 'string') {
+                // Extract ID from string representation like "<Node ... properties={'id': 'Milos'}>"
+                const match = record.c.match(/properties=\{'id': '([^']+)'\}/);
+                if (match) {
+                  characterId = match[1];
+                }
+              }
+              if (characterId) {
+                nodes.push({ data: { id: characterId } });
+              }
+            } else if (record.source && record.target && record.scene) {
+              // Simple format with source, target, scene
+              nodes.push({ data: { id: record.source } });
+              nodes.push({ data: { id: record.target } });
+              edges.push({ 
+                data: { 
+                  source: record.source, 
+                  target: record.target, 
+                  scene: record.scene 
+                } 
+              });
+            } else if (record.c1 && record.c2 && record.r) {
+              // Character relationship with both characters and relationship
+              let c1Id = null, c2Id = null, scene = 1;
+              
+              // Extract c1 ID
+              if (typeof record.c1 === 'object' && record.c1.id) {
+                c1Id = record.c1.id;
+              } else if (typeof record.c1 === 'string') {
+                const match = record.c1.match(/properties=\{'id': '([^']+)'\}/);
+                if (match) c1Id = match[1];
+              }
+              
+              // Extract c2 ID
+              if (typeof record.c2 === 'object' && record.c2.id) {
+                c2Id = record.c2.id;
+              } else if (typeof record.c2 === 'string') {
+                const match = record.c2.match(/properties=\{'id': '([^']+)'\}/);
+                if (match) c2Id = match[1];
+              }
+              
+              // Extract scene from relationship
+              if (typeof record.r === 'object' && record.r.scene) {
+                scene = record.r.scene;
+              } else if (typeof record.r === 'string') {
+                const match = record.r.match(/properties=\{'scene': (\d+)\}/);
+                if (match) scene = parseInt(match[1]);
+              }
+              
+              if (c1Id) nodes.push({ data: { id: c1Id } });
+              if (c2Id) nodes.push({ data: { id: c2Id } });
+              if (c1Id && c2Id) {
+                edges.push({ 
+                  data: { 
+                    source: c1Id, 
+                    target: c2Id, 
+                    scene: scene 
+                  } 
+                });
+              }
+            } else if (record.c && record.r && record.other) {
+              // Character interaction format
+              let cId = null, otherId = null, scene = 1;
+              
+              // Extract c ID
+              if (typeof record.c === 'object' && record.c.id) {
+                cId = record.c.id;
+              } else if (typeof record.c === 'string') {
+                const match = record.c.match(/properties=\{'id': '([^']+)'\}/);
+                if (match) cId = match[1];
+              }
+              
+              // Extract other ID
+              if (typeof record.other === 'object' && record.other.id) {
+                otherId = record.other.id;
+              } else if (typeof record.other === 'string') {
+                const match = record.other.match(/properties=\{'id': '([^']+)'\}/);
+                if (match) otherId = match[1];
+              }
+              
+              // Extract scene from relationship
+              if (typeof record.r === 'object' && record.r.scene) {
+                scene = record.r.scene;
+              } else if (typeof record.r === 'string') {
+                const match = record.r.match(/properties=\{'scene': (\d+)\}/);
+                if (match) scene = parseInt(match[1]);
+              }
+              
+              if (cId) nodes.push({ data: { id: cId } });
+              if (otherId) nodes.push({ data: { id: otherId } });
+              if (cId && otherId) {
+                edges.push({ 
+                  data: { 
+                    source: cId, 
+                    target: otherId, 
+                    scene: scene 
+                  } 
+                });
+              }
+            } else if (record.r) {
+              // Just relationship data - need to extract source and target
+              const source = record.r.start || record.r.source || record.r.from;
+              const target = record.r.end || record.r.target || record.r.to;
+              
+              if (source && target && source !== target) {
+                // Try to get character IDs from the relationship
+                if (typeof source === 'object' && source.id) {
+                  nodes.push({ data: { id: source.id } });
+                } else if (typeof source === 'string') {
+                  nodes.push({ data: { id: source } });
+                }
+                
+                if (typeof target === 'object' && target.id) {
+                  nodes.push({ data: { id: target.id } });
+                } else if (typeof target === 'string') {
+                  nodes.push({ data: { id: target } });
+                }
+                
+                const sourceId = typeof source === 'object' ? source.id : source;
+                const targetId = typeof target === 'object' ? target.id : target;
+                
+                if (sourceId && targetId) {
+                  edges.push({ 
+                    data: { 
+                      source: sourceId, 
+                      target: targetId, 
+                      scene: record.r.scene || 1 
+                    } 
+                  });
+                }
+              }
+            }
+          });
+          
+          // Remove duplicates
+          const uniqueNodes = nodes.filter((node, index, self) => 
+            index === self.findIndex(n => n.data.id === node.data.id)
+          );
+          
+          // Only add edges that have valid source and target nodes
+          const validEdges = edges.filter(edge => {
+            const sourceExists = uniqueNodes.some(node => node.data.id === edge.data.source);
+            const targetExists = uniqueNodes.some(node => node.data.id === edge.data.target);
+            return sourceExists && targetExists;
+          });
+          
+          // Update the graph
+          cy.elements().remove();
+          cy.add([...uniqueNodes, ...validEdges]);
+          cy.layout({ name: 'grid', rows: 3, padding: 20 }).run();
+        }
+        
+        function resetGraph() {
+          {% if not neo4j_available %}
+          alert('Neo4j is not available. Please start Neo4j to use graph queries.');
+          return;
+          {% endif %}
+          
+          if (!cy) {
+            alert('Graph is not available');
+            return;
+          }
+          
+          // Reset to original graph data
+          fetch('/graph_data')
+            .then(res => res.json())
+            .then(data => {
+              cy.elements().remove();
+              cy.add([...data.nodes, ...data.edges]);
+              cy.layout({ name: 'grid', rows: 3, padding: 20 }).run();
+            });
+        }
+        
+        // Table Query Functions
+        function loadTableQuery() {
+          const select = document.getElementById('tableQuerySelect');
+          const textarea = document.getElementById('tableQueryInput');
+          if (select.value) {
+            textarea.value = select.value;
+          }
+        }
+        
+        function executeTableQuery() {
+          {% if not neo4j_available %}
+          alert('Neo4j is not available. Please start Neo4j to use table queries.');
+          return;
+          {% endif %}
+          
+          const query = document.getElementById('tableQueryInput').value.trim();
+          if (!query) {
+            alert('Please enter a table query');
+            return;
+          }
+          
+          fetch('/execute_query', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ query: query })
+          })
+          .then(res => res.json())
+          .then(data => {
+            const resultsDiv = document.getElementById('tableQueryResults');
+            const contentDiv = document.getElementById('tableResultsContent');
             
             if (data.error) {
               contentDiv.innerHTML = `<div style="color: #e74c3c; font-weight: 600;">Error: ${data.error}</div>`;
@@ -429,20 +715,19 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
             resultsDiv.style.display = 'block';
           })
           .catch(error => {
-            const resultsDiv = document.getElementById('queryResults');
-            const contentDiv = document.getElementById('resultsContent');
+            const resultsDiv = document.getElementById('tableQueryResults');
+            const contentDiv = document.getElementById('tableResultsContent');
             contentDiv.innerHTML = `<div style="color: #e74c3c; font-weight: 600;">Error: ${error.message}</div>`;
             resultsDiv.style.display = 'block';
           });
         }
         
-        function clearResults() {
-          document.getElementById('queryInput').value = '';
-          document.getElementById('queryResults').style.display = 'none';
-          document.getElementById('resultsContent').innerHTML = '';
+        function clearTableResults() {
+          document.getElementById('tableQueryInput').value = '';
+          document.getElementById('tableQueryResults').style.display = 'none';
+          document.getElementById('tableResultsContent').innerHTML = '';
         }
         </script>
-        {% endif %}
       </div>
       <footer>
         &copy; 2025 Movie Script Parser &middot; Visualization powered by Neo4j & Cytoscape.js
