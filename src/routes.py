@@ -36,7 +36,11 @@ def register_routes(app):
                 xml, interactions, message = process_script_url(url)
                 
                 if xml and interactions:
-                    if not db.insert_interactions(interactions):
+                    # Clear existing database before inserting new interactions
+                    # This ensures each new movie script replaces the previous one
+                    if not db.clear_database():
+                        message = "Failed to clear existing database data."
+                    elif not db.insert_interactions(interactions):
                         message = """⚠️ Neo4j Database Not Available
 
 The graph visualization feature requires Neo4j to be running. 
@@ -45,7 +49,7 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
                         # Store XML for download
                         last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
                         last_xml_bytes.seek(0)
-                        message = "XML generated and graph created in Neo4j."
+                        message = "Database cleared and new movie script loaded. XML generated and graph created in Neo4j."
                         show_graph = True
         else:
             # GET request - show existing graph if available
@@ -134,6 +138,7 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
             lafgraf_xml=lafgraf_xml,
             lafgraf_message=lafgraf_message
         )
+
 
     @app.route("/download_lafgraf")
     def download_lafgraf():
