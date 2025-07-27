@@ -83,10 +83,11 @@ movie_script_parser/
 ├── data/                 # Data files
 │   ├── *.xml            # Generated XML files
 │   ├── *.json           # JSON data files
-│   ├── *.cypher         # Cypher query files (including queries.cypher with sample queries)
+│   ├── *.cypher         # Cypher query files
 │   ├── *.html           # Sample HTML scripts
 │   ├── *.png            # Graph screenshots
 │   └── *.dump           # Database dumps
+├── queries.cypher        # Sample Cypher queries for graph and table analysis
 ├── docs/                 # Documentation
 │   ├── *.pdf            # Project documents
 │   └── *.txt            # Log files and notes
@@ -353,7 +354,7 @@ movie_script_parser/
 
 ### 4. Custom Queries
 
-The application supports custom Neo4j Cypher queries. You can find sample queries in the `data/import.cypher` file to try different analysis patterns:
+The application supports custom Neo4j Cypher queries. You can find sample queries in the `queries.cypher` file to try different analysis patterns:
 
 **Example Queries**:
 ```cypher
@@ -371,7 +372,7 @@ RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene
 ORDER BY r.scene
 ```
 
-**Try the queries from `data/import.cypher`** for more advanced analysis patterns and examples.
+**Try the queries from `queries.cypher`** for more advanced analysis patterns and examples.
 
 ## Architecture Benefits
 
