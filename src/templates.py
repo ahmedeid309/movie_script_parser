@@ -793,6 +793,8 @@ LAFGRAF_PAGE_TEMPLATE = '''
       <p>This <strong>simplified version</strong> focuses on the most important metrics that are easy to understand:</p>
       <ul>
         <li><strong>Character Importance:</strong> main, supporting, or minor based on relative interaction frequency</li>
+        <li><strong>Interaction Count:</strong> Total number of interactions for each character</li>
+        <li><strong>Character Names:</strong> Uses actual character names as node IDs for clarity</li>
         <li><strong>Interaction Types:</strong> dialogue (between characters) or monologue (self-talk)</li>
         <li><strong>Scene Information:</strong> Which scene each interaction occurs in</li>
       </ul>

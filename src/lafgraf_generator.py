@@ -19,6 +19,25 @@ class LAFGrafGenerator:
         self.namespace = "http://www.xces.org/ns/GrAF/1.0/"
         self.nsmap = {"": self.namespace}
     
+    def _create_safe_xml_id(self, character_name: str) -> str:
+        """
+        Create a safe XML ID from character name.
+        
+        Args:
+            character_name: The character name
+            
+        Returns:
+            Safe XML ID string
+        """
+        # Replace spaces and special characters with underscores
+        safe_id = character_name.replace(' ', '_').replace('-', '_').replace('.', '_')
+        # Remove any other potentially problematic characters
+        safe_id = ''.join(c for c in safe_id if c.isalnum() or c == '_')
+        # Ensure it starts with a letter or underscore
+        if safe_id and not (safe_id[0].isalpha() or safe_id[0] == '_'):
+            safe_id = 'char_' + safe_id
+        return safe_id
+    
     def get_interactions_from_database(self) -> List[Dict]:
         """
         Retrieve character interactions from Neo4j database.
@@ -254,8 +273,8 @@ class LAFGrafGenerator:
         # Get unique characters
         characters = self.get_unique_characters(interactions)
         
-        # Create character ID mapping
-        char_to_id = {char: f"n{i+1}" for i, char in enumerate(characters)}
+        # Create character ID mapping (using safe XML IDs)
+        char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
         
         # Build XML
         xml_parts = [
@@ -303,7 +322,7 @@ class LAFGrafGenerator:
             return ""
         
         characters = self.get_unique_characters(interactions)
-        char_to_id = {char: f"n{i+1}" for i, char in enumerate(characters)}
+        char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
         
         # Universal analysis
         character_stats = self.analyze_characters_universally(interactions, script_content)
@@ -403,7 +422,7 @@ class LAFGrafGenerator:
             return ""
         
         characters = self.get_unique_characters(interactions)
-        char_to_id = {char: f"n{i+1}" for i, char in enumerate(characters)}
+        char_to_id = {char: self._create_safe_xml_id(char) for char in characters}
         
         # Simple character analysis
         character_stats = self.analyze_characters_universally(interactions, script_content)
@@ -428,6 +447,7 @@ class LAFGrafGenerator:
                 f'      <label>{char}</label>',
                 '      <annotations>',
                 f'        <annotation type="importance">{stats.get("importance", "minor")}</annotation>',
+                f'        <annotation type="interactions">{stats.get("total_interactions", 0)}</annotation>',
                 '      </annotations>',
                 '    </node>'
             ])
