@@ -378,13 +378,14 @@ INTERACTIONS_PAGE_TEMPLATE = '''
           <option value="">Select a predefined table query...</option>
           <option value="MATCH (c:Character) RETURN c.id AS Character ORDER BY c.id">List all characters</option>
           <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene ORDER BY r.scene">All interactions by scene</option>
-          <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC">Characters by interaction count</option>
-          <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC LIMIT 5">Top 5 most interactive characters</option>
-          <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene ORDER BY InteractionsInScene DESC LIMIT 10">Top 10 most active scenes</option>
-          <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, COUNT(r) AS InteractionCount ORDER BY InteractionCount DESC">Most frequent interactions</option>
-          <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS OutgoingInteractions ORDER BY OutgoingInteractions DESC">Characters with most outgoing interactions</option>
-          <option value="MATCH ()-[r:INTERACTS]->(c:Character) RETURN c.id AS Character, COUNT(r) AS IncomingInteractions ORDER BY IncomingInteractions DESC">Characters with most incoming interactions</option>
-          <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene ORDER BY r.scene">Interactions per scene</option>
+          <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS SpeakingParts ORDER BY SpeakingParts DESC">Characters by speaking parts</option>
+          <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS SpeakingParts ORDER BY SpeakingParts DESC LIMIT 5">Top 5 most active speakers</option>
+          <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS SpeakingPartsInScene ORDER BY SpeakingPartsInScene DESC LIMIT 10">Top 10 most active scenes</option>
+          <option value="MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, COUNT(r) AS InteractionCount ORDER BY InteractionCount DESC">Most frequent character pairs</option>
+          <option value="MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS SpeakingParts ORDER BY SpeakingParts DESC">Characters with most speaking parts</option>
+          <option value="MATCH ()-[r:INTERACTS]->(c:Character) RETURN c.id AS Character, COUNT(r) AS ListeningParts ORDER BY ListeningParts DESC">Characters with most listening parts</option>
+          <option value="MATCH ()-[r:INTERACTS]->() RETURN r.scene AS Scene, COUNT(r) AS SpeakingPartsInScene ORDER BY r.scene">Speaking parts per scene</option>
+          <option value="MATCH (c:Character)-[r:INTERACTS]->() WITH c, COUNT(r) AS speaking MATCH ()-[r2:INTERACTS]->(c) WITH c, speaking, COUNT(r2) AS listening RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations ORDER BY TotalParticipations DESC LIMIT 5">Top 5 by total participations (LaFGraF style)</option>
         </select>
         <button onclick="loadTableQuery()">Load Query</button>
       </div>

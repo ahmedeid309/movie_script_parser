@@ -45,15 +45,15 @@ MATCH (c:Character)-[r:INTERACTS]->(other)
 RETURN c.id AS Character, other.id AS InteractedWith, r.scene AS Scene 
 ORDER BY c.id, r.scene;
 
-// Character Interaction Counts: Most active characters
+// Character Speaking Counts: Most active speakers (outgoing interactions)
 MATCH (c:Character)-[r:INTERACTS]->() 
-RETURN c.id AS Character, COUNT(r) AS Interactions 
-ORDER BY Interactions DESC;
+RETURN c.id AS Character, COUNT(r) AS SpeakingParts 
+ORDER BY SpeakingParts DESC;
 
-// Top 5 Most Interactive Characters
+// Top 5 Most Active Speakers
 MATCH (c:Character)-[r:INTERACTS]->() 
-RETURN c.id AS Character, COUNT(r) AS Interactions 
-ORDER BY Interactions DESC 
+RETURN c.id AS Character, COUNT(r) AS SpeakingParts 
+ORDER BY SpeakingParts DESC 
 LIMIT 5;
 
 // Most Frequent Character Pairs
@@ -61,37 +61,37 @@ MATCH (c1:Character)-[r:INTERACTS]->(c2:Character)
 RETURN c1.id AS From, c2.id AS To, COUNT(r) AS InteractionCount 
 ORDER BY InteractionCount DESC;
 
-// Outgoing vs Incoming Interactions
+// Character Participation Analysis: Speaking vs Listening
 MATCH (c:Character)-[r:INTERACTS]->() 
-WITH c, COUNT(r) AS outgoing 
+WITH c, COUNT(r) AS speaking 
 MATCH ()-[r2:INTERACTS]->(c) 
-WITH c, outgoing, COUNT(r2) AS incoming 
-RETURN c.id AS Character, outgoing AS Outgoing, incoming AS Incoming, outgoing + incoming AS TotalConnections 
-ORDER BY TotalConnections DESC;
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC;
 
-// Characters with Most Outgoing Interactions
+// Characters with Most Speaking Parts
 MATCH (c:Character)-[r:INTERACTS]->() 
-RETURN c.id AS Character, COUNT(r) AS OutgoingInteractions 
-ORDER BY OutgoingInteractions DESC;
+RETURN c.id AS Character, COUNT(r) AS SpeakingParts 
+ORDER BY SpeakingParts DESC;
 
-// Characters with Most Incoming Interactions
+// Characters with Most Listening Parts
 MATCH ()-[r:INTERACTS]->(c:Character) 
-RETURN c.id AS Character, COUNT(r) AS IncomingInteractions 
-ORDER BY IncomingInteractions DESC;
+RETURN c.id AS Character, COUNT(r) AS ListeningParts 
+ORDER BY ListeningParts DESC;
 
 // Self-Interactions (Monologues)
 MATCH (c:Character)-[r:INTERACTS]->(c:Character) 
-RETURN c.id AS Character, COUNT(r) AS SelfInteractions;
+RETURN c.id AS Character, COUNT(r) AS MonologueCount;
 
-// Interactions per Scene
+// Speaking Parts per Scene
 MATCH ()-[r:INTERACTS]->() 
-RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene 
+RETURN r.scene AS Scene, COUNT(r) AS SpeakingPartsInScene 
 ORDER BY r.scene;
 
-// Most Active Scenes (Top 10)
+// Most Active Scenes by Speaking Parts (Top 10)
 MATCH ()-[r:INTERACTS]->() 
-RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene 
-ORDER BY InteractionsInScene DESC 
+RETURN r.scene AS Scene, COUNT(r) AS SpeakingPartsInScene 
+ORDER BY SpeakingPartsInScene DESC 
 LIMIT 10;
 
 // Unique Characters per Scene
@@ -100,27 +100,49 @@ WHERE c1.id <> c2.id
 RETURN r.scene AS Scene, COUNT(DISTINCT c1.id) + COUNT(DISTINCT c2.id) AS UniqueCharactersInScene 
 ORDER BY r.scene;
 
-// Character Degree Centrality (Total Connections)
+// Character Speaking Centrality (Outgoing Connections)
 MATCH (c:Character)-[r:INTERACTS]->() 
-WITH c, COUNT(r) AS degree 
-RETURN c.id AS Character, degree 
-ORDER BY degree DESC;
+WITH c, COUNT(r) AS speakingDegree 
+RETURN c.id AS Character, speakingDegree 
+ORDER BY speakingDegree DESC;
 
-// Character Connection Analysis
+// Character Participation Analysis (Duplicate of above for clarity)
 MATCH (c:Character)-[r:INTERACTS]->() 
-WITH c, COUNT(r) AS outgoing 
+WITH c, COUNT(r) AS speaking 
 MATCH ()-[r2:INTERACTS]->(c) 
-WITH c, outgoing, COUNT(r2) AS incoming 
-RETURN c.id AS Character, outgoing AS Outgoing, incoming AS Incoming, outgoing + incoming AS TotalConnections 
-ORDER BY TotalConnections DESC;
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC;
 
 // Summary Statistics
 MATCH (c:Character) 
 WITH COUNT(c) AS totalCharacters 
 MATCH ()-[r:INTERACTS]->() 
-RETURN totalCharacters AS TotalCharacters, COUNT(r) AS TotalInteractions;
+RETURN totalCharacters AS TotalCharacters, COUNT(r) AS TotalSpeakingParts;
 
 // Character Distribution by Scene
 MATCH (c:Character)-[r:INTERACTS]->() 
 RETURN c.id AS Character, COUNT(DISTINCT r.scene) AS ScenesAppeared 
 ORDER BY ScenesAppeared DESC;
+
+// ========================================
+// LAFGRAF-STYLE ANALYSIS QUERIES
+// These queries match the LaFGraF analysis method (counting participations)
+// ========================================
+
+// Character Total Participations (LaFGraF Style)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speaking 
+MATCH ()-[r2:INTERACTS]->(c) 
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC;
+
+// Top 5 Characters by Total Participations (LaFGraF Style)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speaking 
+MATCH ()-[r2:INTERACTS]->(c) 
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC 
+LIMIT 5;
