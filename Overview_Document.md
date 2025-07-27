@@ -1,6 +1,6 @@
 # Movie Interaction Graph - Project Overview
 
-**Team:** Shehabeldin Solyman, Ahmed Eid, Ziad Elshereif
+**Team:** Ziad Elshereif, Shehabeldin Solyman, Ahmed Eid
 
 ## Overview
 
@@ -44,7 +44,8 @@ This project, **Movie Interaction Graph**, analyzes character interactions in mo
 - Interaction frequency and partner diversity
 
 ### Export Options
-- **XML**: Structured character and interaction data
+- **Dialogue XML**: Detailed XML with scenes, speakers, and full dialogue text
+- **Interactions XML**: Simple XML with character interaction pairs and scene numbers
 - **JSON**: Machine-readable format for API integration
 - **LAF/GrAF**: Research-standard linguistic annotation
 - **Analysis Summary**: Human-readable character insights
@@ -61,7 +62,11 @@ This project, **Movie Interaction Graph**, analyzes character interactions in mo
 2. Open web interface at `http://localhost:5000`
 3. Paste IMSDb URL and click "Convert & Visualize"
 4. Explore graph visualization and table analysis
-5. Execute custom queries or download data
+5. Download data in preferred format:
+   - **Dialogue XML**: For detailed script analysis
+   - **Interactions XML**: For network analysis
+   - **JSON**: For data processing
+   - **LAF/GrAF**: For research applications
 
 ---
 
@@ -69,8 +74,8 @@ This project, **Movie Interaction Graph**, analyzes character interactions in mo
 
 *Note: These files are provided as examples of the data structures and formats used in the project.*
 
-1. **data/forrest_gump_dialogue.xml** - Sample parsed dialogue structure
-2. **data/interactions.xml** - Extracted character interaction data
+1. **data/forrest_gump_dialogue.xml** - Sample detailed dialogue XML format
+2. **data/interactions.xml** - Sample simple interactions XML format
 3. **data/interactions.xsd** - XML Schema Definition for validation
 4. **data/interactions_lafgraf.xml** - LAF/GrAF format example
 

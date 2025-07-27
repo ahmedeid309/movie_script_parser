@@ -22,7 +22,8 @@ The Movie Interaction Graph provides a comprehensive suite of tools for analyzin
 - **Temporal Pattern Analysis**: Track when interactions occur throughout the story
 
 ### Export Options
-- **XML Format**: Structured XML with character and interaction data
+- **Dialogue XML**: Detailed XML with scenes, speakers, and full dialogue text
+- **Interactions XML**: Simple XML with character interaction pairs and scene numbers
 - **JSON Format**: Machine-readable JSON for data processing
 - **LAF/GrAF Format**: Standardized linguistic annotation format for research
 - **Character Analysis Summary**: Human-readable report with key insights
@@ -74,6 +75,58 @@ For a detailed demonstration of the application's features and capabilities, wat
 - Overview of export options and query capabilities
 
 This walkthrough is perfect for new users or anyone wanting to understand the full potential of the Movie Interaction Graph application.
+
+## XML Export Formats
+
+The application generates two different XML formats to serve different use cases:
+
+### Dialogue XML Format
+**Purpose**: Detailed script analysis with full dialogue content
+**Use Case**: When you need the complete dialogue text and scene structure
+
+**Structure**:
+```xml
+<script>
+    <scene id="1">
+        <speaker>Forrest</speaker>
+        <dialogue>Hello. My name's Forrest Gump.</dialogue>
+        <speaker>Black Woman</speaker>
+        <dialogue>My feet hurt.</dialogue>
+    </scene>
+</script>
+```
+
+**Features**:
+- Complete dialogue text for each character
+- Scene-by-scene organization
+- Speaker identification
+- Full script content preservation
+
+### Interactions XML Format
+**Purpose**: Simple character interaction mapping
+**Use Case**: When you need just the interaction patterns without dialogue text
+
+**Structure**:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<interactions>
+  <interaction from="Forrest" to="Black Woman" scene="1"/>
+  <interaction from="Black Woman" to="Forrest" scene="1"/>
+</interactions>
+```
+
+**Features**:
+- Character interaction pairs only
+- Scene numbers for each interaction
+- Compact and lightweight
+- Perfect for network analysis
+
+### When to Use Each Format
+
+| Format | Best For | File Size | Content |
+|--------|----------|-----------|---------|
+| **Dialogue XML** | Script analysis, dialogue research, content preservation | Larger | Full dialogue text, scenes, speakers |
+| **Interactions XML** | Network analysis, graph visualization, pattern recognition | Smaller | Interaction pairs only |
 
 ## Project Structure
 
@@ -159,9 +212,10 @@ movie_script_parser/
 
 **Main Functions**:
 - `fetch_script(url)`: Download script from URL
-- `parse_dialogue(html, max_scenes)`: Parse HTML into XML
-- `extract_interactions_from_xml(xml_str)`: Extract character interactions
-- `process_script_url(url, max_scenes)`: Complete processing pipeline
+- `parse_dialogue(html, max_scenes)`: Parse HTML into detailed dialogue XML
+- `extract_interactions_from_xml(xml_str)`: Extract character interactions from dialogue XML
+- `create_interactions_xml(interactions)`: Generate simple interactions XML format
+- `process_script_url(url, max_scenes)`: Complete processing pipeline (returns both XML formats)
 - `is_stage_direction(line)`: Detect stage directions
 
 ### 4. `src/templates.py` - HTML Templates
@@ -198,7 +252,8 @@ movie_script_parser/
 
 **Routes**:
 - `GET/POST /`: Main page with script processing
-- `GET /download_xml`: Download generated XML file
+- `GET /download_xml`: Download detailed dialogue XML file
+- `GET /download_interactions_xml`: Download simple interactions XML file
 - `GET /download_json`: Download generated JSON file
 - `GET /graph_data`: API endpoint for graph data
 - `GET /interactions`: Interactions analysis page
