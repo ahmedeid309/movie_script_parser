@@ -1,130 +1,279 @@
-# ForrestDB User Guide  
-*Movie Quote Networks with LAF/GrAF Project*  
-*MovieInteractionGraph*  
-*Version: June 21, 2025*  
+# Movie Script Parser
 
-## Introduction  
-Welcome to **ForrestDB**, a Neo4j database containing a small sample of character interaction networks from *Forrest Gump*. This project, developed for the Text Technology course at Universität Stuttgart, includes nodes (Doctor, Forrest, Mrs. Gump, Nurse) and relationships (e.g., Forrest->Nurse, Scene 1). This guide helps you set up and explore the database.
+## Overview
 
-## Contents  
-- `forrestdb.dump`: Database dump file to import into Neo4j.  
-- `queries.cypher`: Predefined Cypher queries to test the network.  
-- `README.md`: Detailed step-by-step setup and testing guide.  
-- `interactions.json`: JSON file with interaction data for manual import.  
-- `import.cypher`: Cypher script to import `interactions.json`.  
-- Additional files for project snapshot (see "Purpose of Each File" section).
+The Movie Script Parser is a web application that processes movie scripts from IMSDb and provides advanced character interaction analysis. It features a modular architecture designed for maintainability, scalability, and ease of use.
 
-## Setup Instructions  
-1. **Install Neo4j Desktop**:  
-   - Download from [https://neo4j.com/download/](https://neo4j.com/download/).  
-   - Install and launch the application.  
+## Features
 
-2. **Import ForrestDB**:  
-   - Create a new project (e.g., "ForrestGump").  
-   - Add a local DBMS, name it "ForrestDB", and set a password (e.g., "forrest123").  
-   - Import `forrestdb.dump` via File > Import > Database.  
-   - Start the database and open Neo4j Browser ([http://localhost:7474/browser/](http://localhost:7474/browser/)).  
-   - Log in with username `neo4j` and your chosen password.
-  
-3. **Very Important**
-   - Install a plugin called "APAC"
-   - Run the following command to use the database `:use forrestdb`
+- **Script Processing**: Parse movie scripts from IMSDb URLs
+- **XML Generation**: Convert scripts to structured XML format
+- **Character Analysis**: Extract and visualize character interactions
+- **Graph Visualization**: Interactive network graphs using Cytoscape.js
+- **Database Integration**: Neo4j graph database for relationship analysis
+- **Query Interface**: Custom Cypher queries for advanced analysis
+- **Modern UI**: Responsive web interface with modern design
 
-4. **Explore the Data**:  
-   - Use the queries from `queries.cypher` to run commands.  
-   - Visualize the network with the provided graph queries.  
+## Project Structure
 
-## What You Can Do  
-- **View Characters**: See all 4 characters (Doctor, Forrest, Mrs. Gump, Nurse).  
-- **Query Interactions**: Explore 6 relationships (e.g., Forrest->Nurse, Scene 1).  
-- **Visualize the Graph**: Display the network in Neo4j Browser’s Graph tab.  
-- **Analyze Connections**: Identify the most connected character (e.g., Mrs. Gump).  
-## Sample Queries
+```
+movie_script_parser/
+├── app.py                 # Main Flask application entry point
+├── config.py              # Configuration settings and constants
+├── database.py            # Neo4j database operations
+├── script_parser.py       # Script parsing and XML generation
+├── templates.py           # HTML templates and styling
+├── routes.py              # Flask route handlers
+├── requirements.txt       # Python dependencies
+└── README.md             # This documentation
+```
 
-### Forrest Gump Queries
+## Module Documentation
 
-#### Graph View
-1. All characters: `MATCH (c:Character) RETURN c;`  
-   - Returns all 4 characters (e.g., Doctor, Forrest, Mrs. Gump, Nurse).
-2. All interactions: `MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1, r, c2;`  
-   - Displays all 6 relationships.
-3. Forrest’s interactions: `MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN c, r, other;`  
-   - Shows Forrest's specific interactions.
-4. All relationships: `MATCH ()-[r:INTERACTS]->() RETURN r;`  
-   - Lists detailed relationship data.
+### 1. `config.py` - Configuration Management
 
-#### Table View
-1. Character list: `MATCH (c:Character) RETURN c.id AS Character;`  
-   - Lists all character IDs.
-2. Interaction details: `MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene;`  
-   - Details interactions by scene.
-3. Forrest’s connections: `MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN other.id AS InteractedWith, r.scene AS Scene;`  
-   - Shows Forrest's interaction partners.
-4. Most connected: `MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC LIMIT 1;`  
-   - Identifies the most interactive character.
+**Purpose**: Centralizes all configuration settings and constants.
 
-### The Shawshank Redemption Queries
+**Key Features**:
+- Neo4j database connection settings
+- Flask application configuration
+- Script parsing parameters
+- Graph visualization settings
 
-#### Graph View
-1. All characters: `MATCH (c:Character) WHERE c.movie = "The Shawshank Redemption" RETURN c;`  
-   - Returns all characters for the movie.
-2. All interactions: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Shawshank Redemption"}]->(c2:Character) RETURN c1, r, c2;`  
-   - Shows movie-specific interactions.
-3. Andy’s interactions: `MATCH (c:Character {id: "Andy"})-[r:INTERACTS]->(other) WHERE c.movie = "The Shawshank Redemption" RETURN c, r, other;`  
-   - Displays Andy's interactions.
+**Configuration Options**:
+- `NEO4J_URI`: Database connection string
+- `NEO4J_USER`: Database username
+- `NEO4J_PASSWORD`: Database password
+- `MAX_SCENES_DEFAULT`: Maximum scenes to parse (default: 15)
+- `GRAPH_HEIGHT`: Height of graph visualization
+- `FLASK_DEBUG`: Enable/disable debug mode
+- `FLASK_HOST`: Server host address
+- `FLASK_PORT`: Server port number
 
-#### Table View
-1. Character list: `MATCH (c:Character) WHERE c.movie = "The Shawshank Redemption" RETURN c.id AS Character;`  
-   - Lists characters by movie.
-2. Interaction details: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Shawshank Redemption"}]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene;`  
-   - Details interactions by scene.
-3. Andy’s connections: `MATCH (c:Character {id: "Andy"})-[r:INTERACTS]->(other) WHERE c.movie = "The Shawshank Redemption" RETURN other.id AS InteractedWith, r.scene AS Scene;`  
-   - Shows Andy's interaction partners.
+### 2. `database.py` - Database Operations
 
-### The Godfather Queries
+**Purpose**: Handles all Neo4j database interactions.
 
-#### Graph View
-1. All characters: `MATCH (c:Character) WHERE c.movie = "The Godfather" RETURN c;`  
-   - Returns all characters for the movie.
-2. All interactions: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Godfather"}]->(c2:Character) RETURN c1, r, c2;`  
-   - Shows movie-specific interactions.
-3. Michael’s interactions: `MATCH (c:Character {id: "Michael"})-[r:INTERACTS]->(other) WHERE c.movie = "The Godfather" RETURN c, r, other;`  
-   - Displays Michael's interactions.
+**Key Features**:
+- Database connection management
+- Character and interaction data insertion
+- Graph data retrieval for visualization
+- Cypher query execution
+- Error handling and connection testing
 
-#### Table View
-1. Character list: `MATCH (c:Character) WHERE c.movie = "The Godfather" RETURN c.id AS Character;`  
-   - Lists characters by movie.
-2. Interaction details: `MATCH (c1:Character)-[r:INTERACTS {movie: "The Godfather"}]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene;`  
-   - Details interactions by scene.
-3. Michael’s connections: `MATCH (c:Character {id: "Michael"})-[r:INTERACTS]->(other) WHERE c.movie = "The Godfather" RETURN other.id AS InteractedWith, r.scene AS Scene;`  
-   - Shows Michael's interaction partners.
+**Main Classes**:
+- `Neo4jDatabase`: Main database handler class
 
-## Purpose of Each File  
-This section explains the role of each file in the folder:  
+**Key Methods**:
+- `test_connection()`: Check if database is available
+- `insert_interactions(interactions)`: Insert character interactions
+- `get_graph_data()`: Retrieve data for graph visualization
+- `execute_query(query)`: Execute custom Cypher queries
+- `clear_database()`: Clear all data from database
 
-- **`forrestdb.dump`**: A dump file containing the Neo4j database with 4 nodes and 6 relationships, used to import the *Forrest Gump* interaction network into Neo4j Desktop.  
-- **`relate.project.json`**: A configuration file for Neo4j Desktop, storing project settings to help manage the ForrestDB environment.  
-- **`queries.cypher`**: A text file with four Cypher queries to explore the network (e.g., list characters, interactions, Forrest’s connections, and most connected character).  
-- **`readme.md`**: This file, providing an overview, setup instructions, sample queries, and file purposes.  
-- **`interactions.json`**: A JSON file containing the interaction data (nodes and edges) for manual import into Neo4j using `import.cypher`.  
-- **`import.cypher`**: A Cypher script used to load `interactions.json` into the Neo4j database, creating the graph structure.  
-- **`interactions.xsd`**: An XML Schema file defining the structure of the interactions XML data.  
-- **`xml_to_json.xsl`**: An XSLT stylesheet used to transform `interactions.xml` into `interactions.json` for Neo4j import.  
-- **`forrest_gump_dialogue.xml`**: A small sample of the original dialogue XML, showing the collect phase data (e.g., Scene 1).  
-- **`interactions.xml`**: A small sample of the interactions XML, representing the prepare phase data.  
-- **`interactions_lafgraf.xml`**: A small sample of the LAF/GrAF-annotated XML, demonstrating the annotation process.  
-- **`module4_log.txt`**: A log file documenting the project steps, from import to visualization.  
-- **`presentation_overview.txt`**: A one-page summary of the project, covering collect, prepare, access, and extension phases.  
-- **`Graph_Query_Sample.png`**: A screenshot of the network graph, visualizing the 4 nodes and 6 edges.  
-- **`Table_Query_Sample.png`**: A screenshot of the database visualized in table format.  
-- **`presentation_slides.pdf`**: The final slides for the seven-minute presentation, summarizing the project.  
-- **`imsdb_to_xml.py`**: A python script to scrape and parse the Movie Script from IMSDB to xml format.  
-- **`interaction_extraction.py`**: A python script to extract from forrest_gump_dialogue.xml the interactions.xml.  
+### 3. `script_parser.py` - Script Processing
 
-## Notes  
-- **Security**: Change the default password after first login.  
-- **Usage**: For educational purposes only; *Forrest Gump* data is under fair use.  
-- **Support**: Contact st196462@stud.uni-stuttgart.de for assistance or report issues.  
+**Purpose**: Handles script fetching, parsing, and interaction extraction.
 
-## Acknowledgments  
-Developed by Shehabeldin Solyman, Ahmed Eid, Ziad Elsherif for the Text Technology course, Universität Stuttgart, 2025.  
+**Key Features**:
+- Fetch scripts from IMSDb URLs
+- Parse HTML scripts into structured dialogue
+- Generate XML output
+- Extract character interactions
+- Stage direction detection
+
+**Main Functions**:
+- `fetch_script(url)`: Download script from URL
+- `parse_dialogue(html, max_scenes)`: Parse HTML into XML
+- `extract_interactions_from_xml(xml_str)`: Extract character interactions
+- `process_script_url(url, max_scenes)`: Complete processing pipeline
+- `is_stage_direction(line)`: Detect stage directions
+
+### 4. `templates.py` - HTML Templates
+
+**Purpose**: Contains all HTML templates and styling.
+
+**Key Features**:
+- Main page template with form and graph visualization
+- Interactions analysis page template
+- Responsive CSS styling
+- JavaScript for graph interaction
+- Predefined query options
+
+**Templates**:
+- `MAIN_PAGE_TEMPLATE`: Main application page
+- `INTERACTIONS_PAGE_TEMPLATE`: Analysis and query page
+
+**Features**:
+- Modern, responsive design
+- Interactive graph visualization using Cytoscape.js
+- Query interface for Neo4j Cypher queries
+- Error handling and user feedback
+
+### 5. `routes.py` - Flask Route Handlers
+
+**Purpose**: Defines all web routes and request handling.
+
+**Key Features**:
+- Route registration and management
+- Request processing and response generation
+- File download handling
+- API endpoints for graph data and queries
+- Error handling and validation
+
+**Routes**:
+- `GET/POST /`: Main page with script processing
+- `GET /download_xml`: Download generated XML file
+- `GET /graph_data`: API endpoint for graph data
+- `GET /interactions`: Interactions analysis page
+- `POST /execute_query`: Execute Cypher queries
+
+### 6. `app.py` - Main Application
+
+**Purpose**: Entry point and application factory.
+
+**Key Features**:
+- Flask application creation and configuration
+- Route registration
+- Server startup and shutdown
+- Database connection cleanup
+
+## Installation and Setup
+
+### 1. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Neo4j Database Setup
+
+1. Download and install Neo4j Desktop
+2. Create a new database
+3. Set username: `neo4j`
+4. Set password: `forrest123`
+5. Ensure database is running on port 7687
+
+### 3. Run the Application
+
+```bash
+python app.py
+```
+
+The application will be available at `http://localhost:5000`
+
+## Usage Guide
+
+### 1. Basic Script Processing
+
+1. Open the web application
+2. Paste an IMSDb script URL (e.g., `https://imsdb.com/scripts/Forrest-Gump.html`)
+3. Click "Convert & Visualize"
+4. View the generated character interaction graph
+5. Download the XML file if needed
+
+### 2. Advanced Analysis
+
+1. Click "Go to Interactions Analysis"
+2. Use predefined queries or write custom Cypher queries
+3. Analyze character interactions in table format
+4. Modify graph visualization with custom queries
+
+### 3. Custom Queries
+
+The application supports custom Neo4j Cypher queries:
+
+**Example Queries**:
+```cypher
+-- List all characters
+MATCH (c:Character) RETURN c.id AS Character ORDER BY c.id
+
+-- Most interactive characters
+MATCH (c:Character)-[r:INTERACTS]->() 
+RETURN c.id AS Character, COUNT(r) AS Interactions 
+ORDER BY Interactions DESC LIMIT 5
+
+-- Interactions per scene
+MATCH ()-[r:INTERACTS]->() 
+RETURN r.scene AS Scene, COUNT(r) AS InteractionsInScene 
+ORDER BY r.scene
+```
+
+## Architecture Benefits
+
+### 1. Maintainability
+- Each module has a single responsibility
+- Easy to locate and fix bugs
+- Clear separation of concerns
+
+### 2. Testability
+- Individual modules can be tested in isolation
+- Mock dependencies for unit testing
+- Easier to write comprehensive tests
+
+### 3. Scalability
+- Easy to add new features
+- Modular design supports team development
+- Clear interfaces between components
+
+### 4. Reusability
+- Database operations can be reused
+- Script parsing logic is independent
+- Templates can be modified without affecting logic
+
+### 5. Configuration Management
+- Centralized configuration
+- Easy to modify settings
+- Environment-specific configurations
+
+## Troubleshooting
+
+### Common Issues:
+
+1. **Neo4j Connection Failed**
+   - Ensure Neo4j is running
+   - Check credentials in `config.py`
+   - Verify port 7687 is accessible
+
+2. **Script Parsing Errors**
+   - Verify the URL is a valid IMSDb script
+   - Check internet connection
+   - Review script format compatibility
+
+3. **Graph Not Displaying**
+   - Check browser console for JavaScript errors
+   - Verify Cytoscape.js is loading
+   - Ensure graph data is being returned
+
+### Debug Mode:
+Set `FLASK_DEBUG = True` in `config.py` for detailed error messages.
+
+## Future Enhancements
+
+The modular architecture makes it easy to add new features:
+
+1. **Additional Data Sources**: Add support for other script websites
+2. **Advanced Analytics**: Implement more sophisticated character analysis
+3. **Export Formats**: Add support for JSON, CSV, or other formats
+4. **User Authentication**: Add user accounts and saved scripts
+5. **API Endpoints**: Create RESTful API for external integrations
+
+## Contributing
+
+When contributing to the project:
+
+1. Follow the modular structure
+2. Add appropriate documentation
+3. Update configuration as needed
+4. Test all modules independently
+5. Maintain separation of concerns
+
+## Dependencies
+
+- **Flask**: Web framework
+- **Neo4j**: Graph database driver
+- **BeautifulSoup**: HTML parsing
+- **Requests**: HTTP requests
+- **Cytoscape.js**: Graph visualization (client-side)
+
+This application provides a comprehensive solution for movie script analysis and character interaction visualization, built with modern web technologies and a scalable modular architecture.
