@@ -1,37 +1,148 @@
-// Forrest Gump Queries
+// Movie Interaction Graph - Cypher Queries
+// Universal queries that work with any movie script
 
-// Graph View Examples
-MATCH (c:Character) RETURN c; // Returns all characters (e.g., 4 nodes: Doctor, Forrest, Mrs. Gump, Nurse)
-MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1, r, c2; // Displays all interactions (e.g., 6 relationships)
-MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN c, r, other; // Shows Forrest's interactions
-MATCH ()-[r:INTERACTS]->() RETURN r; // Lists all relationship details
+// ========================================
+// GRAPH VISUALIZATION QUERIES
+// Use these queries for interactive graph visualization
+// ========================================
 
-// Table View Examples
-MATCH (c:Character) RETURN c.id AS Character; // Lists all character IDs
-MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene; // Details interactions by scene
-MATCH (c:Character {id: "Forrest"})-[r:INTERACTS]->(other) RETURN other.id AS InteractedWith, r.scene AS Scene; // Forrest's interaction partners
-MATCH (c:Character)-[r:INTERACTS]->() RETURN c.id AS Character, COUNT(r) AS Interactions ORDER BY Interactions DESC LIMIT 1; // Most interactive character
+// Basic Graph: All characters and interactions
+MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) 
+RETURN c1, r, c2;
 
-// The Shawshank Redemption Queries
+// All Characters
+MATCH (c:Character) 
+RETURN c;
 
-// Graph View Examples
-MATCH (c:Character) WHERE c.movie = "The Shawshank Redemption" RETURN c; // Returns all characters for the movie
-MATCH (c1:Character)-[r:INTERACTS {movie: "The Shawshank Redemption"}]->(c2:Character) RETURN c1, r, c2; // Shows interactions specific to the movie
-MATCH (c:Character {id: "Andy"})-[r:INTERACTS]->(other) WHERE c.movie = "The Shawshank Redemption" RETURN c, r, other; // Andy's interactions
+// Most Connected Characters (Graph View)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS connections 
+WHERE connections > 5
+RETURN c, connections;
 
-// Table View Examples
-MATCH (c:Character) WHERE c.movie = "The Shawshank Redemption" RETURN c.id AS Character; // Lists characters by movie
-MATCH (c1:Character)-[r:INTERACTS {movie: "The Shawshank Redemption"}]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene; // Interactions by scene
-MATCH (c:Character {id: "Andy"})-[r:INTERACTS]->(other) WHERE c.movie = "The Shawshank Redemption" RETURN other.id AS InteractedWith, r.scene AS Scene; // Andy's partners
+// Character Interaction Pairs
+MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) 
+WHERE c1.id <> c2.id
+RETURN c1, r, c2;
 
-// The Godfather Queries
+// ========================================
+// TABLE ANALYSIS QUERIES
+// Use these queries for detailed data analysis in table format
+// ========================================
 
-// Graph View Examples
-MATCH (c:Character) WHERE c.movie = "The Godfather" RETURN c; // Returns all characters for the movie
-MATCH (c1:Character)-[r:INTERACTS {movie: "The Godfather"}]->(c2:Character) RETURN c1, r, c2; // Shows interactions specific to the movie
-MATCH (c:Character {id: "Michael"})-[r:INTERACTS]->(other) WHERE c.movie = "The Godfather" RETURN c, r, other; // Michael's interactions
+// Character List: All characters alphabetically
+MATCH (c:Character) 
+RETURN c.id AS Character 
+ORDER BY c.id;
 
-// Table View Examples
-MATCH (c:Character) WHERE c.movie = "The Godfather" RETURN c.id AS Character; // Lists characters by movie
-MATCH (c1:Character)-[r:INTERACTS {movie: "The Godfather"}]->(c2:Character) RETURN c1.id AS From, c2.id AS To, r.scene AS Scene; // Interactions by scene
-MATCH (c:Character {id: "Michael"})-[r:INTERACTS]->(other) WHERE c.movie = "The Godfather" RETURN other.id AS InteractedWith, r.scene AS Scene; // Michael's partners
+// Interaction Details: All interactions by scene
+MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) 
+RETURN c1.id AS From, c2.id AS To, r.scene AS Scene 
+ORDER BY r.scene;
+
+// Character Interaction Partners: Who interacts with whom
+MATCH (c:Character)-[r:INTERACTS]->(other) 
+RETURN c.id AS Character, other.id AS InteractedWith, r.scene AS Scene 
+ORDER BY c.id, r.scene;
+
+// Character Speaking Counts: Most active speakers (outgoing interactions)
+MATCH (c:Character)-[r:INTERACTS]->() 
+RETURN c.id AS Character, COUNT(r) AS SpeakingParts 
+ORDER BY SpeakingParts DESC;
+
+// Top 5 Most Active Speakers
+MATCH (c:Character)-[r:INTERACTS]->() 
+RETURN c.id AS Character, COUNT(r) AS SpeakingParts 
+ORDER BY SpeakingParts DESC 
+LIMIT 5;
+
+// Most Frequent Character Pairs
+MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) 
+RETURN c1.id AS From, c2.id AS To, COUNT(r) AS InteractionCount 
+ORDER BY InteractionCount DESC;
+
+// Character Participation Analysis: Speaking vs Listening
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speaking 
+MATCH ()-[r2:INTERACTS]->(c) 
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC;
+
+// Characters with Most Speaking Parts
+MATCH (c:Character)-[r:INTERACTS]->() 
+RETURN c.id AS Character, COUNT(r) AS SpeakingParts 
+ORDER BY SpeakingParts DESC;
+
+// Characters with Most Listening Parts
+MATCH ()-[r:INTERACTS]->(c:Character) 
+RETURN c.id AS Character, COUNT(r) AS ListeningParts 
+ORDER BY ListeningParts DESC;
+
+// Self-Interactions (Monologues)
+MATCH (c:Character)-[r:INTERACTS]->(c:Character) 
+RETURN c.id AS Character, COUNT(r) AS MonologueCount;
+
+// Speaking Parts per Scene
+MATCH ()-[r:INTERACTS]->() 
+RETURN r.scene AS Scene, COUNT(r) AS SpeakingPartsInScene 
+ORDER BY r.scene;
+
+// Most Active Scenes by Speaking Parts (Top 10)
+MATCH ()-[r:INTERACTS]->() 
+RETURN r.scene AS Scene, COUNT(r) AS SpeakingPartsInScene 
+ORDER BY SpeakingPartsInScene DESC 
+LIMIT 10;
+
+// Unique Characters per Scene
+MATCH (c1:Character)-[r:INTERACTS]->(c2:Character) 
+WHERE c1.id <> c2.id 
+RETURN r.scene AS Scene, COUNT(DISTINCT c1.id) + COUNT(DISTINCT c2.id) AS UniqueCharactersInScene 
+ORDER BY r.scene;
+
+// Character Speaking Centrality (Outgoing Connections)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speakingDegree 
+RETURN c.id AS Character, speakingDegree 
+ORDER BY speakingDegree DESC;
+
+// Character Participation Analysis (Duplicate of above for clarity)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speaking 
+MATCH ()-[r2:INTERACTS]->(c) 
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC;
+
+// Summary Statistics
+MATCH (c:Character) 
+WITH COUNT(c) AS totalCharacters 
+MATCH ()-[r:INTERACTS]->() 
+RETURN totalCharacters AS TotalCharacters, COUNT(r) AS TotalSpeakingParts;
+
+// Character Distribution by Scene
+MATCH (c:Character)-[r:INTERACTS]->() 
+RETURN c.id AS Character, COUNT(DISTINCT r.scene) AS ScenesAppeared 
+ORDER BY ScenesAppeared DESC;
+
+// ========================================
+// LAFGRAF-STYLE ANALYSIS QUERIES
+// These queries match the LaFGraF analysis method (counting participations)
+// ========================================
+
+// Character Total Participations (LaFGraF Style)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speaking 
+MATCH ()-[r2:INTERACTS]->(c) 
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC;
+
+// Top 5 Characters by Total Participations (LaFGraF Style)
+MATCH (c:Character)-[r:INTERACTS]->() 
+WITH c, COUNT(r) AS speaking 
+MATCH ()-[r2:INTERACTS]->(c) 
+WITH c, speaking, COUNT(r2) AS listening 
+RETURN c.id AS Character, speaking AS SpeakingParts, listening AS ListeningParts, speaking + listening AS TotalParticipations 
+ORDER BY TotalParticipations DESC 
+LIMIT 5;
