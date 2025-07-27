@@ -788,15 +788,15 @@ LAFGRAF_PAGE_TEMPLATE = '''
     <div class="subtitle">View and download character interactions in LAF/GrAF (Linguistic Annotation Framework/Graph Annotation Framework) format.</div>
     
     <div class="info-section">
-      <h2>About LAF/GrAF</h2>
+      <h2>About Simplified LAF/GrAF</h2>
       <p><strong>LAF/GrAF</strong> (Linguistic Annotation Framework/Graph Annotation Framework) is a standardized XML format for representing linguistic and graph annotations.</p>
-      <p>This format provides a structured way to represent character interactions with:</p>
+      <p>This <strong>simplified version</strong> focuses on the most important metrics that are easy to understand:</p>
       <ul>
-        <li><strong>Nodes:</strong> Characters with unique identifiers and labels</li>
-        <li><strong>Edges:</strong> Interactions between characters with scene information</li>
-        <li><strong>Metadata:</strong> Structured annotations for analysis</li>
+        <li><strong>Character Importance:</strong> main, supporting, or minor based on relative interaction frequency</li>
+        <li><strong>Interaction Types:</strong> dialogue (between characters) or monologue (self-talk)</li>
+        <li><strong>Scene Information:</strong> Which scene each interaction occurs in</li>
       </ul>
-      <p>The LAF/GrAF format is widely used in computational linguistics and text analysis research.</p>
+      <p>The simplified LAF/GrAF format provides clear, understandable insights into character interactions.</p>
     </div>
     
     {% if not neo4j_available %}
@@ -830,7 +830,7 @@ LAFGRAF_PAGE_TEMPLATE = '''
     {% endif %}
   </div>
   <footer>
-    &copy; 2025 Movie Script Parser &middot; LAF/GrAF Integration
+    &copy; 2025 Movie Script Parser &middot; Simplified LAF/GrAF Analysis
   </footer>
 </body>
 </html>

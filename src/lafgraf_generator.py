@@ -3,6 +3,7 @@ LAF/GrAF (Linguistic Annotation Framework/Graph Annotation Framework) generator.
 
 This module handles the conversion of character interactions to LAF/GrAF XML format,
 which is a standardized way to represent linguistic and graph annotations.
+Enhanced with analysis features that work for any movie script.
 """
 
 import xml.etree.ElementTree as ET
@@ -59,9 +60,190 @@ class LAFGrafGenerator:
             characters.add(interaction["to"])
         return sorted(list(characters))
     
+    def analyze_characters_universally(self, interactions: List[Dict], script_content: str = None) -> Dict[str, Dict]:
+        """
+        Analyze characters using universal patterns, not specific names.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            script_content: Optional script content for additional analysis
+            
+        Returns:
+            Dictionary of character statistics and analysis
+        """
+        character_stats = {}
+        
+        # Count interactions for each character
+        for interaction in interactions:
+            for char in [interaction['from'], interaction['to']]:
+                if char not in character_stats:
+                    character_stats[char] = {
+                        'total_interactions': 0,
+                        'speaking_parts': 0,
+                        'listening_parts': 0,
+                        'scenes_appeared': set(),
+                        'interaction_partners': set()
+                    }
+                
+                character_stats[char]['total_interactions'] += 1
+                character_stats[char]['scenes_appeared'].add(interaction['scene'])
+                
+                if char == interaction['from']:
+                    character_stats[char]['speaking_parts'] += 1
+                else:
+                    character_stats[char]['listening_parts'] += 1
+                
+                # Track interaction partners
+                other_char = interaction['to'] if char == interaction['from'] else interaction['from']
+                character_stats[char]['interaction_partners'].add(other_char)
+        
+        # Calculate universal metrics
+        for char, stats in character_stats.items():
+            stats['scenes_appeared'] = len(stats['scenes_appeared'])
+            stats['unique_partners'] = len(stats['interaction_partners'])
+            
+            # Determine importance based on relative interaction frequency
+            # Find the character with the most interactions
+            max_interactions = max(stats['total_interactions'] for stats in character_stats.values())
+            
+            # Calculate relative importance
+            if stats['total_interactions'] >= max_interactions * 0.8:  # Top 20% of interactions
+                stats['importance'] = 'main'
+            elif stats['total_interactions'] >= max_interactions * 0.4:  # Top 40% of interactions
+                stats['importance'] = 'supporting'
+            else:
+                stats['importance'] = 'minor'
+            
+            # Calculate centrality (how central this character is in the network)
+            stats['centrality'] = stats['unique_partners'] / max(1, len(character_stats) - 1)
+            
+            # Determine role based on interaction patterns
+            if stats['speaking_parts'] > stats['listening_parts'] * 2:
+                stats['role'] = 'active_speaker'
+            elif stats['listening_parts'] > stats['speaking_parts'] * 2:
+                stats['role'] = 'passive_listener'
+            else:
+                stats['role'] = 'balanced'
+        
+        return character_stats
+    
+    def analyze_scenes_universally(self, interactions: List[Dict], script_content: str = None) -> Dict[int, Dict]:
+        """
+        Analyze scenes using universal patterns.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            script_content: Optional script content for additional analysis
+            
+        Returns:
+            Dictionary of scene statistics and analysis
+        """
+        scene_stats = {}
+        
+        # Group interactions by scene
+        for interaction in interactions:
+            scene_id = interaction['scene']
+            if scene_id not in scene_stats:
+                scene_stats[scene_id] = {
+                    'interactions': [],
+                    'characters': set(),
+                    'interaction_count': 0
+                }
+            
+            scene_stats[scene_id]['interactions'].append(interaction)
+            scene_stats[scene_id]['characters'].add(interaction['from'])
+            scene_stats[scene_id]['characters'].add(interaction['to'])
+            scene_stats[scene_id]['interaction_count'] += 1
+        
+        # Analyze each scene
+        for scene_id, stats in scene_stats.items():
+            stats['character_count'] = len(stats['characters'])
+            stats['unique_character_pairs'] = len(set(
+                (i['from'], i['to']) for i in stats['interactions']
+            ))
+            
+            # Determine scene type based on interaction patterns
+            if stats['interaction_count'] > 20:
+                stats['scene_type'] = 'high_activity'
+            elif stats['interaction_count'] > 10:
+                stats['scene_type'] = 'medium_activity'
+            else:
+                stats['scene_type'] = 'low_activity'
+            
+            # Determine scene complexity
+            if stats['character_count'] > 5:
+                stats['complexity'] = 'complex'
+            elif stats['character_count'] > 2:
+                stats['complexity'] = 'moderate'
+            else:
+                stats['complexity'] = 'simple'
+        
+        return scene_stats
+    
+    def analyze_interactions_universally(self, interactions: List[Dict]) -> Dict[str, Dict]:
+        """
+        Analyze interactions using universal statistical patterns.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            
+        Returns:
+            Dictionary of interaction patterns and analysis
+        """
+        interaction_patterns = {}
+        
+        for interaction in interactions:
+            from_char = interaction['from']
+            to_char = interaction['to']
+            scene = interaction['scene']
+            
+            # Create unique pair identifier
+            pair_key = tuple(sorted([from_char, to_char]))
+            
+            if pair_key not in interaction_patterns:
+                interaction_patterns[pair_key] = {
+                    'characters': [from_char, to_char],
+                    'interaction_count': 0,
+                    'scenes_together': set(),
+                    'interaction_types': []
+                }
+            
+            interaction_patterns[pair_key]['interaction_count'] += 1
+            interaction_patterns[pair_key]['scenes_together'].add(scene)
+            
+            # Determine interaction type
+            if from_char == to_char:
+                interaction_type = 'monologue'
+            else:
+                interaction_type = 'dialogue'
+            
+            interaction_patterns[pair_key]['interaction_types'].append(interaction_type)
+        
+        # Analyze patterns
+        for pair_key, pattern in interaction_patterns.items():
+            pattern['scenes_together'] = len(pattern['scenes_together'])
+            
+            # Determine relationship strength
+            if pattern['interaction_count'] > 15:
+                pattern['relationship_strength'] = 'strong'
+            elif pattern['interaction_count'] > 8:
+                pattern['relationship_strength'] = 'moderate'
+            else:
+                pattern['relationship_strength'] = 'weak'
+            
+            # Determine relationship type
+            if pattern['scenes_together'] > 5:
+                pattern['relationship_type'] = 'frequent'
+            elif pattern['scenes_together'] > 2:
+                pattern['relationship_type'] = 'occasional'
+            else:
+                pattern['relationship_type'] = 'brief'
+        
+        return interaction_patterns
+    
     def create_lafgraf_xml(self, interactions: List[Dict]) -> str:
         """
-        Create LAF/GrAF XML content from interactions.
+        Create basic LAF/GrAF XML content from interactions.
         
         Args:
             interactions: List of interaction dictionaries
@@ -106,6 +288,177 @@ class LAFGrafGenerator:
         
         return '\n'.join(xml_parts)
     
+    def create_enhanced_lafgraf_xml(self, interactions: List[Dict], script_content: str = None) -> str:
+        """
+        Create enhanced LAF/GrAF XML using universal analysis for any movie.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            script_content: Optional script content for additional analysis
+            
+        Returns:
+            Enhanced LAF/GrAF XML string
+        """
+        if not interactions:
+            return ""
+        
+        characters = self.get_unique_characters(interactions)
+        char_to_id = {char: f"n{i+1}" for i, char in enumerate(characters)}
+        
+        # Universal analysis
+        character_stats = self.analyze_characters_universally(interactions, script_content)
+        scene_stats = self.analyze_scenes_universally(interactions, script_content)
+        interaction_patterns = self.analyze_interactions_universally(interactions)
+        
+        xml_parts = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            f'<graph xmlns="{self.namespace}">',
+            '  <metadata>',
+            '    <created>2025-01-27T12:00:00Z</created>',
+            '    <source>Movie Script Parser Universal LAF/GrAF Generator</source>',
+            '    <version>2.0</version>',
+            '    <analysis_type>universal_pattern_based</analysis_type>',
+            f'    <total_characters>{len(characters)}</total_characters>',
+            f'    <total_interactions>{len(interactions)}</total_interactions>',
+            f'    <total_scenes>{len(scene_stats)}</total_scenes>',
+            '  </metadata>',
+            '  <nodes>'
+        ]
+        
+        # Universal node annotations
+        for char in characters:
+            node_id = char_to_id[char]
+            stats = character_stats.get(char, {})
+            
+            xml_parts.extend([
+                f'    <node xml:id="{node_id}">',
+                f'      <label>{char}</label>',
+                '      <annotations>',
+                f'        <annotation type="importance">{stats.get("importance", "minor")}</annotation>',
+                f'        <annotation type="role">{stats.get("role", "character")}</annotation>',
+                f'        <annotation type="centrality">{stats.get("centrality", 0):.2f}</annotation>',
+                '      </annotations>',
+                '      <metadata>',
+                '        <meta key="source">universal_analysis</meta>',
+                '        <meta key="confidence">0.90</meta>',
+                f'        <meta key="total_interactions">{stats.get("total_interactions", 0)}</meta>',
+                f'        <meta key="scenes_appeared">{stats.get("scenes_appeared", 0)}</meta>',
+                f'        <meta key="unique_partners">{stats.get("unique_partners", 0)}</meta>',
+                '      </metadata>',
+                '    </node>'
+            ])
+        
+        xml_parts.append('  </nodes>')
+        xml_parts.append('  <edges>')
+        
+        # Universal edge annotations
+        for i, interaction in enumerate(interactions):
+            from_char = interaction["from"]
+            to_char = interaction["to"]
+            scene = interaction["scene"]
+            
+            from_id = char_to_id[from_char]
+            to_id = char_to_id[to_char]
+            edge_id = f"e{i+1}"
+            
+            # Get scene statistics
+            scene_info = scene_stats.get(scene, {})
+            
+            # Get interaction pattern
+            pair_key = tuple(sorted([from_char, to_char]))
+            pattern_info = interaction_patterns.get(pair_key, {})
+            
+            xml_parts.extend([
+                f'    <edge xml:id="{edge_id}" from="{from_id}" to="{to_id}" scene="{scene}">',
+                '      <annotations>',
+                f'        <annotation type="type">{"monologue" if from_char == to_char else "dialogue"}</annotation>',
+                f'        <annotation type="scene_complexity">{scene_info.get("complexity", "unknown")}</annotation>',
+                f'        <annotation type="scene_activity">{scene_info.get("scene_type", "unknown")}</annotation>',
+                '      </annotations>',
+                '      <metadata>',
+                f'        <meta key="interaction_id">int_{scene}_{i}</meta>',
+                '        <meta key="source">universal_analysis</meta>',
+                '        <meta key="confidence">0.95</meta>',
+                f'        <meta key="relationship_strength">{pattern_info.get("relationship_strength", "unknown")}</meta>',
+                f'        <meta key="relationship_type">{pattern_info.get("relationship_type", "unknown")}</meta>',
+                '      </metadata>',
+                '    </edge>'
+            ])
+        
+        xml_parts.extend(['  </edges>', '</graph>'])
+        return '\n'.join(xml_parts)
+    
+    def create_simplified_lafgraf_xml(self, interactions: List[Dict], script_content: str = None) -> str:
+        """
+        Create simplified LAF/GrAF XML with only the most important metrics.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            script_content: Optional script content for additional analysis
+            
+        Returns:
+            Simplified LAF/GrAF XML string
+        """
+        if not interactions:
+            return ""
+        
+        characters = self.get_unique_characters(interactions)
+        char_to_id = {char: f"n{i+1}" for i, char in enumerate(characters)}
+        
+        # Simple character analysis
+        character_stats = self.analyze_characters_universally(interactions, script_content)
+        
+        xml_parts = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            f'<graph xmlns="{self.namespace}">',
+            '  <metadata>',
+            f'    <total_characters>{len(characters)}</total_characters>',
+            f'    <total_interactions>{len(interactions)}</total_interactions>',
+            '  </metadata>',
+            '  <nodes>'
+        ]
+        
+        # Simplified node annotations - only the most important metrics
+        for char in characters:
+            node_id = char_to_id[char]
+            stats = character_stats.get(char, {})
+            
+            xml_parts.extend([
+                f'    <node xml:id="{node_id}">',
+                f'      <label>{char}</label>',
+                '      <annotations>',
+                f'        <annotation type="importance">{stats.get("importance", "minor")}</annotation>',
+                '      </annotations>',
+                '    </node>'
+            ])
+        
+        xml_parts.append('  </nodes>')
+        xml_parts.append('  <edges>')
+        
+        # Simplified edge annotations - only interaction type and scene
+        for i, interaction in enumerate(interactions):
+            from_char = interaction["from"]
+            to_char = interaction["to"]
+            scene = interaction["scene"]
+            
+            from_id = char_to_id[from_char]
+            to_id = char_to_id[to_char]
+            edge_id = f"e{i+1}"
+            
+            # Only the most important information
+            interaction_type = "monologue" if from_char == to_char else "dialogue"
+            
+            xml_parts.extend([
+                f'    <edge xml:id="{edge_id}" from="{from_id}" to="{to_id}" scene="{scene}">',
+                '      <annotations>',
+                f'        <annotation type="type">{interaction_type}</annotation>',
+                '      </annotations>',
+                '    </edge>'
+            ])
+        
+        xml_parts.extend(['  </edges>', '</graph>'])
+        return '\n'.join(xml_parts)
+    
     def generate_lafgraf_from_database(self) -> Tuple[str, str]:
         """
         Generate LAF/GrAF XML from database interactions.
@@ -124,12 +477,15 @@ class LAFGrafGenerator:
             if not interactions:
                 return "", "No character interactions found in database. Please load a script first."
             
-            # Generate LAF/GrAF XML
-            xml_content = self.create_lafgraf_xml(interactions)
+            # Generate simplified LAF/GrAF XML (easier to understand)
+            xml_content = self.create_simplified_lafgraf_xml(interactions)
             
             # Create summary message
             characters = self.get_unique_characters(interactions)
-            message = f"Generated LAF/GrAF XML with {len(characters)} characters and {len(interactions)} interactions."
+            character_stats = self.analyze_characters_universally(interactions)
+            main_characters = sum(1 for stats in character_stats.values() if stats.get('importance') == 'main')
+            
+            message = f"Generated simplified LAF/GrAF XML with {len(characters)} characters ({main_characters} main) and {len(interactions)} interactions."
             
             return xml_content, message
             
@@ -146,7 +502,7 @@ class LAFGrafGenerator:
         Returns:
             LAF/GrAF XML string
         """
-        return self.create_lafgraf_xml(interactions)
+        return self.create_simplified_lafgraf_xml(interactions)
 
 
 # Global instance
