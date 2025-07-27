@@ -103,32 +103,49 @@ def extract_interactions_from_xml(xml_str):
     return interactions
 
 def insert_interactions_neo4j(interactions):
-    with driver.session() as session:
-        session.run("MATCH (n) DETACH DELETE n")
-        for inter in interactions:
-            session.run(
-                """
-                MERGE (a:Character {id: $from})
-                MERGE (b:Character {id: $to})
-                MERGE (a)-[r:INTERACTS {scene: $scene}]->(b)
-                """,
-                inter
-            )
+    try:
+        with driver.session() as session:
+            session.run("MATCH (n) DETACH DELETE n")
+            for inter in interactions:
+                session.run(
+                    """
+                    MERGE (a:Character {id: $from})
+                    MERGE (b:Character {id: $to})
+                    MERGE (a)-[r:INTERACTS {scene: $scene}]->(b)
+                    """,
+                    inter
+                )
+        return True
+    except Exception as e:
+        print(f"Neo4j connection error: {e}")
+        return False
 
 def get_graph_data():
-    with driver.session() as session:
-        nodes = session.run("MATCH (c:Character) RETURN c.id AS id")
-        edges = session.run("MATCH (a:Character)-[r:INTERACTS]->(b:Character) RETURN a.id AS source, b.id AS target, r.scene AS scene")
-        return {
-            "nodes": [{"data": {"id": record["id"]}} for record in nodes],
-            "edges": [{"data": {"source": record["source"], "target": record["target"], "scene": record["scene"]}} for record in edges]
-        }
+    try:
+        with driver.session() as session:
+            nodes = session.run("MATCH (c:Character) RETURN c.id AS id")
+            edges = session.run("MATCH (a:Character)-[r:INTERACTS]->(b:Character) RETURN a.id AS source, b.id AS target, r.scene AS scene")
+            return {
+                "nodes": [{"data": {"id": record["id"]}} for record in nodes],
+                "edges": [{"data": {"source": record["source"], "target": record["target"], "scene": record["scene"]}} for record in edges]
+            }
+    except Exception as e:
+        print(f"Neo4j connection error: {e}")
+        return {"nodes": [], "edges": []}
 
 @app.route("/", methods=["GET", "POST"])
 def index():
     global last_xml_bytes
     message = None
     show_graph = False
+    neo4j_available = True
+    
+    # Check if Neo4j is available
+    try:
+        with driver.session() as session:
+            session.run("RETURN 1")
+    except Exception:
+        neo4j_available = False
     if request.method == "POST":
         url = request.form.get("url")
         if not url:
@@ -143,13 +160,28 @@ def index():
                     message = "Failed to parse script. Is it a valid IMSDb script page?"
                 else:
                     interactions = extract_interactions_from_xml(xml)
-                    insert_interactions_neo4j(interactions)
-                    last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
-                    last_xml_bytes.seek(0)
-                    message = "XML generated and graph created in Neo4j."
-                    show_graph = True
+                    if not insert_interactions_neo4j(interactions):
+                        message = """Neo4j Database Connection Failed! 
+
+To fix this issue:
+1. Download and install Neo4j Desktop from https://neo4j.com/download/
+2. Create a new database with these settings:
+   - Username: neo4j
+   - Password: forrest123
+   - Port: 7687
+3. Start the database
+4. Refresh this page and try again
+
+Alternatively, you can still download the XML file below."""
+                        last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
+                        last_xml_bytes.seek(0)
+                    else:
+                        last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
+                        last_xml_bytes.seek(0)
+                        message = "XML generated and graph created in Neo4j."
+                        show_graph = True
     else:
-        show_graph = last_xml_bytes is not None
+        show_graph = last_xml_bytes is not None and neo4j_available
     return render_template_string('''
     <!doctype html>
     <html lang="en">
@@ -272,6 +304,14 @@ def index():
       <div class="container">
         <h1>Movie Script to XML & Graph</h1>
         <div class="subtitle">Paste an IMSDb script URL to generate dialogue XML and visualize character interactions as a network graph.</div>
+        {% if not neo4j_available %}
+        <div class="message error" style="margin-bottom: 20px;">
+          <strong>⚠️ Neo4j Database Not Available</strong><br>
+          The graph visualization feature requires Neo4j to be running. 
+          <a href="https://neo4j.com/download/" target="_blank" style="color: #e74c3c; text-decoration: underline;">Download Neo4j Desktop</a> 
+          and create a database with username: <code>neo4j</code>, password: <code>forrest123</code>, port: <code>7687</code>.
+        </div>
+        {% endif %}
         <form method="post" action="/">
           <input type="text" name="url" placeholder="e.g. https://imsdb.com/scripts/Forrest-Gump.html" size="60" required>
           <input type="submit" value="Convert & Visualize">
@@ -298,13 +338,21 @@ def index():
               style: [
                 { selector: 'node', style: { 'label': 'data(id)', 'background-color': '#2980b9', 'color': '#fff', 'text-valign': 'center', 'text-halign': 'center', 'font-size': '18px', 'text-outline-width': 2, 'text-outline-color': '#2980b9' } },
                 { selector: 'edge', style: { 'label': 'data(scene)', 'width': 2, 'line-color': '#6dd5fa', 'target-arrow-color': '#6dd5fa', 'target-arrow-shape': 'triangle', 'font-size': '14px', 'curve-style': 'bezier' } },
-                { selector: 'edge:selected', style: { 'line-color': '#e74c3c', 'width': 6, 'z-index': 9999, 'target-arrow-color': '#e74c3c' } }
+                { selector: 'edge:selected', style: { 'line-color': '#e74c3c', 'width': 16, 'z-index': 9999, 'target-arrow-color': '#e74c3c', 'opacity': 0.7 } },
+                { selector: 'node.faded', style: { 'opacity': 0.3 } }
               ],
               layout: {
                 name: 'grid', // Changed layout to 'grid' for better spacing
                 rows: 3, // Adjust grid rows as needed
                 padding: 20
               }
+            });
+            // Fade nodes when an edge is selected, restore when unselected
+            cy.on('select', 'edge', function(e){
+              cy.nodes().addClass('faded');
+            });
+            cy.on('unselect', 'edge', function(e){
+              cy.nodes().removeClass('faded');
             });
           });
         </script>
@@ -315,7 +363,7 @@ def index():
       </footer>
     </body>
     </html>
-    ''', message=message, last_xml=last_xml_bytes is not None, show_graph=show_graph)
+    ''', message=message, last_xml=last_xml_bytes is not None, show_graph=show_graph, neo4j_available=neo4j_available)
 
 @app.route("/download_xml")
 def download_xml():
@@ -332,8 +380,11 @@ def download_xml():
 
 @app.route("/graph_data")
 def graph_data():
-    data = get_graph_data()
-    return jsonify(data)
+    try:
+        data = get_graph_data()
+        return jsonify(data)
+    except Exception as e:
+        return jsonify({"error": "Neo4j connection failed", "nodes": [], "edges": []}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
