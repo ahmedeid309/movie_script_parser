@@ -1,30 +1,332 @@
-
-    {
-      "nodes": [
-        
-            {"id": "Doctor"}
-            ,
-            {"id": "Forrest"}
-            ,
-            {"id": "Mrs. Gump"}
-            ,
-            {"id": "Nurse"}
-            
-      ],
-      "edges": [
-        
-          {"from": "Forrest", "to": "Nurse", "scene": 1}
-          ,
-          {"from": "Doctor", "to": "Forrest", "scene": 2}
-          ,
-          {"from": "Doctor", "to": "Mrs. Gump", "scene": 2}
-          ,
-          {"from": "Mrs. Gump", "to": "Forrest", "scene": 2}
-          ,
-          {"from": "Mrs. Gump", "to": "Forrest", "scene": 5}
-          ,
-          {"from": "Mrs. Gump", "to": "Forrest", "scene": 6}
-          
-      ]
+{
+  "metadata": {
+    "total_characters": 8,
+    "total_interactions": 39,
+    "source": "Movie Interaction Graph"
+  },
+  "characters": {
+    "Black Woman": {
+      "importance": "minor",
+      "total_interactions": 2,
+      "scenes_appeared": 1,
+      "unique_partners": 1
+    },
+    "Doctor": {
+      "importance": "minor",
+      "total_interactions": 4,
+      "scenes_appeared": 1,
+      "unique_partners": 3
+    },
+    "Elvis": {
+      "importance": "supporting",
+      "total_interactions": 12,
+      "scenes_appeared": 2,
+      "unique_partners": 3
+    },
+    "Elvis Presley": {
+      "importance": "minor",
+      "total_interactions": 2,
+      "scenes_appeared": 1,
+      "unique_partners": 2
+    },
+    "Forrest": {
+      "importance": "main",
+      "total_interactions": 23,
+      "scenes_appeared": 9,
+      "unique_partners": 7
+    },
+    "Man With Cane": {
+      "importance": "minor",
+      "total_interactions": 2,
+      "scenes_appeared": 1,
+      "unique_partners": 1
+    },
+    "Mrs. Gump": {
+      "importance": "main",
+      "total_interactions": 25,
+      "scenes_appeared": 10,
+      "unique_partners": 7
+    },
+    "Principal": {
+      "importance": "minor",
+      "total_interactions": 8,
+      "scenes_appeared": 4,
+      "unique_partners": 3
     }
-  
+  },
+  "interactions": [
+    {
+      "id": "int_1_0",
+      "from": "Black Woman",
+      "to": "Forrest",
+      "scene": 1,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_1_1",
+      "from": "Forrest",
+      "to": "Black Woman",
+      "scene": 1,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_1_2",
+      "from": "Forrest",
+      "to": "Forrest",
+      "scene": 1,
+      "type": "monologue"
+    },
+    {
+      "id": "int_2_3",
+      "from": "Doctor",
+      "to": "Doctor",
+      "scene": 2,
+      "type": "monologue"
+    },
+    {
+      "id": "int_2_4",
+      "from": "Doctor",
+      "to": "Mrs. Gump",
+      "scene": 2,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_2_5",
+      "from": "Forrest",
+      "to": "Doctor",
+      "scene": 2,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_5_6",
+      "from": "Forrest",
+      "to": "Mrs. Gump",
+      "scene": 5,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_5_7",
+      "from": "Mrs. Gump",
+      "to": "Forrest",
+      "scene": 5,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_5_8",
+      "from": "Mrs. Gump",
+      "to": "Mrs. Gump",
+      "scene": 5,
+      "type": "monologue"
+    },
+    {
+      "id": "int_6_9",
+      "from": "Forrest",
+      "to": "Forrest",
+      "scene": 6,
+      "type": "monologue"
+    },
+    {
+      "id": "int_6_10",
+      "from": "Forrest",
+      "to": "Mrs. Gump",
+      "scene": 6,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_6_11",
+      "from": "Mrs. Gump",
+      "to": "Mrs. Gump",
+      "scene": 6,
+      "type": "monologue"
+    },
+    {
+      "id": "int_7_12",
+      "from": "Principal",
+      "to": "Mrs. Gump",
+      "scene": 7,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_8_13",
+      "from": "Forrest",
+      "to": "Principal",
+      "scene": 8,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_8_14",
+      "from": "Principal",
+      "to": "Mrs. Gump",
+      "scene": 8,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_8_15",
+      "from": "Principal",
+      "to": "Principal",
+      "scene": 8,
+      "type": "monologue"
+    },
+    {
+      "id": "int_10_16",
+      "from": "Principal",
+      "to": "Mrs. Gump",
+      "scene": 10,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_11_17",
+      "from": "Principal",
+      "to": "Principal",
+      "scene": 11,
+      "type": "monologue"
+    },
+    {
+      "id": "int_12_18",
+      "from": "Forrest",
+      "to": "Mrs. Gump",
+      "scene": 12,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_12_19",
+      "from": "Mrs. Gump",
+      "to": "Forrest",
+      "scene": 12,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_13_20",
+      "from": "Forrest",
+      "to": "Mrs. Gump",
+      "scene": 13,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_21",
+      "from": "Elvis",
+      "to": "Elvis",
+      "scene": 14,
+      "type": "monologue"
+    },
+    {
+      "id": "int_14_22",
+      "from": "Elvis",
+      "to": "Forrest",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_23",
+      "from": "Elvis",
+      "to": "Mrs. Gump",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_24",
+      "from": "Elvis Presley",
+      "to": "Mrs. Gump",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_25",
+      "from": "Forrest",
+      "to": "Elvis",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_26",
+      "from": "Forrest",
+      "to": "Elvis Presley",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_27",
+      "from": "Forrest",
+      "to": "Forrest",
+      "scene": 14,
+      "type": "monologue"
+    },
+    {
+      "id": "int_14_28",
+      "from": "Forrest",
+      "to": "Mrs. Gump",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_29",
+      "from": "Man With Cane",
+      "to": "Mrs. Gump",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_30",
+      "from": "Mrs. Gump",
+      "to": "Elvis",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_31",
+      "from": "Mrs. Gump",
+      "to": "Forrest",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_32",
+      "from": "Mrs. Gump",
+      "to": "Man With Cane",
+      "scene": 14,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_14_33",
+      "from": "Mrs. Gump",
+      "to": "Mrs. Gump",
+      "scene": 14,
+      "type": "monologue"
+    },
+    {
+      "id": "int_15_34",
+      "from": "Elvis",
+      "to": "Elvis",
+      "scene": 15,
+      "type": "monologue"
+    },
+    {
+      "id": "int_15_35",
+      "from": "Elvis",
+      "to": "Forrest",
+      "scene": 15,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_15_36",
+      "from": "Elvis",
+      "to": "Mrs. Gump",
+      "scene": 15,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_15_37",
+      "from": "Forrest",
+      "to": "Elvis",
+      "scene": 15,
+      "type": "dialogue"
+    },
+    {
+      "id": "int_15_38",
+      "from": "Mrs. Gump",
+      "to": "Elvis",
+      "scene": 15,
+      "type": "dialogue"
+    }
+  ]
+}

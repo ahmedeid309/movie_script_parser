@@ -163,6 +163,28 @@ def extract_interactions_from_xml(xml_str):
         return []
 
 
+def create_interactions_xml(interactions):
+    """
+    Create simple interactions XML format.
+    
+    Args:
+        interactions (list): List of interaction dictionaries
+        
+    Returns:
+        str: XML string in simple interactions format
+    """
+    xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<interactions>']
+    
+    for interaction in interactions:
+        xml_lines.append(
+            f'  <interaction from="{interaction["from"]}" '
+            f'to="{interaction["to"]}" scene="{interaction["scene"]}"/>'
+        )
+    
+    xml_lines.append('</interactions>')
+    return '\n'.join(xml_lines)
+
+
 def process_script_url(url, max_scenes=MAX_SCENES_DEFAULT):
     """
     Complete script processing pipeline from URL to interactions.
@@ -172,21 +194,24 @@ def process_script_url(url, max_scenes=MAX_SCENES_DEFAULT):
         max_scenes (int): Maximum number of scenes to parse
         
     Returns:
-        tuple: (xml_string, interactions_list, success_message) or (None, None, error_message)
+        tuple: (dialogue_xml, interactions_xml, interactions_list, success_message) or (None, None, None, error_message)
     """
     # Fetch the script
     html = fetch_script(url)
     if not html:
-        return None, None, "Failed to fetch script from the provided URL."
+        return None, None, None, "Failed to fetch script from the provided URL."
     
-    # Parse into XML
-    xml = parse_dialogue(html, max_scenes)
-    if not xml:
-        return None, None, "Failed to parse script. Is it a valid IMSDb script page?"
+    # Parse into dialogue XML
+    dialogue_xml = parse_dialogue(html, max_scenes)
+    if not dialogue_xml:
+        return None, None, None, "Failed to parse script. Is it a valid IMSDb script page?"
     
     # Extract interactions
-    interactions = extract_interactions_from_xml(xml)
+    interactions = extract_interactions_from_xml(dialogue_xml)
     if not interactions:
-        return xml, [], "Script parsed successfully but no character interactions found."
+        return dialogue_xml, None, [], "Script parsed successfully but no character interactions found."
     
-    return xml, interactions, "Script processed successfully." 
+    # Create simple interactions XML
+    interactions_xml = create_interactions_xml(interactions)
+    
+    return dialogue_xml, interactions_xml, interactions, "Script processed successfully." 

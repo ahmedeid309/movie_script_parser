@@ -13,8 +13,9 @@ from templates import MAIN_PAGE_TEMPLATE, INTERACTIONS_PAGE_TEMPLATE, LAFGRAF_PA
 from config import XML_DOWNLOAD_FILENAME, XML_MIMETYPE
 from lafgraf_generator import lafgraf_generator
 
-# Global variable to store the last XML for download
-last_xml_bytes = None
+# Global variables to store the last XML files for download
+last_dialogue_xml_bytes = None
+last_interactions_xml_bytes = None
 
 
 def register_routes(app):
@@ -23,7 +24,7 @@ def register_routes(app):
     @app.route("/", methods=["GET", "POST"])
     def index():
         """Main page route - handles script URL submission and displays results."""
-        global last_xml_bytes
+        global last_dialogue_xml_bytes, last_interactions_xml_bytes
         message = None
         show_graph = False
         neo4j_available = db.test_connection()
@@ -33,9 +34,9 @@ def register_routes(app):
             if not url:
                 message = "No URL provided."
             else:
-                xml, interactions, message = process_script_url(url)
+                dialogue_xml, interactions_xml, interactions, message = process_script_url(url)
                 
-                if xml and interactions:
+                if dialogue_xml and interactions:
                     # Check if database is available before attempting operations
                     if not neo4j_available:
                         message = """Neo4j Database Not Available
@@ -50,38 +51,56 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
                         elif not db.insert_interactions(interactions):
                             message = "Failed to insert interactions into database."
                         else:
-                            # Store XML for download
-                            last_xml_bytes = io.BytesIO(xml.encode("utf-8"))
-                            last_xml_bytes.seek(0)
-                            message = "Database cleared and new movie script loaded. XML generated and graph created in Neo4j."
+                            # Store both XML formats for download
+                            last_dialogue_xml_bytes = io.BytesIO(dialogue_xml.encode("utf-8"))
+                            last_dialogue_xml_bytes.seek(0)
+                            last_interactions_xml_bytes = io.BytesIO(interactions_xml.encode("utf-8"))
+                            last_interactions_xml_bytes.seek(0)
+                            message = "Database cleared and new movie script loaded. Both XML formats generated and graph created in Neo4j."
                             show_graph = True
         else:
             # GET request - show existing graph if available
-            show_graph = last_xml_bytes is not None and neo4j_available
+            show_graph = last_dialogue_xml_bytes is not None and neo4j_available
             if not neo4j_available:
-                last_xml_bytes = None  # Clear any existing XML when Neo4j is not available
+                last_dialogue_xml_bytes = None  # Clear any existing XML when Neo4j is not available
+                last_interactions_xml_bytes = None
         
         return render_template_string(
             MAIN_PAGE_TEMPLATE,
             message=message,
-            last_xml=last_xml_bytes is not None,
+            last_xml=last_dialogue_xml_bytes is not None,
             show_graph=show_graph,
             neo4j_available=neo4j_available
         )
 
     @app.route("/download_xml")
     def download_xml():
-        """Download the generated XML file."""
-        global last_xml_bytes
-        if not last_xml_bytes:
-            return "No XML available.", 400
+        """Download the generated dialogue XML file."""
+        global last_dialogue_xml_bytes
+        if not last_dialogue_xml_bytes:
+            return "No dialogue XML available.", 400
         
-        last_xml_bytes.seek(0)
+        last_dialogue_xml_bytes.seek(0)
         return send_file(
-            last_xml_bytes,
+            last_dialogue_xml_bytes,
             mimetype=XML_MIMETYPE,
             as_attachment=True,
-            download_name=XML_DOWNLOAD_FILENAME
+            download_name="dialogue.xml"
+        )
+
+    @app.route("/download_interactions_xml")
+    def download_interactions_xml():
+        """Download the generated simple interactions XML file."""
+        global last_interactions_xml_bytes
+        if not last_interactions_xml_bytes:
+            return "No interactions XML available.", 400
+        
+        last_interactions_xml_bytes.seek(0)
+        return send_file(
+            last_interactions_xml_bytes,
+            mimetype=XML_MIMETYPE,
+            as_attachment=True,
+            download_name="interactions.xml"
         )
 
     @app.route("/download_json")

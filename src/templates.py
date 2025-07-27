@@ -140,7 +140,8 @@ MAIN_PAGE_TEMPLATE = '''
       <div class="message{% if 'fail' in message.lower() or 'error' in message.lower() or 'no url' in message.lower() or 'neo4j database not available' in message.lower() %} error{% endif %}">{{ message }}</div>
     {% endif %}
     {% if last_xml and neo4j_available %}
-              <a class="download-link" href="/download_xml">Download XML</a>
+              <a class="download-link" href="/download_xml">Download Dialogue XML</a>
+              <a class="download-link" href="/download_interactions_xml" style="margin-left: 10px;">Download Interactions XML</a>
               <a class="download-link" href="/download_json" style="margin-left: 10px;">Download JSON</a>
                   <a class="download-link" href="/interactions" style="margin-left: 10px;">Go to Interactions Analysis</a>
             <a class="download-link" href="/lafgraf" style="margin-left: 10px;">View LAF/GrAF Format</a>
