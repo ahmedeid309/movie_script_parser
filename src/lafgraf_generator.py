@@ -683,6 +683,82 @@ class LAFGrafGenerator:
         ])
         
         return '\n'.join(summary_parts)
+    
+    def generate_json_from_database(self) -> str:
+        """
+        Generate JSON format from database interactions.
+        
+        Returns:
+            JSON string
+        """
+        try:
+            # Check if database is available
+            if not db.test_connection():
+                return ""
+            
+            # Get interactions from database
+            interactions = self.get_interactions_from_database()
+            
+            if not interactions:
+                return ""
+            
+            # Generate JSON content
+            return self.create_json_from_interactions(interactions)
+            
+        except Exception as e:
+            return ""
+    
+    def create_json_from_interactions(self, interactions: List[Dict]) -> str:
+        """
+        Create JSON format from character interactions.
+        
+        Args:
+            interactions: List of interaction dictionaries
+            
+        Returns:
+            JSON string
+        """
+        import json
+        
+        if not interactions:
+            return ""
+        
+        characters = self.get_unique_characters(interactions)
+        character_stats = self.analyze_characters(interactions)
+        
+        # Build JSON structure
+        json_data = {
+            "metadata": {
+                "total_characters": len(characters),
+                "total_interactions": len(interactions),
+                "source": "Movie Script Parser"
+            },
+            "characters": {},
+            "interactions": []
+        }
+        
+        # Add character data
+        for char in characters:
+            stats = character_stats.get(char, {})
+            json_data["characters"][char] = {
+                "importance": stats.get("importance", "minor"),
+                "total_interactions": stats.get("total_interactions", 0),
+                "scenes_appeared": stats.get("scenes_appeared", 0),
+                "unique_partners": stats.get("unique_partners", 0)
+            }
+        
+        # Add interaction data
+        for i, interaction in enumerate(interactions):
+            interaction_data = {
+                "id": f"int_{interaction['scene']}_{i}",
+                "from": interaction["from"],
+                "to": interaction["to"],
+                "scene": interaction["scene"],
+                "type": "monologue" if interaction["from"] == interaction["to"] else "dialogue"
+            }
+            json_data["interactions"].append(interaction_data)
+        
+        return json.dumps(json_data, indent=2, ensure_ascii=False)
 
 
 # Global instance

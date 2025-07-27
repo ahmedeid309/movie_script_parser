@@ -80,6 +80,28 @@ Download Neo4j Desktop and create a database with username: neo4j, password: for
             download_name=XML_DOWNLOAD_FILENAME
         )
 
+    @app.route("/download_json")
+    def download_json():
+        """Download the generated JSON file."""
+        if not db.test_connection():
+            return "Neo4j database not available.", 400
+        
+        json_content = lafgraf_generator.generate_json_from_database()
+        
+        if not json_content:
+            return "No JSON data available.", 400
+        
+        # Create bytes object for download
+        json_bytes = io.BytesIO(json_content.encode("utf-8"))
+        json_bytes.seek(0)
+        
+        return send_file(
+            json_bytes,
+            mimetype="application/json",
+            as_attachment=True,
+            download_name="character_interactions.json"
+        )
+
     @app.route("/graph_data")
     def graph_data():
         """API endpoint to get graph data for visualization."""
